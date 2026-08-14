@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: afc56b56817c54d63a8441583e4b0456
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369232
+  packageName: Vector Shape Tool
+  packageVersion: 1.2.3
+  assetPath: Assets/ArtPirates/VS/Runtime/Shaders/VectorParticleGlow.shader
+  uploadId: 964354

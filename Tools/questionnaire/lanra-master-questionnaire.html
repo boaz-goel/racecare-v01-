@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>LaNraCityChamp — Master Questionnaire</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --bg:#0f1419; --surface:#1a1f2e; --surface2:#242d42; --border:#2d3748;
+    --text:#e2e8f0; --text2:#a0aec0; --accent:#f97316; --accent2:#06b6d4;
+    --green:#10b981; --warn:#f59e0b; --red:#ef4444;
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size:16px; line-height:1.55; }
+  .container { max-width:800px; margin:0 auto; padding:16px 16px 100px; }
+  .header { border-bottom:2px solid var(--border); padding-bottom:14px; margin-bottom:12px; }
+  .header h1 { font-size:22px; color:var(--accent); }
+  .header .he-note { direction:rtl; text-align:right; background:rgba(16,185,129,.1); border-right:3px solid var(--green); padding:10px 12px; border-radius:6px; margin-top:10px; font-size:13px; color:var(--text2); }
+  .statusbar-wrap { position:sticky; top:0; z-index:50; background:var(--bg); border-bottom:1px solid var(--border); margin-bottom:14px; padding-bottom:8px; }
+  .savedline { display:flex; justify-content:space-between; align-items:center; padding:8px 0 6px; font-size:12.5px; }
+  .savedline #savedChip { padding:4px 10px; border-radius:99px; border:1px solid var(--green); color:var(--green); }
+  .savedline #savedChip.pending { border-color:var(--warn); color:var(--warn); }
+  .savedline #savedChip.err { border-color:var(--red); color:var(--red); }
+  .statusbar { display:flex; gap:6px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:4px; scrollbar-width:thin; }
+  .chip { flex:0 0 auto; font-size:12px; padding:7px 11px; border-radius:99px; border:1px solid var(--border); background:var(--surface2); cursor:pointer; user-select:none; white-space:nowrap; }
+  .chip.activeTab { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+  .chip.done { border-color:var(--green); color:var(--green); }
+  .progressWrap { height:4px; background:var(--surface2); border-radius:2px; overflow:hidden; margin-top:8px; }
+  .progressFill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .3s; }
+  .group { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:15px 16px; margin-bottom:12px; }
+  .group.answered { border-left:3px solid var(--green); }
+  .group > .qlabel { display:block; font-weight:600; font-size:15.5px; margin-bottom:10px; }
+  .group.req > .qlabel::after { content:" *"; color:var(--warn); }
+  .qdesc { display:block; font-size:12px; color:var(--text2); margin-top:-6px; margin-bottom:10px; }
+  .opt { display:flex; align-items:flex-start; gap:10px; padding:9px 8px; border-radius:6px; cursor:pointer; min-height:44px; }
+  .opt:active, .opt:hover { background:var(--surface2); }
+  .opt input[type=radio], .opt input[type=checkbox] { width:20px; height:20px; margin-top:2px; accent-color:var(--accent); cursor:pointer; flex-shrink:0; }
+  .opt .lbl { cursor:pointer; align-self:center; }
+  .opt .desc { display:block; font-size:11.5px; color:var(--text2); }
+  .otherRow { display:flex; align-items:center; gap:8px; padding:6px 8px 6px 38px; }
+  .otherRow input[type=text] { flex:1; padding:8px 10px; border:1px solid var(--border); border-radius:6px; background:var(--surface2); color:var(--text); font-size:14px; }
+  textarea, input[type=text].mainText { width:100%; padding:11px 12px; border:1px solid var(--border); border-radius:6px; background:var(--surface2); color:var(--text); font-family:inherit; font-size:15px; }
+  textarea { min-height:78px; resize:vertical; }
+  textarea:focus, input[type=text]:focus { outline:none; border-color:var(--accent); }
+  .secHead { font-size:12.5px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; color:var(--accent2); margin:20px 0 8px; padding-top:4px; border-top:1px dashed var(--border); }
+  .secHead:first-child { border-top:none; margin-top:0; }
+  #summaryBox { white-space:pre-wrap; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px; font-family:Consolas,monospace; font-size:12px; overflow-x:auto; direction:ltr; text-align:left; }
+  .btn { padding:12px 18px; border:none; border-radius:6px; font-weight:600; font-size:14.5px; cursor:pointer; background:var(--accent2); color:#fff; margin:12px 8px 0 0; min-height:44px; }
+  .btn:active { opacity:.85; }
+  .btn.gray { background:var(--surface2); color:var(--text); border:1px solid var(--border); }
+  .navBtns { display:flex; gap:8px; margin-top:18px; }
+  .navBtns .btn { flex:1; margin:0; text-align:center; }
+  @media (max-width:480px) {
+    .container { padding:10px 10px 100px; }
+    .header h1 { font-size:19px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🏁 LaNraCityChamp — Master Questionnaire</h1>
+    <div class="he-note">
+      <b>איך זה עובד:</b> כל תשובה נשמרת אוטומטית לשרת המקומי (לא רק לדפדפן) ברגע שתסמן —
+      תוכל להתחיל במחשב ולהמשיך מהטלפון, הכל מתעדכן לאותו קובץ. כשתגיד לי "תקרא" אני קורא ישירות מהקובץ, לא תלוי בטאב פתוח.
+    </div>
+  </div>
+
+  <div class="statusbar-wrap">
+    <div class="savedline">
+      <span id="savedChip" class="pending">טוען...</span>
+      <span id="countChip" style="color:var(--text2)"></span>
+    </div>
+    <div class="statusbar" id="statusbar"></div>
+    <div class="progressWrap"><div class="progressFill" id="progressFill" style="width:0%"></div></div>
+  </div>
+
+  <div id="app"></div>
+</div>
+
+<script>
+/* ============ QUESTION BANK ============ */
+const QUESTIONS = {
+
+visionGoal: { icon:'🎯', title:'Vision', groups:[
+  {sec:'Core Vision & Pointed Questions'},
+  {id:'main_fantasy', label:'1. What is the core power fantasy of this game?', type:'single', req:1, options:[
+    ['survival_chaos','The rush of survival in traffic chaos'],
+    ['domination','Domination — being clearly the fastest/best'],
+    ['flow_state','Flow state — a satisfying rhythm of near-misses'],
+    ['social_bragging','Social bragging — proving superiority to friends']]},
+  {id:'success_definition', label:'2. In one sentence: what does "this game succeeded" look like a year from now?', type:'text'},
+  {id:'why_not_existing', label:'3. Why would someone play THIS instead of an endless-runner/racer they already have installed?', type:'text'},
+  {id:'core_fantasy_vs_ignition', label:'4. [טעונה] Ignition\'s identity is "no pay-to-win, skill-first" (GAME_DESIGN.md). Does LaNraCityChamp inherit that identity, or diverge?', type:'single', req:1, options:[
+    ['inherit_fully','Inherits it fully — same ethical/skill-first DNA'],
+    ['inherit_mostly','Mostly inherits it, but can be more commercial'],
+    ['different_identity','Different identity — separate brand, own rules']]},
+  {id:'one_sentence_pitch', label:'5. Write the elevator pitch in one sentence (as if pitching to Candivore)', type:'text'},
+  {id:'failure_mode', label:'6. [טעונה] What is the single biggest way this game could fail?', type:'text', ph:'too grindy / looks cheap / boring loop / too pay-to-win...'},
+  {id:'session_length_target', label:'7. Average real session length target', type:'single', options:[
+    ['very_short','~90 sec — single race, quick drop-off'],
+    ['short','5–10 min — 2–3 races'],
+    ['medium','15–30 min — extended session'],
+    ['no_target','No target, whatever emerges']]},
+  {id:'comparison_to_lead', label:'8. [טעונה] Match Masters is turn-based Match-3 PvP; LaNraCityChamp is real-time driving. What SPECIFICALLY should transfer from Match Masters (social/meta systems), and what should NOT (turn-based pacing)?', type:'text'},
+  {id:'brand_name_status', label:'9. Product name status', type:'single', options:[
+    ['locked','"LaNraCityChamp" is locked as final name'],
+    ['working_title','It\'s a working title — open to better names'],
+    ['need_help','I want your help finding the real commercial name']]},
+  {id:'platform_priority', label:'10. Primary launch platform', type:'single', options:[
+    ['android_first','Android first'],['ios_first','iOS first'],['both','Both simultaneously'],['web_first','Web first']]},
+  {id:'one_thing_must_nail', label:'11. If you could only get ONE system perfectly right at launch, which, and why?', type:'text'},
+  {id:'non_goals', label:'12. [טעונה] What is this game explicitly NOT trying to be?', type:'text', ph:'not a simulator, not open-world, not turn-based...'}
+]},
+
+coreLoop: { icon:'🔄', title:'Core Loop', groups:[
+  {sec:'Core Gameplay Loop'},
+  {id:'win_condition', label:'1. Primary win condition', type:'single', req:1, options:[
+    ['distance_time','Farthest distance in time limit (3/5 min)'],
+    ['finish_first','Finish race line first'],
+    ['survive','Survive without crashing (endurance)'],
+    ['hybrid','Hybrid (distance + speed, time ranking)']]},
+  {id:'race_duration', label:'2. Race durations (multi)', type:'multi', options:[
+    ['3min','3-minute (quick arcade)'],['5min','5-minute (strategy)'],['variable','Player selects'],['challenge','Special modes (2 / 10 min)']]},
+  {id:'post_race', label:'3. What happens after a race ends?', type:'single', options:[
+    ['results_instant','Instant results → leaderboard → again'],
+    ['results_detailed','Detailed results (stats, rewards) → again'],
+    ['tournament','Tournament bracket (multi-race)'],
+    ['campaign','Campaign progression (unlock next)']]},
+  {id:'gameplay_session', label:'4. Describe an ideal session, start to finish', type:'text', ph:'Tap Play → pick difficulty → 3-min race → results → coins → ...'},
+  {id:'loop_first_decision', label:'5. [טעונה] How fast should the FIRST meaningful decision happen after tapping Play?', type:'single', options:[
+    ['instant','Instant (0–1s)'],['quick','Quick (2–5s, car flash)'],['short','Short (5–15s, menu flow)'],['no_matter','Doesn\'t matter']]},
+  {id:'core_loop_diagram', label:'6. Describe the loop as a numbered list of screens/states', type:'text', ph:'Menu -> Difficulty -> Race -> Results -> Menu'},
+  {id:'session_end_trigger', label:'7. What ends a single race? (multi)', type:'multi', options:[
+    ['time_limit','Time limit expires'],['crash_out','Player crashes out'],['finish_track','Player finishes track'],['quit','Player quits']]},
+  {id:'distance_measurement', label:'8. [טעונה] "Track has no loop, advance as far as possible" — how exactly is distance measured?', type:'single', req:1, options:[
+    ['raw_forward','Raw forward distance (ignores lane changes/backtrack)'],
+    ['checkpoints','Road markers/checkpoints — furthest reached'],
+    ['gps_position','Literal position along the road spline']]},
+  {id:'can_go_backward', label:'9. Can a player reverse / go backward?', type:'single', options:[
+    ['yes_freely','Yes, freely'],['yes_penalized','Yes, but penalized'],['no','No — forward only']]},
+  {id:'what_if_stops', label:'10. What happens if a player just stops moving? Is there a "keep moving" pressure mechanic?', type:'text'},
+  {id:'tie_breaker', label:'11. If two players end at the exact same distance, how is the winner decided?', type:'text'},
+  {id:'mid_race_pause', label:'12. Can players pause mid-race?', type:'single', options:[
+    ['yes_full','Yes, full pause'],['yes_soft','Yes, soft pause — others keep moving'],['no','No pause ever']]},
+  {id:'quit_mid_race', label:'13. What happens if a player quits mid-race (multiplayer)?', type:'single', options:[
+    ['forfeit','Forfeit / lose'],['bot_takeover','Bot takes over their car'],['continues','Race continues without them']]},
+  {id:'core_loop_reference', label:'14. [טעונה] Which reference game has the loop-to-reward RHYTHM you want to copy most closely? Describe it.', type:'text', ph:"e.g. 'Subway Surfers: instant restart, zero menu friction'"}
+]},
+
+difficultyProgression: { icon:'📊', title:'Difficulty', groups:[
+  {sec:'Difficulty & Progression'},
+  {id:'difficulty_type', label:'1. Difficulty system', type:'single', options:[
+    ['preset_levels','Preset (Easy/Normal/Hard)'],['slider','Slider 1–10'],['dynamic','Auto-scales to skill'],['none','Fixed challenge']]},
+  {id:'difficulty_changes', label:'2. What changes with difficulty? (multi)', type:'multi', options:[
+    ['traffic','Traffic density & speed'],['obstacles','Obstacle count'],['handling','Car handling'],
+    ['turbo','Turbo availability'],['bots','Bot AI smarts'],['time','Time pressure']]},
+  {id:'progression_type', label:'3. Player progression type', type:'single', options:[
+    ['rank','Rank/level system'],['battle_pass','Battle pass seasons'],['currency','Currency-only'],
+    ['minimal','Minimal (score chasing)'],['hybrid','Hybrid (rank + currency + seasons)']]},
+  {id:'modular_load_meaning', label:'4. [טעונה] You used the term "עומס מודולרי" (modular load) for difficulty. Concretely: one master dial that scales traffic+speed+obstacles together, or separate independent dials?', type:'text'},
+  {id:'difficulty_curve_within_race', label:'5. Does difficulty increase WITHIN a single race, or stay constant?', type:'single', options:[
+    ['increases_time','Increases over time'],['constant','Constant'],['increases_distance','Increases with distance'],['random_spikes','Random spikes']]},
+  {id:'difficulty_selection_ui', label:'6. Where/how does the player pick difficulty?', type:'single', options:[
+    ['pre_race_menu','Pre-race menu choice'],['mid_race_dynamic','Mid-race dynamic, no choice'],['per_track_fixed','Fixed per track'],['none','No selection at all']]},
+  {id:'bot_fill_difficulty', label:'7. When bots fill empty multiplayer slots, what difficulty are they?', type:'single', options:[
+    ['match_avg','Match human average skill'],['always_medium','Always medium'],['scales_leader','Scales with the leader'],['configurable','Player configurable']]},
+  {id:'progression_ceiling', label:'8. Is there an endgame/max level, or does progression go forever?', type:'text'},
+  {id:'new_player_experience', label:'9. Describe the first 60 seconds for a brand-new player', type:'text'},
+  {id:'skill_gate_or_grind_gate', label:'10. [טעונה] Do unlocks require SKILL (hit a distance/placement threshold) or TIME/GRIND (play X races)?', type:'single', options:[
+    ['skill_gated','Skill-gated'],['grind_gated','Grind-gated'],['hybrid','Hybrid'],['no_gates','No gates']]}
+]},
+
+multiplayer: { icon:'👥', title:'Multiplayer', groups:[
+  {sec:'Competitive & Multiplayer'},
+  {id:'multiplayer_type', label:'1. Multiplayer format', type:'single', options:[
+    ['local','Local split-screen'],['online','Online, live'],['async','Async — ghosts, score compare'],['bots','Bots only'],['hybrid','Hybrid (online + bot fill)']]},
+  {id:'competitor_count', label:'2. Competitors per race', type:'single', options:[
+    ['1v1','1v1'],['2to4','2–4'],['5plus','5+'],['variable','Variable + bot fill']]},
+  {id:'leaderboard', label:'3. Leaderboards (multi)', type:'multi', options:[
+    ['global','Global'],['friends','Friends'],['daily','Daily/weekly resets'],['regional','Regional'],['none','None — personal best only']]},
+  {id:'matchmaking_basis', label:'4. How are online opponents matched?', type:'single', options:[
+    ['elo','Skill rating / Elo (like Ignition\'s leagues)'],['random','Random'],['friends_only','Friends only'],['region_only','Region only']]},
+  {id:'bot_vs_human_disclosure', label:'5. [טעונה] If a "player" slot is actually a bot, does the game tell you?', type:'single', options:[
+    ['labeled','Yes, labeled as bot'],['hidden','No, hidden/indistinguishable'],['after_race','Only after the race ends']]},
+  {id:'reuse_ignition_elo', label:'6. [טעונה] GAME_DESIGN.md defines an Elo rating & matchmaking system for Ignition. Reuse it exactly, or design a new model for distance-racing?', type:'single', options:[
+    ['reuse_asis','Reuse Elo as-is'],['adapt','Adapt Elo for distance format'],['new_system','New ranking system'],['none','No ranking needed']]},
+  {id:'spectator_mode', label:'7. Can players watch a live race they\'re not in?', type:'single', options:[['yes','Yes'],['no','No'],['replay_only','Replay only']]},
+  {id:'friend_invite_flow', label:'8. How does inviting a friend to race work?', type:'text', ph:'link / code / in-app friend list?'},
+  {id:'disconnection_handling', label:'9. If a player disconnects mid-race, what happens to their run and their opponents\' results?', type:'text'},
+  {id:'cross_platform_play', label:'10. Should Android and iOS players compete together?', type:'single', options:[['yes','Yes'],['no','No'],['dont_care','Don\'t care']]}
+]},
+
+mechanics: { icon:'⚙️', title:'Mechanics', groups:[
+  {sec:'Mechanics & Depth'},
+  {id:'core_mechanics', label:'1. In-race mechanics (multi)', type:'multi', options:[
+    ['accelerate','Accelerate/brake'],['steer','Steer/lane change'],['drift','Drift (build advantage)'],
+    ['turbo','Turbo boost'],['nitro','Powerups'],['shortcuts','Shortcuts/alt routes'],['timing','Timing actions (near-miss, ramps)']]},
+  {id:'skill_vs_luck', label:'2. Skill vs luck balance', type:'single', options:[
+    ['skill_heavy','Skill heavy (minimal RNG)'],['skill_primary','Skill primary + some traffic RNG'],['balanced','Balanced'],['luck_elements','Luck elements (random powerups)']]},
+  {id:'match_length', label:'3. Match length feel', type:'single', options:[
+    ['quick','Quick (≤3 min) pick-up-and-play'],['medium','Medium (5 min)'],['variable','Variable / event-based']]},
+  {id:'turbo_build_method', label:'4. [טעונה] Ignition already wired drift→boost (drifting a corner carries more speed). Reuse that exact mechanic, or something new?', type:'single', options:[
+    ['reuse_exact','Reuse drift→boost exactly'],['drift_plus_new','Drift + new methods added'],['entirely_new','Entirely new method'],['no_turbo','No turbo at all']]},
+  {id:'turbo_spend_model', label:'5. Is turbo auto-applied when full, or does the player choose when to activate?', type:'single', options:[
+    ['auto','Auto-apply when full'],['manual','Manual button press'],['hybrid','Hybrid — auto with override']]},
+  {id:'lane_change_input', label:'6. How does the player change lanes?', type:'single', options:[
+    ['swipe','Swipe gesture'],['tilt','Tilt steering'],['buttons','Touch lane buttons'],['joystick','Virtual joystick'],['auto_tap','Auto-steer, tap only']]},
+  {id:'steering_model', label:'7. Full analog steering, or lane-locked (runner-style)?', type:'single', options:[
+    ['lane_locked','Lane-locked, 3–5 lanes'],['free_analog','Free analog steering'],['hybrid','Hybrid — free within lane']]},
+  {id:'powerup_presence', label:'8. Are there pickup-able powerups on the road?', type:'single', options:[
+    ['yes','Yes — shields, boosts, disruptors'],['no','No — only earned turbo'],['undecided','Undecided']]},
+  {id:'near_miss_reward', label:'9. Do near-misses with traffic reward the player?', type:'single', options:[
+    ['yes_reward','Yes — turbo/points/multiplier'],['no','No — pure risk'],['visual_only','Yes, but only visual flair']]},
+  {id:'shortcut_presence', label:'10. Are there shortcut routes (side streets, alleys)?', type:'single', options:[
+    ['yes','Yes, multiple paths'],['no','Single path only'],['undecided','Undecided']]},
+  {id:'ramp_jump_control', label:'11. For ramps/jumps — mid-air control (tilt/trick), or automatic?', type:'text'},
+  {id:'speed_ceiling', label:'12. Is there a hard max speed? How should it compare to Ignition\'s ~300 km/h target?', type:'text'},
+  {id:'ai_traffic_reactivity', label:'13. Do NPC traffic cars react to the player, or follow fixed paths?', type:'single', options:[
+    ['fully_reactive','Fully reactive AI'],['fixed_paths','Fixed paths, ignore player'],['hybrid','Hybrid — light reactivity']]},
+  {id:'input_scheme_summary', label:'14. Summarize the full control scheme in your own words', type:'text'}
+]},
+
+collision: { icon:'💥', title:'Collision', groups:[
+  {sec:'Collision & Physics — deep dive'},
+  {id:'collision_philosophy', label:'1. [טעונה] Core philosophy: hitting traffic is (a) hard fail, (b) recoverable penalty, or (c) barely matters?', type:'single', req:1, options:[
+    ['hard_fail','Hard fail / instant reset'],['speed_penalty','Speed penalty, recoverable'],
+    ['minor_bounce','Minor bounce, barely matters'],['damage_accumulates','Damage accumulates to eventual failure']]},
+  {id:'collision_car_vs_traffic', label:'2. What happens on player-car vs NPC-traffic collision specifically?', type:'single', options:[
+    ['instant_crash','Instant crash-out'],['slow_continue','Slow down and continue'],['bounce_no_penalty','Bounce off, no penalty'],['spin_out','Spin out, lose control briefly']]},
+  {id:'collision_car_vs_obstacle', label:'3. What happens hitting a static obstacle (pothole, barrier, debris)?', type:'single', options:[
+    ['same_as_traffic','Same as traffic collision'],['lighter','Lighter penalty'],['harsher','Harsher penalty'],['visual_only','Purely visual, no penalty']]},
+  {id:'collision_car_vs_car_player', label:'4. Can players collide with EACH OTHER\'s cars (if same-screen)?', type:'single', options:[
+    ['full_collision','Yes, full collision'],['ghosted','Yes but ghosted — pass through'],['separate_lanes','No — separate lanes, never touch'],['not_applicable','N/A — no shared space']]},
+  {id:'hitbox_forgiveness', label:'5. [טעונה] How forgiving should hitboxes be — tight/punishing (skill-heavy) or generous (casual-friendly)?', type:'single', options:[
+    ['tight','Tight, punishing, skill-heavy'],['generous','Generous, forgiving, casual'],['medium','Medium, balanced']]},
+  {id:'damage_visual_model', label:'6. Does the car show visible damage after collisions?', type:'single', options:[
+    ['progressive','Yes, progressive damage'],['single_state','Yes, single damaged state'],['no_visual','No — purely functional']]},
+  {id:'damage_recovery', label:'7. Can accumulated damage/penalty be recovered mid-race?', type:'single', options:[
+    ['time_based','Yes, time-based recovery'],['via_action','Yes, via pickup/skill action'],['no','No — permanent until race ends']]},
+  {id:'crash_out_threshold', label:'8. At exactly what point (how many hits? how much damage?) is a player OUT of the race entirely, if ever?', type:'text'},
+  {id:'collision_recovery_animation', label:'9. After a hard collision, is there a forced recovery beat (e.g. righting yourself)?', type:'single', options:[
+    ['yes_forced','Yes, forced recovery beat'],['no_instant','No, instant resume'],['severe_only','Only on severe crashes']]},
+  {id:'collision_camera_response', label:'10. What should the CAMERA do on collision? (multi)', type:'multi', options:[
+    ['shake','Shake'],['zoom','Brief zoom'],['slowmo','Slow-mo beat'],['cut_replay','Cut to replay angle'],['nothing','Nothing, stays steady']]},
+  {id:'collision_audio_tiering', label:'11. Should crash sound intensity scale with impact severity, or one universal crash sound?', type:'single', options:[
+    ['tiered_severity','Tiered by severity'],['one_sound','One universal sound'],['tiered_object','Tiered by object type']]},
+  {id:'pedestrian_collision', label:'12. [טעונה] If pedestrians exist as hazards — is hitting one treated the same as a car (mechanically), or does tone require a softer treatment?', type:'single', options:[
+    ['same_as_car','Same as car collision'],['softer','Softer treatment — avoid realism'],['no_pedestrians','No pedestrians after all — too risky tonally']]},
+  {id:'multiplayer_collision_fairness', label:'13. [טעונה] Real-time multiplayer collisions must be network-fair. Server-authoritative, client-predicted with reconciliation, or async (ghosts) so this doesn\'t apply?', type:'text'},
+  {id:'collision_as_skill_expression', label:'14. [טעונה] Should skilled players be able to WEAPONIZE collisions (bump a rival off-line), or only ever hurt themselves?', type:'single', options:[
+    ['can_affect_others','Collisions can affect others'],['self_penalize_only','Collisions only self-penalize'],['not_applicable','N/A — no direct opponent contact']]},
+  {id:'obstacle_type_matrix', label:'15. List every obstacle/hazard type at launch and its collision penalty', type:'text', ph:"pothole = brief slow, no damage; barrier = hard stop + damage..."},
+  {id:'collision_engine_reuse', label:'16. [טעונה] Ignition\'s suspension/collision owner (Feel_RC_Buggy_Exploration + landing damper) is tuned for off-road jumps, not traffic hits. Extend it, or build a new traffic-specific model?', type:'single', options:[
+    ['extend','Extend Ignition\'s system'],['new_model','Build new traffic-specific model'],['hybrid','Hybrid — reuse suspension, new collision']]}
+]},
+
+content: { icon:'🎯', title:'Content', groups:[
+  {sec:'Content & Replayability'},
+  {id:'track_variety', label:'1. Track/map variety', type:'single', options:[
+    ['single','Single track'],['few','Few tracks (3–5, rotate weekly)'],['many','Many tracks (10+, unlock progressively)'],['generated','Procedurally generated each race']]},
+  {id:'events', label:'2. Events & challenges (multi)', type:'multi', options:[
+    ['daily','Daily challenges'],['weekly','Weekly tournaments'],['seasonal','Seasonal events'],['special_modes','Special modes (time trial, survival)'],['none','None — evergreen only']]},
+  {id:'retention_loops', label:'3. What makes players come back daily?', type:'text'},
+  {id:'seasonal_cadence', label:'4. How often should new content release?', type:'single', options:[
+    ['weekly','Weekly'],['biweekly','Biweekly'],['monthly','Monthly'],['no_cadence','No fixed cadence']]},
+  {id:'content_variety_priority', label:'5. Where should content investment go first?', type:'single', options:[
+    ['tracks_first','Tracks/themes first'],['cosmetics_first','Cosmetics first'],['balanced','Balanced, both']]}
+]},
+
+feelBalance: { icon:'🎮', title:'Game Feel', groups:[
+  {sec:'Game Feel & Balance'},
+  {id:'win_distribution', label:'1. Desired player win rate', type:'single', options:[
+    ['high','High (~70–80%) feel-good'],['moderate','Moderate (~50%) competitive'],['varied','Varied by skill']]},
+  {id:'comeback_mechanics', label:'2. Comeback mechanics — can trailing players catch up?', type:'single', options:[
+    ['yes','Yes — trailing gets help'],['minimal','Minimal — skill gap stands'],['situational','Situational (traffic, luck)']]},
+  {id:'game_tone', label:'3. Desired game tone (multi)', type:'multi', options:[
+    ['casual','Casual & fun'],['competitive','Competitive/ranked'],['strategic','Strategic'],['arcade','Arcade thrill'],['relaxing','Relaxing zen']]},
+  {id:'mastery_depth', label:'4. Easy to learn, hard to master (deep skill ceiling) — or purely accessible, low ceiling?', type:'text'},
+  {id:'failure_forgiveness', label:'5. When a player fails badly, how forgiving is the experience?', type:'single', options:[
+    ['harsh','Harsh, no mercy'],['gentle','Gentle — soft landing, rewards anyway'],['middle','Middle ground']]},
+  {id:'tutorial_approach', label:'6. How is the game taught to new players?', type:'single', options:[
+    ['explicit','Explicit tutorial screens'],['learn_by_play','Learn by playing, no tutorial'],['guided','Guided first race with character hints']]},
+  {id:'speed_perception_target', label:'7. Describe how FAST the game should feel at max speed', type:'text'},
+  {id:'mistake_punishment_curve', label:'8. Is one early mistake recoverable, or can it end your chances?', type:'text'}
+]},
+
+visualAesthetic: { icon:'🎨', title:'Visual', groups:[
+  {sec:'Visual Aesthetic & Reference'},
+  {id:'visual_style', label:'1. Which visual styles apply to your vision? (multi)', type:'multi', req:1, options:[
+    ['vibrant_casual','Vibrant & Casual (Match Masters / Candy Crush)','Bright playful colors; soft rounded shapes'],
+    ['neon_energetic','Neon & Energetic (arcade / cyberpunk)','Bold electric colors; high contrast; fast'],
+    ['minimalist','Minimalist & Clean (Apple / modern)','Whitespace; flat; sophisticated'],
+    ['realistic','Grounded & Realistic (racing sims)','Detailed cars; immersive'],
+    ['cartoon','Cartoon & Playful (Crossy Road)','Stylized; exaggerated; friendly']]},
+  {id:'reference_games', label:'2. Comparison games / visual references', type:'text', ph:"e.g. 'Match Masters UI + Crossy Road world'"},
+  {id:'reference_links', label:'3. Links to screenshots/videos to match', type:'text'},
+  {id:'ui_style', label:'4. UI style', type:'single', options:[
+    ['flat','Flat & minimalist'],['3d_beveled','3D & beveled (depth, glossy)'],['glassmorphism','Glassmorphism'],['neumorphism','Neumorphism'],['skeuomorphic','Skeuomorphic (real textures)']]},
+  {id:'button_style', label:'5. Button style', type:'single', options:[['rounded','Rounded & soft'],['sharp','Sharp & square'],['mixed','Mixed']]},
+  {id:'font_style', label:'6. Typeface personality', type:'single', options:[
+    ['sans_modern','Sans-serif modern'],['sans_geometric','Geometric sans (playful)'],['serif_elegant','Serif (elegant)'],['monospace','Monospace (technical/retro)']]},
+  {id:'time_of_day', label:'7. Time of day', type:'single', options:[['sunny','Always sunny'],['golden','Golden hour'],['night','Night (neon, moody)'],['varied','Varied per track']]},
+  {id:'weather', label:'8. Weather & atmosphere (multi)', type:'multi', options:[
+    ['clear','Clear only'],['rain','Rain'],['fog','Fog/mist depth'],['particles','Dust/sand particles'],['dynamic','Dynamic mid-race change']]},
+  {id:'traffic_density', label:'9. Traffic density', type:'single', options:[
+    ['sparse','Sparse (2–4 cars)'],['balanced','Balanced (5–8)'],['dense','Dense (10+, chaotic)'],['adjustable','Adjustable with difficulty']]},
+  {id:'scenery', label:'10. Roadside scenery (multi)', type:'multi', options:[
+    ['buildings','Buildings & storefronts'],['nature','Nature (trees, hills)'],['infrastructure','Billboards/signs/power lines'],['people','People & pedestrians'],['shops','Shops & commercial'],['minimal','Minimal — focus on road']]}
+]},
+
+colorType: { icon:'🌈', title:'Color', groups:[
+  {sec:'Color & Typography'},
+  {id:'primary_color', label:'1. Color families (primary + accents, multi)', type:'multi', req:1, options:[
+    ['orange_warm','Warm — Orange/Red/Gold'],['blue_cool','Cool — Blue/Cyan/Purple'],['green_fresh','Fresh — Green/Lime/Teal'],
+    ['pink_fun','Fun — Pink/Magenta/Purple'],['neutral','Neutral — Gray/White/Black'],['multi','Multi-color gradient/rainbow']]},
+  {id:'vibrance', label:'2. Vibrant or Pastel?', type:'single', options:[
+    ['vibrant','Vibrant — bold, saturated'],['pastel','Pastel — soft, calm'],['balanced','Balanced, mix by context']]},
+  {id:'hex_colors', label:'3. Must-have hex colors (if any)', type:'text', ph:"'#f97316 orange' / 'you pick'"},
+  {id:'color_meaning_system', label:'4. Should colors carry MEANING (like Ignition\'s locked palette — meaning-hues only on meaning objects)?', type:'single', options:[
+    ['yes_strict','Yes, strict meaning-color system'],['loose','Loose — mostly aesthetic, some meaning'],['no','No — purely aesthetic']]},
+  {id:'contrast_priority', label:'5. Priority: bold saturated contrast (pop), or softer harmonious blending?', type:'single', options:[
+    ['bold_contrast','Bold contrast, things pop'],['soft_harmony','Soft, harmonious blending']]},
+  {id:'font_pairing', label:'6. Should headers and body text use different typefaces, or one family throughout?', type:'single', options:[
+    ['two_faces','Two typefaces — display + body'],['one_family','One family throughout, different weights']]},
+  {id:'localization_hebrew', label:'7. Does UI/text need to support Hebrew (RTL) alongside English?', type:'single', options:[
+    ['hebrew_primary','Hebrew primary'],['english_primary','English primary'],['both_equal','Both, fully bilingual']]},
+  {id:'icon_style', label:'8. Icon style', type:'single', options:[
+    ['flat_solid','Flat solid shapes'],['outline','Outline/stroke icons'],['3d_rendered','3D rendered icons'],['hand_drawn','Hand-drawn/sketchy']]}
+]},
+
+environment: { icon:'🌆', title:'Environment', groups:[
+  {sec:'Highway Environment'},
+  {id:'road_width_lanes', label:'1. How many lanes should the busy two-lane... (you said "דו נתיבי") — confirm: exactly 2 lanes each direction, or does this vary?', type:'text'},
+  {id:'road_curvature', label:'2. How curvy should the generated road be — mostly straight with occasional bends, or constantly winding?', type:'single', options:[
+    ['mostly_straight','Mostly straight, occasional bends'],['constant_winding','Constantly winding'],['varies_by_theme','Varies by theme/difficulty']]},
+  {id:'bridges_tunnels', label:'3. You mentioned bridges and road textures as part of the game — should bridges/tunnels/ramps be common or rare set-pieces?', type:'single', options:[
+    ['common','Common — every race has several'],['rare','Rare — special moments'],['theme_dependent','Depends on the theme']]},
+  {id:'road_end_condition', label:'4. [טעונה] "Track is not a loop" — does the road eventually hard-end, or generate infinitely until the timer runs out?', type:'single', req:1, options:[
+    ['infinite_generation','Infinite generation until timer ends'],['hard_end_point','Hard end point (finish line exists)'],['very_long_finite','Very long but finite, unlikely to be reached']]},
+  {id:'theme_count_launch', label:'5. How many distinct highway themes at launch?', type:'single', options:[
+    ['one','One'],['two_three','2–3'],['four_plus','4+']]},
+  {id:'theme_identity', label:'6. What makes themes different from each other?', type:'text', ph:'roadside scenery, weather, time of day, building styles...'},
+  {id:'wind_effects', label:'7. You mentioned "מזרם אוויר" (air/wind effects) — what should this look/feel like? Visual only, or does it affect handling?', type:'text'},
+  {id:'landmark_density', label:'8. Should the highway have recognizable landmarks/set-pieces (a specific bridge, a famous building) for orientation, or stay generic/repeating?', type:'single', options:[
+    ['landmarks','Yes, recognizable landmarks'],['generic','Generic, repeating scenery'],['mix','Mix of both']]},
+  {id:'day_night_cycle_mid_race', label:'9. Can time-of-day change mid-race, or is it fixed per race?', type:'single', options:[
+    ['fixed','Fixed per race'],['changes','Can change mid-race']]},
+  {id:'roadside_danger_variety', label:'10. Beyond traffic — construction, bridges, ramps — what OTHER hazard types would you want considered?', type:'text'}
+]},
+
+carStyling: { icon:'🚗', title:'Cars', groups:[
+  {sec:'Car Styling & Customization'},
+  {id:'car_style', label:'1. Car aesthetic (multi influences OK)', type:'multi', options:[
+    ['cute_chunky','Cute & chunky (like Ignition)'],['sleek_sports','Sleek & sporty'],['realistic','Realistic'],['cartoon','Cartoon, exaggerated'],['hybrid','Hybrid — Ignition cute + more detail']]},
+  {id:'car_reuse', label:'2. Ignition car models — keep or evolve?', type:'single', options:[
+    ['keep_exact','Keep exact same cars'],['update','Update/refine models'],['new','New models, new style']]},
+  {id:'skin_style', label:'3. Skin/livery system', type:'single', options:[
+    ['ignition_zones','Keep Ignition RGBA zone-mask skins'],['full_paint','Full repaints + decals'],['cosmetic_only','Fixed skins only']]},
+  {id:'car_count_launch', label:'4. How many playable cars at launch?', type:'single', options:[['one','Just one'],['few','2–4'],['many','5+']]},
+  {id:'car_stat_differences', label:'5. Do different cars have different stats (speed/handling), or purely cosmetic?', type:'single', options:[
+    ['stat_differences','Stat differences between cars'],['cosmetic_only','Purely cosmetic — same stats']]},
+  {id:'npc_traffic_visual_variety', label:'6. How visually varied should NPC traffic cars be (buses, trucks, sedans) vs simple repeating models?', type:'text'}
+]},
+
+characterArt: { icon:'🎭', title:'Character', groups:[
+  {sec:'Character Design & Art — your friend\'s asset'},
+  {id:'character_species', label:'1. Is the character human, animal, robot, or a car-with-a-face?', type:'single', options:[
+    ['human','Human'],['animal','Animal'],['robot_mascot','Robot/mascot'],['car_with_face','Car with a face (anthropomorphized)'],['abstract_shape','Abstract shape']]},
+  {id:'character_name', label:'2. Does the character have a name already? If yes, what?', type:'text'},
+  {id:'character_voice', label:'3. Does the character speak (voice lines) or stay silent?', type:'single', options:[
+    ['full_voice','Full voice lines'],['text_bubbles','Text bubbles, no voice'],['sfx_only','Sound effects only, no words'],['silent','Fully silent']]},
+  {id:'art_style_character', label:'4. [טעונה] What ART STYLE is the character actually drawn in — this determines if it matches a 3D Unity game or needs a 2D overlay treatment', type:'single', req:1, options:[
+    ['flat_vector','Flat vector/illustrator 2D'],['3d_modeled','3D-modeled'],['pixel_art','Pixel art'],['hand_drawn','Hand-drawn 2D'],['dont_know_yet','Mixed / don\'t know yet']]},
+  {id:'character_2d_vs_3d_integration', label:'5. [טעונה] The game world is 3D. Should the character stay a strict 2D UI overlay (menus/HUD only), or does it need conversion into a 3D model to appear IN the world?', type:'single', req:1, options:[
+    ['2d_overlay_only','2D overlay only (UI/menus)'],['needs_3d_conversion','Needs 3D conversion'],['both','Both — 2D UI and 3D in-field']]},
+  {id:'character_ownership_rights', label:'6. [טעונה] Confirm the usage rights: full commercial use with no attribution required, or are there conditions (credit, non-commercial only, revocable)?', type:'text'},
+  {id:'character_relationship_to_player', label:'7. Is the character the PLAYER\'S avatar, or a separate mascot/narrator/rival?', type:'single', options:[
+    ['player_avatar','Player avatar (represents you)'],['mascot_narrator','Mascot/narrator'],['rival_opponent','Rival opponent'],['multi_role','All of the above, multi-role']]},
+  {id:'art_direction_reference_other', label:'8. Beyond Match Masters, any illustrators/mascots/characters (any game/brand) you want the art to feel close to?', type:'text'},
+  {id:'vector_effects_technical_format', label:'9. [טעונה] What format are the "vector effects" in — After Effects/Lottie, SVG, Illustrator artwork, Spine2D rig? This determines the Unity integration path.', type:'text'},
+  {id:'character_expression_range', label:'10. What emotional states should the character show? (multi)', type:'multi', options:[
+    ['happy_win','Happy / win'],['sad_lose','Sad / lose'],['surprised','Surprised / near-miss'],['angry','Angry / frustrated'],['neutral_idle','Neutral / idle'],['excited_turbo','Excited / turbo'],['sleepy','Sleepy / waiting']]},
+  {id:'character_scale_presence', label:'11. Relative screen size when featured', type:'single', options:[
+    ['full_screen_hero','Full-screen hero moment (loading/results)'],['small_corner','Small corner widget'],['both','Both, depending on context']]},
+  {id:'character_animation_source', label:'12. [טעונה] Who animates the character for game-specific poses (turbo react, victory dance) — your friend, or us (AI/Blender)?', type:'single', options:[
+    ['friend_more_frames','Friend provides more frames'],['we_animate','We animate ourselves (AI or Blender)'],['mix','Mix of both']]},
+  {id:'character_naming_law_conflict', label:'13. [טעונה] STORY_WORLD.md governs all Ignition names/voice/canon. Does this character go through that SAME naming law, or does LaNraCityChamp get its own separate story bible?', type:'text'},
+  {id:'character_licensing_credit', label:'14. If we use AI tools (NANO BANANA) to generate MORE assets in this character\'s style, acceptable — or must all character art come strictly from your friend\'s original files?', type:'single', options:[
+    ['ai_extension_ok','AI extension OK, matching style'],['friend_only','Friend\'s originals only'],['undecided','Undecided']]},
+  {id:'mascot_or_playable', label:'15. Could the character become a SELECTABLE/PLAYABLE driver skin later, or is it strictly a UI/menu mascot?', type:'single', options:[
+    ['could_become_playable','Could become playable later'],['strictly_ui','Strictly UI mascot forever'],['undecided','Undecided']]},
+  {id:'character_appearance', label:'16. Where does the character appear? (multi)', type:'multi', options:[
+    ['loading_screen','Loading screen'],['main_menu','Main-menu mascot'],['race_hud','Race HUD avatar'],['results','Victory/results celebration'],['tutorials','Tutorial guide'],['leaderboard','Leaderboard decoration'],['none','Not in v1']]}
+]},
+
+vfx: { icon:'✨', title:'VFX', groups:[
+  {sec:'Visual Effects & Juice'},
+  {id:'turbo_feedback', label:'1. Turbo feedback (multi)', type:'multi', options:[
+    ['trail','Smoke/particle trail'],['glow','Car glow aura'],['flash','Screen flash/pulse'],['speed_lines','Speed lines'],['sound_only','Sound only']]},
+  {id:'crash_feedback', label:'2. Crash feedback (multi)', type:'multi', options:[
+    ['dust','Dust cloud'],['shake','Screen shake'],['sparks','Sparks/debris'],['slowmo','Slow-mo beat'],['red_flash','Red damage flash']]},
+  {id:'speed_feedback', label:'3. Sense of speed (multi)', type:'multi', options:[
+    ['blur','Motion blur'],['hud_pulse','HUD pulse'],['cam_tilt','Camera tilt in curves'],['dof','Depth of field'],['road_lines','Road-line rush']]},
+  {id:'weather_vfx_intensity', label:'4. How intense should weather VFX (rain, dust) be — subtle atmosphere or dramatic screen-filling effects?', type:'single', options:[
+    ['subtle','Subtle atmosphere'],['dramatic','Dramatic, screen-filling'],['scales_with_difficulty','Scales with difficulty']]}
+]},
+
+audio: { icon:'🎵', title:'Audio', groups:[
+  {sec:'Audio Design'},
+  {id:'engine_sound', label:'1. Engine sound approach', type:'single', options:[
+    ['ignition_reuse','Reuse Ignition crossfaded loops'],['new_sound','New engine character'],['minimal','Minimal engine, music-first']]},
+  {id:'music_style', label:'2. Music style', type:'single', options:[
+    ['energetic_upbeat','Energetic (rock/electronic/hip-hop)'],['casual_chill','Casual chill (lofi/indie)'],['adaptive','Adaptive intensity layers'],['silent','Minimal/silent']]},
+  {id:'sfx_priority', label:'3. SFX priorities (multi)', type:'multi', options:[
+    ['crashes','Impacts/crashes'],['turbo','Turbo boost'],['ui','UI clicks'],['victory','Victory fanfare'],['ambient','Ambient traffic']]},
+  {id:'announcer_presence', label:'4. Should there be an announcer voice (race start, leaderboard callouts), like Ignition\'s?', type:'single', options:[
+    ['yes','Yes, announcer voice'],['no','No announcer'],['character_instead','The character mascot does this instead']]}
+]},
+
+animation: { icon:'🎬', title:'Motion', groups:[
+  {sec:'Animation & Motion'},
+  {id:'animation_style', label:'1. Animation style', type:'single', options:[
+    ['snappy','Snappy (200–300ms, arcade)'],['smooth','Smooth (500–800ms)'],['playful','Playful bouncy (overshoot)'],['minimal','Minimal/instant']]},
+  {id:'transition_style', label:'2. Screen transitions', type:'single', options:[
+    ['fade','Fade'],['slide','Slide'],['zoom','Zoom'],['creative','Creative themed effect']]}
+]},
+
+business: { icon:'💰', title:'Business', groups:[
+  {sec:'Core Monetization'},
+  {id:'business_model', label:'1. Primary business model', type:'single', req:1, options:[
+    ['free_ads','Free + ads'],['free_iap','Free + in-app purchases'],['free_hybrid','Free + ads + IAP'],['premium','Paid upfront ($2–5)'],['subscription','Subscription/season pass']]},
+  {id:'ad_strategy', label:'2. Ad strategy', type:'single', options:[
+    ['no_ads','No ads'],['optional','Optional — watch to earn'],['rewarded','Rewarded only'],['interstitial','Interstitial + rewarded mix'],['heavy','Heavy ad presence']]},
+  {sec:'Economy'},
+  {id:'currency_type', label:'3. Currency types (multi)', type:'multi', options:[
+    ['soft_currency','Soft (earned in-game)'],['hard_currency','Hard (premium, real money)'],['experience','XP/battle-pass points'],['seasonal','Seasonal currency']]},
+  {id:'currency_earn', label:'4. How is soft currency earned? (multi)', type:'multi', options:[
+    ['distance','By distance'],['placement','By placement'],['level_up','Level-ups/pass'],['daily_login','Daily login streak'],['challenges','Daily/weekly challenges'],['events','Events/tournaments']]},
+  {id:'currency_spend', label:'5. What is it spent on? (multi)', type:'multi', options:[
+    ['cosmetics','Car skins/liveries'],['characters','Character cosmetics'],['powerups','Single-use powerups'],['nothing','Nothing — pure cosmetic progression'],['battle_pass','Battle-pass tier skips']]},
+  {id:'coins_per_race', label:'6. Avg coins per race', type:'text', ph:'50–100 per 3-min race'},
+  {sec:'Shop & Cosmetics'},
+  {id:'shop_type', label:'7. Shop structure', type:'single', options:[
+    ['open','Open — everything always'],['rotating','Rotating daily/weekly'],['season','Seasonal themes'],['battle_pass','Battle-pass unlocks']]},
+  {id:'cosmetic_price', label:'8. Cosmetic price range', type:'single', options:[
+    ['budget','$0.99–2.99 items'],['mid','$2.99–7.99 bundles'],['premium','$7.99–19.99 exclusives'],['variable','Tiered by rarity']]},
+  {id:'cosmetic_obtain', label:'9. How are cosmetics obtained? (multi)', type:'multi', options:[
+    ['earned','Earned by playing'],['purchased','Bought with money'],['battle_pass','Battle pass'],['events','Event exclusives'],['free','Free basics']]},
+  {sec:'Retention'},
+  {id:'retention_hooks', label:'10. Engagement mechanics (multi)', type:'multi', options:[
+    ['daily_challenges','Daily challenges'],['login_bonus','Login streak bonus'],['battle_pass','Battle-pass progression'],['leaderboard','Weekly leaderboard reset'],['limited_energy','Energy/cooldown system'],['seasonal','Monthly seasonal content'],['none','Minimal — no FOMO']]},
+  {id:'progression_system', label:'11. Leveling system', type:'single', options:[
+    ['none','None'],['levels','Levels 1–100 + milestones'],['tier','Ranked tiers, seasonal reset'],['hybrid','Levels + ranks + pass']]},
+  {id:'spending_motivation', label:'12. Why would players spend money?', type:'text'},
+  {sec:'Fairness — hard line: no pay-to-win'},
+  {id:'pay_to_win', label:'13. Monetization impact on gameplay', type:'single', req:1, options:[
+    ['none','None — cosmetics only (matches GAME_DESIGN)'],['minimal','Quality-of-life only'],['power','Power advantage (conflicts with project rules!)']]},
+  {id:'fairness', label:'14. Can free players compete equally?', type:'single', options:[
+    ['equal','Yes — 100% equal, skill decides'],['mostly','Mostly — payers progress faster'],['pay_advantage','Payers have gameplay advantage']]},
+  {id:'monetize_character', label:'15. [טעונה] If the mascot character is used for marketing, should its skins be monetizable — or stay non-monetized as a thank-you to your friend who gifted it?', type:'single', options:[
+    ['monetize_ok','Monetizing character skins is fine'],['keep_free','Keep character non-monetized'],['undecided','Undecided']]},
+  {sec:'Targets'},
+  {id:'target_mau', label:'16. Target monthly active users', type:'text', ph:'100,000'},
+  {id:'target_revenue', label:'17. Target monthly revenue', type:'text', ph:'$5,000–50,000'},
+  {id:'target_arpu', label:'18. Target ARPU', type:'text', ph:'$0.50–1.50/user/month'},
+  {id:'revenue_driver', label:'19. Primary revenue drivers (top 2, multi)', type:'multi', options:[
+    ['ads','Ad impressions'],['cosmetics','Cosmetics'],['battle_pass','Battle pass'],['premium_currency','Premium currency packs'],['season_pass','Seasonal bundles']]},
+  {sec:'Strategy'},
+  {id:'monetization_philosophy', label:'20. Monetization philosophy in one sentence', type:'text'},
+  {id:'revenue_vs_happiness', label:'21. Revenue vs player happiness — what wins when they conflict?', type:'text'}
+]},
+
+tensions: { icon:'🔥', title:'Tensions', groups:[
+  {sec:'Loaded / Tension Questions — synthesis of everything above'},
+  {id:'tension_budget_vs_ethics', label:'1. [טעונה] Ignition avoids pay-to-win and RNG in outcomes as a hard line. You want LaNraCityChamp to generate income "in some way." Can this game monetize AGGRESSIVELY as long as it stays cosmetic-only, or do you want the same conservative approach as Ignition?', type:'text'},
+  {id:'tension_infinite_vs_timed', label:'2. [טעונה] "Track has no loop" but also "as far as possible in 3–5 minutes." A non-looping road eventually needs to be either infinite (generated forever) or hard-ended. Which is it, really?', type:'text'},
+  {id:'tension_modular_scope', label:'3. [טעונה] "Difficulty via modular load" plus "traffic, pedestrians, construction" as separate systems — should modularity apply to ALL of these independently, or is there one master "chaos" dial?', type:'text'},
+  {id:'tension_ignition_systems_reuse', label:'4. [טעונה] Reused Ignition systems (engine crossfade, drift-boost, RGBA skins) were tuned for an off-road EXPLORATION game. A dense-highway distance-racer has a different pace (constant micro-decisions, not exploration). Which specific systems do you want reused AS-IS, vs which need retuning?', type:'text'},
+  {id:'tension_cute_vs_competitive', label:'5. [טעונה] A "casual cute" aesthetic and a genuinely competitive Elo-ranked leaderboard can pull against each other — cute/casual games usually avoid harsh ranked pressure. Which wins when they conflict?', type:'text'},
+  {id:'tension_bots_on_leaderboard', label:'6. [טעונה] If bots fill empty leaderboard-competitive slots, is a placement earned partly against bots meaningful to you, or does that cheapen the ranking?', type:'text'},
+  {id:'tension_feedback_system_scope', label:'7. [טעונה] You want daily-gift + player-feedback collection uploaded to Drive for you to read. Should feedback be its OWN lightweight system (like this questionnaire\'s local server), or a proper in-game feature with a real backend (Firebase etc.) from day one?', type:'single', options:[
+    ['lightweight_local','Lightweight, like this questionnaire\'s server'],['proper_backend','Proper backend (Firebase) from day one'],['undecided','Undecided, revisit later']]},
+  {id:'tension_shared_repo', label:'8. [טעונה] Is LaNraCityChamp meant to SHARE a Unity project/codebase with Ignition (same repo, shared systems), or is it a fully separate project that merely borrows concepts?', type:'single', req:1, options:[
+    ['shared_repo','Shared repo/codebase with Ignition'],['separate_project','Fully separate project, borrows concepts only'],['undecided','Undecided']]}
+]}
+
+};
+
+/* ============ ENGINE — auto-adds "Other" to every choice question, auto-saves to server ============ */
+const TABS = Object.keys(QUESTIONS);
+let state = {};
+let activeTab = TABS[0];
+let saveTimer = null;
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+async function hydrate() {
+  let serverState = null;
+  try {
+    const res = await fetch('/api/answers', {cache:'no-store'});
+    if (res.ok) { const j = await res.json(); if (j && Object.keys(j).length) serverState = j; }
+  } catch(e) {}
+  if (serverState) {
+    state = serverState;
+  } else {
+    try { state = JSON.parse(localStorage.getItem('lanra_master_v2') || '{}'); } catch(e) { state = {}; }
+    if (Object.keys(state).length) queueSave(true);
+  }
+  activeTab = state.__tab && QUESTIONS[state.__tab] ? state.__tab : TABS[0];
+  render();
+}
+
+function render() {
+  const app = document.getElementById('app');
+  if (activeTab === 'summary') { app.innerHTML = summaryHtml(); wireSummary(); renderStatus(); return; }
+  const tab = QUESTIONS[activeTab];
+  let h = '';
+  for (const g of tab.groups) {
+    if (g.sec) { h += `<div class="secHead">${esc(g.sec)}</div>`; continue; }
+    const v = state[g.id];
+    const answered = Array.isArray(v) ? v.length > 0 : !!(v && String(v).trim());
+    h += `<div class="group${g.req?' req':''}${answered?' answered':''}" data-gid="${g.id}"><span class="qlabel">${esc(g.label)}</span>`;
+    if (g.type === 'text') {
+      h += `<textarea dir="auto" data-qid="${g.id}" placeholder="${esc(g.ph||'')}">${esc(v||'')}</textarea>`;
+    } else {
+      const inputType = g.type === 'multi' ? 'checkbox' : 'radio';
+      for (const opt of g.options) {
+        const [val, lbl, desc] = opt;
+        const checked = g.type === 'multi' ? (Array.isArray(v) && v.includes(val)) : v === val;
+        const oid = g.id + '__' + val;
+        h += `<label class="opt"><input type="${inputType}" name="${g.id}" id="${oid}" value="${val}" ${checked?'checked':''}><span class="lbl">${esc(lbl)}${desc?`<span class="desc">${esc(desc)}</span>`:''}</span></label>`;
+      }
+      // auto "Other" row
+      const otherChecked = g.type === 'multi' ? (Array.isArray(v) && v.includes('__other__')) : v === '__other__';
+      const otherText = state[g.id + '__other'] || '';
+      h += `<label class="opt"><input type="${inputType}" name="${g.id}" id="${g.id}__other_opt" value="__other__" ${otherChecked?'checked':''}><span class="lbl">אחר / Other</span></label>`;
+      h += `<div class="otherRow"><input type="text" data-otherfor="${g.id}" placeholder="פרט כאן..." value="${esc(otherText)}"></div>`;
+    }
+    h += `</div>`;
+  }
+  app.innerHTML = h;
+  renderStatus();
+}
+
+function renderStatus() {
+  const bar = document.getElementById('statusbar');
+  let h = '';
+  let totalQ = 0, doneQ = 0;
+  for (const key of TABS) {
+    const t = QUESTIONS[key];
+    const groups = t.groups.filter(g => g.id);
+    const done = groups.filter(g => { const v = state[g.id]; return Array.isArray(v) ? v.length>0 : !!(v && String(v).trim()); }).length;
+    totalQ += groups.length; doneQ += done;
+    const complete = done === groups.length;
+    h += `<span class="chip${activeTab===key?' activeTab':''}${complete?' done':''}" data-tab="${key}">${t.icon} ${t.title} ${done}/${groups.length}</span>`;
+  }
+  h += `<span class="chip${activeTab==='summary'?' activeTab':''}" data-tab="summary">📄 Summary</span>`;
+  bar.innerHTML = h;
+  bar.querySelectorAll('.chip[data-tab]').forEach(c => c.addEventListener('click', () => { activeTab = c.dataset.tab; state.__tab = activeTab; queueSave(false); render(); window.scrollTo(0,0); }));
+  document.getElementById('countChip').textContent = `${doneQ} / ${totalQ} שאלות`;
+  document.getElementById('progressFill').style.width = totalQ ? Math.round(doneQ/totalQ*100) + '%' : '0%';
+}
+
+function collectAndSave() {
+  const tab = QUESTIONS[activeTab];
+  if (!tab) return;
+  for (const g of tab.groups) {
+    if (!g.id) continue;
+    if (g.type === 'text') {
+      const el = document.querySelector(`[data-qid="${g.id}"]`);
+      if (el) state[g.id] = el.value;
+    } else if (g.type === 'multi') {
+      state[g.id] = Array.from(document.querySelectorAll(`input[name="${g.id}"]:checked`)).map(i => i.value);
+      const otherEl = document.querySelector(`[data-otherfor="${g.id}"]`);
+      if (otherEl) state[g.id + '__other'] = otherEl.value;
+    } else {
+      const el = document.querySelector(`input[name="${g.id}"]:checked`);
+      state[g.id] = el ? el.value : state[g.id];
+      const otherEl = document.querySelector(`[data-otherfor="${g.id}"]`);
+      if (otherEl) state[g.id + '__other'] = otherEl.value;
+    }
+  }
+  queueSave(true);
+}
+
+function queueSave(immediate) {
+  localStorage.setItem('lanra_master_v2', JSON.stringify(state));
+  document.querySelectorAll('.group[data-gid]').forEach(el => {
+    const v = state[el.dataset.gid];
+    const answered = Array.isArray(v) ? v.length > 0 : !!(v && String(v).trim());
+    el.classList.toggle('answered', answered);
+  });
+  setSavedChip('pending', 'שומר...');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(doServerSave, immediate ? 400 : 0);
+}
+
+async function doServerSave() {
+  try {
+    const res = await fetch('/api/save', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(state) });
+    if (!res.ok) throw new Error('bad status');
+    const t = new Date().toLocaleTimeString('he-IL');
+    setSavedChip('ok', 'נשמר לשרת ✓ ' + t);
+  } catch(e) {
+    setSavedChip('err', '⚠ לא נשלח לשרת — נשמר מקומית בלבד');
+  }
+}
+
+function setSavedChip(kind, text) {
+  const chip = document.getElementById('savedChip');
+  chip.textContent = text;
+  chip.className = kind === 'ok' ? '' : (kind === 'err' ? 'err' : 'pending');
+}
+
+document.getElementById('app').addEventListener('change', (e) => {
+  if (e.target.matches('input[type=radio], input[type=checkbox]')) {
+    // typing into an Other box while its option isn't checked: nothing to do here, handled on input listener below
+    collectAndSave();
+  }
+});
+document.getElementById('app').addEventListener('input', (e) => {
+  if (e.target.tagName === 'TEXTAREA') { collectAndSave(); return; }
+  if (e.target.matches('[data-otherfor]')) {
+    const gid = e.target.dataset.otherfor;
+    const optEl = document.getElementById(gid + '__other_opt');
+    if (optEl && e.target.value.trim() && !optEl.checked) { optEl.checked = true; }
+    collectAndSave();
+  }
+});
+
+function labeledAnswers() {
+  const out = {};
+  for (const key of TABS) {
+    const t = QUESTIONS[key];
+    out[key] = {};
+    for (const g of t.groups) {
+      if (!g.id) continue;
+      const v = state[g.id];
+      const otherTxt = state[g.id + '__other'];
+      if (v == null || (Array.isArray(v) && !v.length) || (typeof v === 'string' && !v.trim())) { out[key][g.label] = null; continue; }
+      if (g.type === 'text') { out[key][g.label] = v; continue; }
+      const lookup = Object.fromEntries(g.options.map(([val,lbl]) => [val,lbl]));
+      const mapVal = (x) => x === '__other__' ? `Other: ${otherTxt || '(unspecified)'}` : (lookup[x] || x);
+      out[key][g.label] = Array.isArray(v) ? v.map(mapVal) : mapVal(v);
+    }
+  }
+  return out;
+}
+
+function summaryMarkdown() {
+  const la = labeledAnswers();
+  let md = '# LaNraCityChamp — Questionnaire Answers\n';
+  for (const key of TABS) {
+    md += `\n## ${QUESTIONS[key].icon} ${QUESTIONS[key].title}\n`;
+    for (const [label, v] of Object.entries(la[key])) {
+      if (v == null) { md += `- ${label}: (not answered)\n`; continue; }
+      md += `- ${label}: ${Array.isArray(v) ? v.join(' | ') : v}\n`;
+    }
+  }
+  return md;
+}
+
+function summaryHtml() {
+  return `<div class="secHead">Live summary — updates as you answer</div>
+    <div id="summaryBox">${esc(summaryMarkdown())}</div>
+    <button class="btn" id="copyBtn">📋 Copy summary</button>
+    <button class="btn gray" id="clearBtn">🗑 Reset all answers</button>`;
+}
+
+function wireSummary() {
+  document.getElementById('copyBtn').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(summaryMarkdown()); document.getElementById('copyBtn').textContent = '✓ Copied'; }
+    catch(e) { alert('Select the text manually and copy.'); }
+  });
+  document.getElementById('clearBtn').addEventListener('click', () => {
+    if (confirm('Delete ALL saved answers (on this device AND the server)?')) {
+      state = { __tab: 'visionGoal' };
+      localStorage.removeItem('lanra_master_v2');
+      doServerSave();
+      activeTab = 'visionGoal';
+      render();
+    }
+  });
+}
+
+window.__getAnswers = () => ({ savedAt: null, raw: state, labeled: labeledAnswers(), markdown: summaryMarkdown() });
+
+hydrate();
+</script>
+</body>
+</html>

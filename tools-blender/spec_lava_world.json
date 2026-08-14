@@ -1,0 +1,63 @@
+{
+  "_comment": "Boaz 2026-08-04 (v2): the shape he drew — a circuit that LEAVES the loop and comes back. Built as a base rectangle (4 right 90s = +360) with four EXCURSION LOBES cut into the sides. Each lobe is left90 / out / right90 / across / right90 / back / left90, which nets ZERO turn and ZERO elevation, so lobes can be added or removed without breaking closure. Every lobe carries a climb out and the matching drop back — that is where the elevation change lives. Lobe depth (>=150m) and radii (>=30) keep parallel sections far wider apart than the 45m road, so the self-intersection guard leaves the layout alone.",
+  "theme": "volcano_lava",
+  "surface": "asphalt",
+  "seed": 73,
+  "rock_density": 1.8,
+  "peak_scale": 1.35,
+  "flora_density": 0.5,
+  "obstacles": 1.0,
+  "max_slope": 0.6,
+  "center_peak": 245,
+  "pieces": [
+    {"trackType": "straight", "length": 210, "elevation_change": 0},
+
+    {"trackType": "turn", "angle": 90, "dir": "left", "radius": 34},
+    {"trackType": "hill_up", "length": 170, "elevation_change": 62},
+    {"trackType": "turn", "angle": 90, "dir": "right", "radius": 32},
+    {"trackType": "jump", "length": 130, "gap": 19, "kick": 4.2},
+    {"trackType": "turn", "angle": 90, "dir": "right", "radius": 32},
+    {"trackType": "hill_up", "length": 170, "elevation_change": -62},
+    {"trackType": "turn", "angle": 90, "dir": "left", "radius": 34},
+
+    {"trackType": "straight", "length": 190, "elevation_change": 0},
+    {"trackType": "turn", "angle": 90, "dir": "right", "radius": 42},
+    {"trackType": "straight", "length": 200, "elevation_change": 0},
+
+    {"trackType": "turn", "angle": 90, "dir": "left", "radius": 30},
+    {"trackType": "hill_up", "length": 200, "elevation_change": 74},
+    {"trackType": "turn", "angle": 90, "dir": "right", "radius": 30},
+    {"trackType": "straight", "length": 150, "elevation_change": 0},
+    {"trackType": "turn", "angle": 90, "dir": "right", "radius": 30},
+    {"trackType": "hill_up", "length": 200, "elevation_change": -74},
+    {"trackType": "turn", "angle": 90, "dir": "left", "radius": 30},
+
+    {"trackType": "straight", "length": 180, "elevation_change": 0},
+    {"trackType": "turn", "angle": 90, "dir": "right", "radius": 42},
+    {"trackType": "straight", "length": 210, "elevation_change": 0},
+
+    {"trackType": "turn", "angle": 90, "dir": "left", "radius": 36},
+    {"trackType": "hill_up", "length": 180, "elevation_change": 56},
+    {"trackType": "turn", "angle": 90, "dir": "right", "radius": 34},
+    {"trackType": "bridge", "length": 150, "elevation_change": 0},
+    {"trackType": "turn", "angle": 90, "dir": "right", "radius": 34},
+    {"trackType": "hill_up", "length": 180, "elevation_change": -56},
+    {"trackType": "turn", "angle": 90, "dir": "left", "radius": 36},
+
+    {"trackType": "straight", "length": 190, "elevation_change": 0},
+    {"trackType": "turn", "angle": 90, "dir": "right", "radius": 42},
+    {"trackType": "straight", "length": 200, "elevation_change": 0},
+
+    {"trackType": "turn", "angle": 90, "dir": "left", "radius": 30},
+    {"trackType": "hill_up", "length": 160, "elevation_change": 48},
+    {"trackType": "turn", "angle": 90, "dir": "right", "radius": 30},
+    {"trackType": "straight", "length": 130, "elevation_change": 0},
+    {"trackType": "turn", "angle": 90, "dir": "right", "radius": 30},
+    {"trackType": "hill_up", "length": 160, "elevation_change": -48},
+    {"trackType": "turn", "angle": 90, "dir": "left", "radius": 30},
+
+    {"trackType": "straight", "length": 200, "elevation_change": 0},
+    {"trackType": "turn", "angle": 90, "dir": "right", "radius": 42},
+    {"trackType": "straight", "length": 180, "elevation_change": 0}
+  ]
+}

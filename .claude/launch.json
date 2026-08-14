@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lanra-questionnaire",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["tools/questionnaire/server.py", "8791"],
+      "port": 8791
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+---
+description: Nakama meta-game backend rules (auth, social, leaderboards, shop)
+globs: backend-nakama/**/*
+alwaysApply: false
+---
+
+# Backend — Nakama
+
+- Nakama owns: accounts/auth, social graph, leaderboards, shop, inventory, matchmaking.
+- **No direct DB access from the game.** All persistence goes through Nakama (proxy/gatekeeper).
+- Use `Protobuf`/`FlatBuffers` for payloads to minimize size.
+- Leaderboard writes are **server-validated** (race results come from the authoritative
+  game server, never directly from a player client).
+- Shop/inventory: cosmetic items only; enforce ownership server-side.
+- Write modules in Go (preferred for hot paths) or TypeScript; keep RPCs small and explicit.
+- Seasonal leaderboards with reset; store best lap/times with anti-cheat flags.
+
+## Forbidden
+- Selling competitive advantage.
+- Trusting client-submitted scores without authoritative-server verification.

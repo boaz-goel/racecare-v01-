@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 9aa6405ca9e514c6da567ca651fb2e47
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369232
+  packageName: Vector Shape Tool
+  packageVersion: 1.2.3
+  assetPath: Assets/ArtPirates/VS/Runtime/Components/VectorShapeLine.NavMesh.cs
+  uploadId: 964354

@@ -1,0 +1,18 @@
+{
+    "name": "com.dudy.vector-tool",
+    "version": "0.1.0",
+    "displayName": "Vector Shape Tool",
+    "description": "A vector shape editing tool for Unity that supports bezier control points and works with SpriteRenderer, SpriteMask, UI Image, RawImage, LineRenderer, PolygonCollider2D, EdgeCollider2D, SpriteShapeRenderer, ParticleSystem, and more.",
+    "unity": "2020.3",
+    "keywords": [
+        "vector",
+        "shape",
+        "bezier",
+        "sprite",
+        "2d"
+    ],
+    "author": {
+        "name": "ArtPirates"
+    },
+    "dependencies": {}
+}

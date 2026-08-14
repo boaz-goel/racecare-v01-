@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: acf21e44c2ca445f9aaedecae312c4d6
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369232
+  packageName: Vector Shape Tool
+  packageVersion: 1.2.3
+  assetPath: Assets/ArtPirates/VS/Runtime/Components/VectorShapeLine.FillSurface.cs
+  uploadId: 964354

@@ -1,0 +1,172 @@
+{
+  "name": "PirateIsland",
+  "_comment": "CARIBBEAN FLAGSHIP - Boaz's brief 2026-08-05. Twisting island circuit: white sand, thick tropical growth, wooden bridges, climbs and drops with views. Story pieces come from lap_pirate.py: wreck_gate (drive through it), skull_cave (landmark), volcano (horizon).",
+  "theme": "pirate_shore",
+  "surface": "asphalt",
+  "seed": 21,
+  "rock_density": 1.0,
+  "peak_scale": 1.25,
+  "flora_density": 1.05,
+  "obstacles": 0.0,
+  "center_peak": 150,
+  "pieces": [
+    {
+      "trackType": "straight",
+      "length": 190,
+      "elevation_change": 0
+    },
+    {
+      "trackType": "turn",
+      "angle": 45,
+      "dir": "right",
+      "radius": 48
+    },
+    {
+      "trackType": "hill_up",
+      "length": 130,
+      "elevation_change": 14
+    },
+    {
+      "trackType": "turn",
+      "angle": 90,
+      "dir": "right",
+      "radius": 40
+    },
+    {
+      "trackType": "straight",
+      "length": 95,
+      "elevation_change": 0
+    },
+    {
+      "trackType": "turn",
+      "angle": 45,
+      "dir": "left",
+      "radius": 34
+    },
+    {
+      "trackType": "hill_up",
+      "length": 120,
+      "elevation_change": -12
+    },
+    {
+      "trackType": "bridge",
+      "length": 130,
+      "elevation_change": 0
+    },
+    {
+      "trackType": "turn",
+      "angle": 90,
+      "dir": "right",
+      "radius": 46
+    },
+    {
+      "trackType": "straight",
+      "length": 150,
+      "elevation_change": 0
+    },
+    {
+      "trackType": "turn",
+      "angle": 45,
+      "dir": "right",
+      "radius": 52
+    },
+    {
+      "trackType": "hill_up",
+      "length": 140,
+      "elevation_change": 16
+    },
+    {
+      "trackType": "turn",
+      "angle": 45,
+      "dir": "left",
+      "radius": 30
+    },
+    {
+      "trackType": "turn",
+      "angle": 90,
+      "dir": "right",
+      "radius": 36
+    },
+    {
+      "trackType": "straight",
+      "length": 110,
+      "elevation_change": 0
+    },
+    {
+      "trackType": "bridge",
+      "length": 100,
+      "elevation_change": -8
+    },
+    {
+      "trackType": "turn",
+      "angle": 45,
+      "dir": "right",
+      "radius": 42
+    },
+    {
+      "trackType": "hill_up",
+      "length": 150,
+      "elevation_change": -16
+    },
+    {
+      "trackType": "turn",
+      "angle": 90,
+      "dir": "left",
+      "radius": 44
+    },
+    {
+      "trackType": "straight",
+      "length": 170,
+      "elevation_change": 0
+    },
+    {
+      "trackType": "turn",
+      "angle": 90,
+      "dir": "right",
+      "radius": 50
+    },
+    {
+      "trackType": "turn",
+      "angle": 45,
+      "dir": "right",
+      "radius": 32
+    },
+    {
+      "trackType": "hill_up",
+      "length": 120,
+      "elevation_change": 12
+    },
+    {
+      "trackType": "straight",
+      "length": 130,
+      "elevation_change": 0
+    },
+    {
+      "trackType": "turn",
+      "angle": 45,
+      "dir": "left",
+      "radius": 38
+    },
+    {
+      "trackType": "straight",
+      "length": 210,
+      "elevation_change": 0
+    },
+    {
+      "trackType": "turn",
+      "angle": 45,
+      "dir": "right",
+      "radius": 44
+    },
+    {
+      "trackType": "hill_up",
+      "length": 140,
+      "elevation_change": -6
+    },
+    {
+      "trackType": "straight",
+      "length": 160,
+      "elevation_change": 0
+    }
+  ]
+}

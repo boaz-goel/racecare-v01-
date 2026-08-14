@@ -1,0 +1,22 @@
+---
+description: C# and Unity 6 conventions for client and headless server
+globs: unity-client/**/*.cs,game-server/**/*.cs,Assets/**/*.cs
+alwaysApply: false
+---
+
+# C# / Unity 6 Conventions
+
+- PascalCase for public members/types; camelCase for private fields (optional `_` prefix).
+- Use `[SerializeField] private` for inspector config; avoid public fields.
+- Prefabs for reusable objects; no hard-coded scene references.
+- **Minimize per-frame allocations** (avoid LINQ/`new` in `Update`/`FixedUpdate`); cache components.
+- Physics in `FixedUpdate`; input read in `Update`; never gate gameplay on frame rate.
+- Keep MonoBehaviours thin; put logic in plain C# classes that are unit-testable.
+- One responsibility per script; group by module (`Gameplay`, `VehiclePhysics`, `Camera`, ...).
+
+```csharp
+// GOOD: cache + no per-frame alloc
+private Rigidbody _rb;
+private void Awake() => _rb = GetComponent<Rigidbody>();
+private void FixedUpdate() => _rb.AddForce(_thrust, ForceMode.Acceleration);
+```

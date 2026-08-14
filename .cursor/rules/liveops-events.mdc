@@ -1,0 +1,26 @@
+---
+description: LiveOps, events, marketing video, and support automation rules
+globs: liveops/**/*
+alwaysApply: false
+---
+
+# LiveOps & Ops Automation
+
+All autonomous agents here follow the **Guardrails Framework** (`docs/research.md §6.3`):
+Use Case · Systems Touched · Fields Allowed to Write · Confidence Threshold (≥90%) · Rollback Method.
+
+## Events
+- Auto-generate tournaments/events on engagement dips: theme, rewards, shop bundle,
+  missions, leaderboard rules. Rewards are cosmetic only.
+
+## Marketing video pipeline
+- Capture "highlight moments" on the server → generate clips.
+- Engines: Veo 3 (cinematic + audio), Runway (motion control), fal.ai (model flexibility),
+  Creatify (URL-to-Video + batch for TikTok/YouTube). Batch-localize per network.
+
+## Support
+- Fini (high-accuracy refunds/bans/recovery), Helpshift (in-game SDK), Pluno (complex technical).
+- Escalation must pass full context + reason + correct team routing.
+
+## RevOps
+- Celigo orchestrates CRM/ERP/billing; surface Upsell opportunities (cosmetic) in real time.

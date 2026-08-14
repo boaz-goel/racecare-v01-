@@ -1,0 +1,21 @@
+---
+description: Kubernetes + Agones infrastructure rules for game servers
+globs: infra/**/*
+alwaysApply: false
+---
+
+# Infra — Kubernetes + Agones
+
+- Orchestrate game servers via Agones `Fleet` / `GameServer`.
+- **Protect live sessions:** set `eviction.safe: "Always"` (or `"Never"`) in the Fleet manifest
+  so active matches aren't killed during scale-down or node upgrades.
+- Use `priorities` (Counters/Lists) so scale-down removes empty servers first.
+- Run on **AWS Graviton (arm64)** for ~40% better price-performance.
+- Autoscale with **Karpenter / Fleetautoscaler**; avoid over-provisioning.
+- Edge via **AWS Global Accelerator**; DDoS protection via **AWS Shield**; servers in private subnets.
+- Prefer `RollingUpdate` strategy with sane `maxSurge`/`maxUnavailable`.
+- Manage everything as IaC (Terraform/Helm); right-size CPU/memory requests.
+
+## Forbidden
+- Terminating pods with active players.
+- Public-internet exposure of game server pods (must sit behind accelerator/LB).

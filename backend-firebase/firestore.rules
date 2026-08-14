@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Players can only read/write their own profile
+    match /players/{uid} {
+      allow read:  if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Ghosts: authenticated players can read any ghost, write only their own
+    match /ghosts/{track}/records/{uid} {
+      allow read:  if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Leaderboards: read-only from client (written by Cloud Function via admin SDK)
+    match /leaderboards/{track}/entries/{uid} {
+      allow read: if request.auth != null;
+      allow write: if false; // Cloud Function only
+    }
+  }
+}

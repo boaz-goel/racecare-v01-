@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 380b823a568c54a4d96a28665838aad5
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369232
+  packageName: Vector Shape Tool
+  packageVersion: 1.2.3
+  assetPath: Assets/ArtPirates/VS/Demo/Animations/Root.controller
+  uploadId: 964354

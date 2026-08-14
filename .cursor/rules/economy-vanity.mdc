@@ -1,0 +1,21 @@
+---
+description: Cosmetic-only economy and vanity/customization rules
+globs: unity-client/**/Economy/**/*.cs,backend-nakama/**/*
+alwaysApply: false
+---
+
+# Economy — Cosmetic Only + Vanity
+
+Monetization sells **status, identity, rarity** — never power.
+
+## Rules
+- Real-money purchases are **cosmetic only**: skins, decals, urban graffiti, trails, garage,
+  animations, battle pass.
+- Vanity/Customization is a **core system**, not a side shop: per-player selectable, deep customization.
+- Ownership enforced server-side (Nakama). No client-trusted inventory.
+- Soft currency (earned) + premium currency (purchased); never gate competitive ability.
+- Be transparent about rarity/odds; prefer seasonal content over aggressive FOMO.
+
+## Forbidden
+- Any item that improves speed/grip/handling/lap performance for money.
+- Loot mechanics that hide competitive advantage behind randomness.

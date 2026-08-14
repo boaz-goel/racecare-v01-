@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RaceQuest — מערכת ניהול הפרויקט</title>
+<style>
+  :root{
+    --bg:#0d0d10; --panel:#16161c; --panel2:#1e1e26; --line:#2a2a34;
+    --ink:#f2f2f5; --mut:#9a9aa8; --gry:#6b6b78;
+    --red:#e63b3b;
+    --triage:#9aa7b5; --open:#ff5c5c; --wip:#f5b301; --verify:#2fd4c4;
+    --question:#a06bff; --block:#4aa3ff; --done:#39c46e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI",system-ui,Arial,sans-serif;line-height:1.5}
+  .wrap{max-width:1220px;margin:0 auto;padding:20px 16px 70px}
+  header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;
+    border-bottom:2px solid var(--red);padding-bottom:12px;margin-bottom:14px}
+  header.top h1{margin:0;font-size:24px}
+  header.top h1 span{color:var(--open)}
+  header.top .sub{color:var(--mut);font-size:12.5px;margin-top:2px}
+  .phase{margin-inline-start:auto;background:var(--panel2);border:1px solid var(--line);
+    border-radius:20px;padding:5px 13px;font-size:12px;color:var(--wip);white-space:nowrap}
+  .saved{font-size:11px;color:var(--done);opacity:0;transition:.3s}
+  .saved.show{opacity:1}
+
+  details.whatsnew{background:var(--panel);border:1px solid var(--line);border-radius:11px;
+    margin-bottom:14px;padding:0 14px}
+  details.whatsnew summary{cursor:pointer;list-style:none;padding:11px 0;font-size:13px;color:var(--wip);font-weight:600}
+  details.whatsnew summary::-webkit-details-marker{display:none}
+  details.whatsnew .b{font-size:12.5px;color:#d5d5de;padding-bottom:12px}
+  details.whatsnew .b b{color:var(--ink)}
+  details.whatsnew ul{margin:6px 0;padding-inline-start:20px} details.whatsnew li{margin:3px 0}
+
+  .toolbar{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+  .btn{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:9px;
+    padding:8px 13px;font-size:12.5px;cursor:pointer;transition:.12s;display:inline-flex;gap:6px;align-items:center}
+  .btn:hover{border-color:var(--gry)}
+  .btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+  .btn.primary:hover{filter:brightness(1.1)}
+  .btn.ghost{color:var(--mut)}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:9px;margin-bottom:16px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:11px;
+    padding:11px;cursor:pointer;transition:.15s;position:relative;overflow:hidden}
+  .stat:hover{transform:translateY(-1px)}
+  .stat.active{box-shadow:0 0 0 1px currentColor inset}
+  .stat .n{font-size:22px;font-weight:700;line-height:1}
+  .stat .l{font-size:11.5px;color:var(--mut);margin-top:4px}
+  .stat .bar{position:absolute;bottom:0;inset-inline-start:0;height:3px}
+
+  .progress-wrap{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:13px 15px;margin-bottom:16px}
+  .progress-wrap .head{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-bottom:8px}
+  .track{height:13px;background:var(--panel2);border-radius:7px;overflow:hidden;display:flex}
+  .track > i{display:block;height:100%}
+
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  .controls input.search{background:var(--panel);border:1px solid var(--line);color:var(--ink);
+    border-radius:9px;padding:9px 12px;font-size:13px;flex:1;min-width:200px}
+  .view-toggle{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  .view-toggle button{background:var(--panel);border:0;color:var(--mut);padding:8px 14px;font-size:12.5px;cursor:pointer}
+  .view-toggle button.on{background:var(--panel2);color:var(--ink)}
+  .chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .chip-row .lbl{font-size:11px;color:var(--gry);align-self:center;margin-inline-end:3px}
+  .chip{background:var(--panel);border:1px solid var(--line);color:var(--mut);border-radius:16px;
+    padding:5px 12px;font-size:12px;cursor:pointer;transition:.12s;white-space:nowrap}
+  .chip:hover{color:var(--ink)} .chip.on{background:var(--red);border-color:var(--red);color:#fff}
+  .count-line{font-size:12px;color:var(--mut);margin:4px 2px 10px}
+
+  .group{margin-bottom:10px;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--panel)}
+  .group > summary{cursor:pointer;list-style:none;padding:11px 14px;font-size:14.5px;font-weight:600;
+    display:flex;align-items:center;gap:9px;background:var(--panel2)}
+  .group > summary::-webkit-details-marker{display:none}
+  .group > summary .gcount{margin-inline-start:auto;font-size:11.5px;color:var(--mut);font-weight:400}
+  .group .gbody{padding:8px}
+  .subhead{font-size:11.5px;color:var(--wip);margin:9px 6px 5px;font-weight:600}
+
+  .item{background:var(--panel2);border:1px solid var(--line);border-inline-start:4px solid var(--gry);
+    border-radius:9px;padding:10px 12px;margin-bottom:7px;display:grid;
+    grid-template-columns:auto 1fr auto;gap:11px;align-items:start;transition:.15s}
+  .list-flat .item{background:var(--panel)}
+  .item.done-row{opacity:.62}
+  .prio{width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:5px}
+  .p-hi{background:var(--red)} .p-md{background:var(--wip)} .p-lo{background:var(--gry)}
+  .item .title{font-size:13.5px;font-weight:600}
+  .item.done-row .title{text-decoration:line-through;text-decoration-color:var(--gry)}
+  .item .note{font-size:12px;color:var(--mut);margin-top:3px;white-space:pre-wrap}
+  .item .meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:5px}
+  .tag{font-size:10px;color:var(--mut);background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+  .src{font-size:10px;color:var(--gry)}
+  .rightcol{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:150px}
+  .pill{font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px;text-align:center;white-space:nowrap;align-self:flex-end}
+  /* 3-state quick control */
+  .tri{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .tri button{flex:1;background:var(--panel);border:0;border-inline-start:1px solid var(--line);
+    color:var(--mut);font-size:10.5px;padding:5px 4px;cursor:pointer;transition:.1s;white-space:nowrap;font-weight:600}
+  .tri button:first-child{border-inline-start:0}
+  .tri button:hover{color:var(--ink)}
+  .tri button.on-open{background:var(--open);color:#1a0000}
+  .tri button.on-wip{background:var(--wip);color:#1a1200}
+  .tri button.on-done{background:var(--done);color:#04180b}
+  .rowbtns{display:flex;gap:4px;justify-content:flex-end}
+  .icon{background:none;border:1px solid var(--line);color:var(--mut);border-radius:6px;
+    min-width:26px;height:24px;font-size:12px;cursor:pointer;line-height:1}
+  .icon:hover{color:var(--ink);border-color:var(--gry)}
+  .empty{text-align:center;color:var(--gry);padding:40px;font-size:14px}
+
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-start;
+    justify-content:center;padding:36px 16px;z-index:50;overflow:auto}
+  .overlay.show{display:flex}
+  .modal{background:var(--panel);border:1px solid var(--line);border-radius:14px;width:100%;max-width:560px;padding:20px}
+  .modal h3{margin:0 0 14px;font-size:17px} .modal h3 span{color:var(--open)}
+  .field{margin-bottom:11px}
+  .field label{display:block;font-size:11.5px;color:var(--mut);margin-bottom:4px}
+  .field input,.field select,.field textarea{width:100%;background:var(--panel2);border:1px solid var(--line);
+    color:var(--ink);border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit}
+  .field textarea{min-height:64px;resize:vertical}
+  .frow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+  .modal-actions{display:flex;gap:8px;margin-top:16px}
+  @media(max-width:760px){ .frow{grid-template-columns:1fr} .rightcol{min-width:130px} }
+  footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--gry);text-align:center}
+  code{background:#000;padding:1px 5px;border-radius:4px;color:var(--wip);font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <h1>Race<span>Quest</span> — מערכת ניהול הפרויקט</h1>
+      <div class="sub">מערכת חיה · הוסף בקשות · סמן מצב בלחיצה · ארגן לפי נושאים · נשמר אוטומטית <span class="saved" id="saved">✓ נשמר</span></div>
+    </div>
+    <div class="phase">⚑ Phase 0</div>
+  </header>
+
+  <details class="whatsnew">
+    <summary>ℹ מה חדש בגרסה הזו — לחצו לפרטים</summary>
+    <div class="b">
+      <ul>
+        <li><b>בקרת 3 מצבים לכל משימה</b> — שלושה כפתורים בולטים בכל שורה: <b style="color:var(--open)">דורש עבודה</b> · <b style="color:var(--wip)">בעבודה</b> · <b style="color:var(--done)">בוצע</b>. לחיצה משנה צבע מיידית ומעבירה "בוצע" לתחתית הרשימה.</li>
+        <li><b>Inbox לבקשות חדשות</b> — כפתור "➕ בקשה חדשה": מדביקים בקשה, כותבים בשורה אחת מה לעשות איתה (שדה "פעולה/החלטה"), והיא נכנסת כ"חדש" עד שמחליטים.</li>
+        <li><b>עריכה מלאה</b> — ✎ עורך כותרת, פעולה, נושא, תת-נושא, עדיפות, מקור. אפשר גם למחוק.</li>
+        <li><b>ארגון לפי נושא ותת-נושא</b> — תצוגת "לפי נושא" מקבצת הכל; אפשר לפצל לתתי-קבוצות חדשות פשוט ע"י כתיבת שם תת-נושא חדש.</li>
+        <li><b>נשמר אוטומטית</b> במחשב שלך. ייצוא/ייבוא JSON להעברה בין מחשבים, ו"העתק סיכום" כדי להדביק לי בצ'אט.</li>
+        <li><b>מצבים משניים</b> (שאלה פתוחה · תקוע עליך · לאימות/שליחה) זמינים בחלון העריכה ומופיעים כתגית צבעונית.</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="toolbar">
+    <button class="btn primary" id="addBtn">➕ בקשה חדשה</button>
+    <button class="btn" id="exportBtn">⬇ ייצוא JSON</button>
+    <button class="btn" id="importBtn">⬆ ייבוא JSON</button>
+    <input type="file" id="importFile" accept=".json" style="display:none">
+    <button class="btn" id="copyBtn">📋 העתק סיכום לצ'אט</button>
+    <button class="btn ghost" id="resetBtn">↺ אפס לברירת מחדל</button>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="progress-wrap">
+    <div class="head"><span>התקדמות כוללת</span><span id="progtxt"></span></div>
+    <div class="track" id="track"></div>
+  </div>
+
+  <div class="controls">
+    <input class="search" id="search" placeholder="🔍 חיפוש חופשי...">
+    <div class="view-toggle">
+      <button id="vGroup" class="on">לפי נושא</button>
+      <button id="vList">רשימה שטוחה</button>
+    </div>
+  </div>
+  <div class="chip-row" id="areaChips"><span class="lbl">נושא:</span></div>
+
+  <div class="count-line" id="countLine"></div>
+  <div id="list"></div>
+
+  <footer>
+    RaceQuest Management System · נשמר בדפדפן (localStorage) + ייצוא/ייבוא JSON · קובץ: <code>docs/PROJECT-STATUS-BOARD.html</code>
+  </footer>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h3 id="modalTitle">בקשה <span>חדשה</span></h3>
+    <div class="field"><label>כותרת המשימה / הבקשה</label>
+      <input id="fTitle" placeholder="לדוגמה: להוסיף מסך הגדרות"></div>
+    <div class="field"><label>פעולה / החלטה — מה לעשות עם זה? (קצר)</label>
+      <textarea id="fNote" placeholder="בשורה אחת: מה ההחלטה או הצעד הבא..."></textarea></div>
+    <div class="frow">
+      <div class="field"><label>נושא</label><select id="fArea"></select></div>
+      <div class="field"><label>תת-נושא</label>
+        <input id="fSub" list="subList" placeholder="קבוצה חדשה או קיימת...">
+        <datalist id="subList"></datalist></div>
+      <div class="field"><label>עדיפות</label>
+        <select id="fPrio"><option value="hi">גבוהה</option>
+          <option value="md" selected>בינונית</option><option value="lo">נמוכה</option></select></div>
+    </div>
+    <div class="frow">
+      <div class="field" style="grid-column:span 2"><label>סטטוס</label>
+        <select id="fStat">
+          <option value="triage">חדש / לטריאז'</option>
+          <option value="open">דורש עבודה</option>
+          <option value="wip">בעבודה</option>
+          <option value="verify">לאימות / שליחה</option>
+          <option value="question">שאלה פתוחה</option>
+          <option value="block">תקוע עליך</option>
+          <option value="done">בוצע</option>
+        </select></div>
+      <div class="field"><label>מקור (אופציונלי)</label><input id="fSrc" placeholder="מסמך / שיחה"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn primary" id="saveItem">שמור</button>
+      <button class="btn" id="cancelItem">ביטול</button>
+      <button class="btn ghost" id="deleteItem" style="margin-inline-start:auto;display:none">🗑 מחק</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const AREAS = {
+  code:"ניקוי קוד", feel:"תחושת נהיגה", mp:"מולטיפלייר/לוקאלי",
+  cos:"קוסמטי/ויזואלי", ui:"UI", audio:"אודיו",
+  net:"בקאנד/רשת", build:"בילד/כלים", docs:"תיעוד/תהליך"
+};
+const S = {
+  triage:{l:"חדש",o:0,v:"--triage"}, open:{l:"דורש עבודה",o:1,v:"--open"},
+  wip:{l:"בעבודה",o:2,v:"--wip"}, verify:{l:"לאימות / שליחה",o:3,v:"--verify"},
+  question:{l:"שאלה פתוחה",o:4,v:"--question"}, block:{l:"תקוע עליך",o:5,v:"--block"},
+  done:{l:"בוצע",o:6,v:"--done"}
+};
+const STAT_ORDER=["triage","open","wip","verify","question","block","done"];
+const PRIO_ORDER={hi:0,md:1,lo:2};
+const KEY="rq_board_v2";
+const DATA_SEED = [{"t":"מחיקת 6 בוני מסלולים legacy (Hex/Modular/Forest/Casual)","a":"code","s":"open","p":"hi","note":"MinimalLoopTrackBuilder(06), ModularLoopTrackBuilder(07), ModularTrackSceneBaker(08), ForestSkillCircuitBuilder(10/21/22 — 1386 שורות!), ForestRaceSetupBuilder(12), CasualKartExperimentTrackBuilder(40/41). מסומנים 'never use' ב-CLAUDE.md.","src":"code scan §2","id":1,"sub":"Legacy / מחיקה"},{"t":"נתק את TestDriveTrackBuilder מ-LegacyFlatStadiumTrackBuilder לפני מחיקה","a":"code","s":"open","p":"md","note":"בונה 99 legacy עדיין נקרא ע\"י TestDriveTrackBuilder.Build() — לפצל לפני מחיקה.","src":"code scan §2","id":2,"sub":"Legacy / מחיקה"},{"t":"מחק 2 סקריפטים יתומים: MenuMusicSynth.cs, SceneryGroundAnchor.cs","a":"code","s":"open","p":"lo","note":"אין להם שום reference בקוד (בדוק GUID בסצנות לפני מחיקה). ניצחון קל.","src":"code scan §3","id":3,"sub":"יתומים"},{"t":"הכרע בין שתי מערכות תחושת-נהיגה מתחרות","a":"code","s":"question","p":"hi","note":"Stack A (חי): RealisticControlBaseline + ArcadeHandlingTuning. Stack B (ניסיוני): DrivingFeelProfile/Applier + DesignerHud + 3 עורכים. שתיהן מחילות preset מלא — מקור הבלבול 'איזו פעילה?'.","src":"code scan §1B","id":4,"sub":"כפילויות"},{"t":"נקה שאריות legacy: ChaseRunnerBotDriver, ChaseMinimapHud, HandlingBaselineCheckpoint","a":"code","s":"open","p":"md","note":"נקראים רק ע\"י setup היער הישן / snapshot קפוא. אפשר להסיר עם ה-legacy builders.","src":"code scan §1C,§2","id":5,"sub":"Legacy / מחיקה"},{"t":"סקירת 24 בוני-מסלולים חופפים ב-Editor/","a":"code","s":"open","p":"lo","note":"קנוני ל-Phase 0: CleanStadiumTrackKit + OvalTrackBuilder + TestDriveTrackBuilder. שאר: Myth/Tropicana/Desert/Drift/Difficulty/GP/Prototype — off-phase.","src":"code scan §1A","id":6,"sub":"כפילויות"},{"t":"פיצול קבצים ענקיים (>900 שורות)","a":"code","s":"open","p":"lo","note":"VehicleSuspensionVisual 1039, VehicleController 976 (ליבה), CarBodyStylist 944. מחיקת ה-legacy מורידה ~3,300 שורות מיידית.","src":"code scan §4","id":7,"sub":"רפקטור"},{"t":"אימות שאין setup כפול בשני ה-Mobile bootstraps","a":"code","s":"open","p":"lo","note":"MobileBootstrap (BeforeSceneLoad) + MobileRuntimeBootstrap (AfterSceneLoad) — לוודא שלא עושים אותו דבר.","src":"code scan §1F","id":8,"sub":"כפילויות"},{"t":"האצה מהירה מדי — למתוח עקומה ל-0→100≈3ש', 0→200≈8-10ש'","a":"feel","s":"open","p":"hi","note":"כרגע 0→200 ב-2 שניות, אין תחושת בנייה. ההמלצה מס' 1 בסקירה.","src":"RQ-REVIEW §3.2","id":9,"sub":"האצה ומהירות"},{"t":"ההגה ננעל במהירות — להעלות MinFractionAtTopSpeed ל-0.15-0.18","a":"feel","s":"open","p":"hi","note":"0.09-0.10 authority ב-250+ קמ\"ש = 'מרגיש כמו רכבת על פסים'. קריטי גם למסלול המושלם.","src":"RQ-REVIEW §3.3","id":10,"sub":"היגוי"},{"t":"בניית מטריצת ארכיטיפים (Blaze/Apex/Torque) — שער G1","a":"feel","s":"open","p":"hi","note":"לא קיימת בקוד חי. לשכפל _Tuning_RealisticControl ל-3 assets עם תקציב 300 נק'. המנוף הכי גבוה — פותח הכל.","src":"RQ-REVIEW §3.5 / MASTER-PLAN §11","id":11,"sub":"ארכיטיפים"},{"t":"מחק/חבר שדות כיול מתים (turnSpeed, gripAmount, bodyRoll...)","a":"feel","s":"open","p":"md","note":"VehicleController לא קורא אותם — ה-Feel Lab מכוונן ידיות פנטום.","src":"RQ-REVIEW §3.6","id":12,"sub":"כיול / ניקוי"},{"t":"עצור מוטציית פרמטרים באמצע מרוץ (angularDamping 0.95→0.7)","a":"feel","s":"open","p":"md","note":"drift שנתפס ע\"י ParamDriftWatch — רעש תחושה סמוי.","src":"RQ-REVIEW §3.6","id":13,"sub":"כיול / ניקוי"},{"t":"בחר מקור-אמת אחד למהירות מקסימלית","a":"feel","s":"question","p":"hi","note":"4 ערכים מתחרים (166/220/300/330) בדוקים+assets; mass 1680 runtime מול 2150 בקוד. שורש רגרסיות עבר.","src":"RQ-REVIEW §2.1","id":14,"sub":"האצה ומהירות"},{"t":"הפוך drift לתחרותי","a":"feel","s":"open","p":"md","note":"בוט grip מקיף 81.5ש' בלי drift. אם קו ללא-drift אופטימלי — ארכיטיפ Torque וכלכלת boost מתים מלידה.","src":"RQ-REVIEW §3.4","id":15,"sub":"Drift"},{"t":"הפעל מחדש מערכת FLOW ('מיומנות = מהירות')","a":"feel","s":"open","p":"lo","note":"rq_flow_enabled=0 כרגע — מקודד אך כבוי. A/B דרך הדגל הקיים אחרי נעילת בסיס.","src":"RQ-REVIEW §3.7","id":16,"sub":"מערכות מיומנות"},{"t":"כיול מחדש של מתלים (Suspension retune)","a":"feel","s":"verify","p":"md","note":"probe טלמטריה קיים; הכיול עצמו חלקי.","src":"COSMETICS §4","id":17,"sub":"פיזיקה / מתלים"},{"t":"באג: בוטים עומדים במקום אחרי rebuild של מסלול","a":"mp","s":"open","p":"hi","note":"חובה להריץ תפריט 34 (Spawn Bot Grid) לפני שמירה, אחרת הבוטים קופאים. פתוח.","src":"COSMETICS Known bugs","id":18,"sub":"באגים"},{"t":"התקנת Photon Fusion 2 (דורש חשבון + AppId)","a":"mp","s":"block","p":"hi","note":"מחליף את LAN v1 הזמני. חוסם: clients host-authoritative proxies, lap timing per-device, בוטים כבויים ב-LAN.","src":"RQ-REVIEW §5","id":19,"sub":"רשת / Fusion"},{"t":"שיפור מגבלות LAN multiplayer v1","a":"mp","s":"open","p":"md","note":"remote engine audio מפושט, timing per-device. גשר עד ש-Fusion נכנס.","src":"RACEQUEST_NETWORKING_SPEC","id":20,"sub":"רשת / Fusion"},{"t":"וריאנטים לגודל גלגלים ×3 — אימות בטלפון","a":"cos","s":"verify","p":"md","note":"קוד תוקן 07-10, ההתנהגות לא אומתה על מכשיר.","src":"COSMETICS §10","id":21,"sub":"אימות בטלפון"},{"t":"סינמטיקת מסוק — 3 flybys + מרדף top-3 בסיום","a":"cos","s":"verify","p":"md","note":"קיים רק intro cut + מסוק סביבתי. תיקון sceneLoaded נחת אך לא אומת.","src":"COSMETICS §1","id":22,"sub":"אימות בטלפון"},{"t":"עיצוב מחדש של שליטת drift (lift-height אנלוגי)","a":"cos","s":"verify","p":"md","note":"במקור, לא נבדק על מכשיר.","src":"COSMETICS §2","id":23,"sub":"אימות בטלפון"},{"t":"פידבק מהירות קיצונית (motion blur מלא + מנוע בשיא)","a":"cos","s":"verify","p":"md","note":"לא אומת.","src":"COSMETICS §3","id":24,"sub":"אימות בטלפון"},{"t":"תגובת collider לפי חומר (physics materials פר-משטח)","a":"cos","s":"verify","p":"md","note":"קיים, לא נבדק.","src":"COSMETICS §5","id":25,"sub":"אימות בטלפון"},{"t":"תיקון גודל עשן (whisper-scale)","a":"cos","s":"verify","p":"lo","note":"במקור, לא אומת שתוקן.","src":"COSMETICS §6","id":26,"sub":"אימות בטלפון"},{"t":"Ghost replay ('Chase Your Coach')","a":"cos","s":"verify","p":"lo","note":"GhostLapSystem.cs קיים, לא נבדק.","src":"COSMETICS §8","id":27,"sub":"אימות בטלפון"},{"t":"חומר כביש + בלאי + סימני צמיגים","a":"cos","s":"verify","p":"lo","note":"TireMarkVfx.cs + wear pass, לא נבדק.","src":"COSMETICS §9","id":28,"sub":"אימות בטלפון"},{"t":"הסר/החלף אפקט גלגל צהוב זוהר זול","a":"cos","s":"open","p":"lo","note":"לחקור FX אנרגיה מכובד במהירות שיא.","src":"COSMETICS §10","id":29,"sub":"אפקטים"},{"t":"Squash-stretch בנחיתה + עיוות צמיג","a":"cos","s":"open","p":"lo","note":"","src":"VISUAL_DESIGN_SPEC","id":30,"sub":"אפקטים"},{"t":"אנימציית בד ורוח (Section 11) — האפיון חתוך","a":"cos","s":"block","p":"md","note":"ההדבקה נקטעה — צריך שתשלים את שאר המפרט (דגלי בד/באנרים).","src":"COSMETICS §11","id":31,"sub":"אפקטים"},{"t":"מסך הגדרות + Credits","a":"ui","s":"open","p":"md","note":"","src":"MENU_UI_SPEC","id":32,"sub":"מסכים"},{"t":"מסך בחירת מסלול (previews, קושי, מס' הקפות)","a":"ui","s":"open","p":"md","note":"כיום רק GP circuit + stadium presets.","src":"MENU_UI_SPEC","id":33,"sub":"מסכים"},{"t":"מחוון קושי כהגדרה למשתמש","a":"ui","s":"open","p":"lo","note":"דרגות בוט קיימות דרך BotGridBuilder.","src":"MENU_UI_SPEC","id":34,"sub":"מסכים"},{"t":"פסי סטטיסטיקה בבחירת רכב","a":"ui","s":"open","p":"lo","note":"","src":"MENU_UI_SPEC","id":35,"sub":"מסכים"},{"t":"מסך תוצאות סיום מרוץ","a":"ui","s":"open","p":"md","note":"LapTracker.RaceFinished קיים, הפאנל חסר.","src":"MENU_UI_SPEC","id":36,"sub":"מסכים"},{"t":"פונט תצוגה בוגר → rq_font_v2.ttf","a":"ui","s":"open","p":"md","note":"rq_font.ttf (Titan One) מנוטרל כרגע. בקשה מפורשת.","src":"ASSET_PRODUCTION_CHECKLIST","id":37,"sub":"Assets / פונט"},{"t":"מנות asset דו-ממדי P0→P2 (bars, wheel, badges, decals...)","a":"ui","s":"open","p":"lo","note":"תור יצירה מתועדף.","src":"ASSET_PRODUCTION_CHECKLIST","id":38,"sub":"Assets / פונט"},{"t":"Split-screen local multiplayer","a":"ui","s":"open","p":"lo","note":"עתידי (FUTURE).","src":"MENU_UI_SPEC","id":39,"sub":"מסכים"},{"t":"שכבת שריקת טורבו על המנוע","a":"audio","s":"open","p":"lo","note":"","src":"SOUND_DESIGN_SPEC §1","id":40,"sub":"מנוע"},{"t":"מוזיקת רקע פר-biome","a":"audio","s":"open","p":"lo","note":"דורש tracks.","src":"SOUND_DESIGN_SPEC §2","id":41,"sub":"אפקטים"},{"t":"צלילי התנגשות/פגיעה","a":"audio","s":"open","p":"lo","note":"hook: BarrierGlide, VehicleContactResolver.","src":"SOUND_DESIGN_SPEC §3","id":42,"sub":"אפקטים"},{"t":"חריקת drift (מ-SlipAmount/IsDrifting)","a":"audio","s":"open","p":"lo","note":"","src":"SOUND_DESIGN_SPEC §4","id":43,"sub":"אפקטים"},{"t":"צליל הקפה + ביפים של ספירה לאחור","a":"audio","s":"open","p":"lo","note":"","src":"SOUND_DESIGN_SPEC §5","id":44,"sub":"אפקטים"},{"t":"התמדת leaderboard מקומי","a":"net","s":"open","p":"md","note":"LapTracker.BestLapTime הוא per-session בלבד.","src":"ANALYTICS_LEADERBOARD_SPEC","id":45,"sub":"Leaderboard"},{"t":"תיקון ניתוקים חוזרים של גשר mcp-unity","a":"build","s":"open","p":"md","note":"בילדים חייבים trigger ידני בתפריט. פתוח.","src":"COSMETICS Known bugs","id":46,"sub":"כלים / MCP"},{"t":"חיבור Blender MCP (מקומי) לבניית track pieces","a":"build","s":"block","p":"md","note":"הסקריפט create_track_pieces.py מוכן, אך Blender MCP לא מחובר.","src":"modular-track-pieces","id":47,"sub":"כלים / MCP"},{"t":"סריקה חד-פעמית לשאריות legacy","a":"build","s":"open","p":"md","note":"ChaseTagSession נאסר אך שרד. 'never use X' דורש ניקוי, לא רק איסור.","src":"RETROSPECTIVE §2","id":48,"sub":"ניקוי"},{"t":"בדיקת ביצועים בטלפון: 12 בוטים ב-300 קמ\"ש @ 60fps","a":"build","s":"open","p":"md","note":"לאמת על מכשיר (build 004) לפני הוספת עוד בוטים.","src":"RQ-REVIEW §3.8","id":49,"sub":"ביצועים"},{"t":"עדכן תיעוד סוכנים מיושן (CLAUDE.md, test-protocol)","a":"docs","s":"open","p":"md","note":"CLAUDE.md אומר 'Phase 0 flat oval' בעוד המסלול האמיתי Forest/GP. baseline נעול לא תואם asset בדיסק. מטעה סוכנים.","src":"RQ-REVIEW §2.6","id":50,"sub":"תהליך"},{"t":"כתוב מסמכי companion חסרים (⬜)","a":"docs","s":"open","p":"lo","note":"Topography & Interaction Spec, Vehicle Feel Spec, Presentation/UI/Audio Spec, Business Plan.","src":"MASTER-GAME-DESIGN Appendix","id":51,"sub":"אפיון"},{"t":"§7 מבנה שטח — ריק לגמרי, חוסם 3 מסמכים","a":"docs","s":"question","p":"hi","note":"מאפיין מרכזי (הר/עיר/אי)? כמה אזורים? מעברים בין רכבים? צווארי בקבוק מול נתיבים מקבילים? גודל מפה? זה השער למסלול המושלם.","src":"TERRAIN_MAP_SPEC §7","id":52,"sub":"אפיון"},{"t":"עוגני רכב לכל ארכיטיפ (רוחב כביש, זווית טיפוס, תקרת גובה)","a":"feel","s":"question","p":"hi","note":"מכונית: min/max רוחב, גבול banking. מסוק: אזורי hover, תקרה. מטוס: קוטר טבעת מול מוטת כנף. מזחלת: גבולות שיפוע.","src":"TERRAIN_MAP_SPEC §2","id":53,"sub":"ארכיטיפים"},{"t":"כללי אינטראקציה: מטבע משותף, גניבת דגל, סדר checkpoint","a":"mp","s":"question","p":"md","note":"שני שחקנים על אותו מטבע — ראשון בפריים / משותף / מפוצל? כללי מריבה על דגל?","src":"TERRAIN_MAP_SPEC §3","id":54,"sub":"Edge-cases"},{"t":"רגיסטר עיצובי: 'F1 luxury' מינימלי מול ארקייד רועש","a":"cos","s":"question","p":"md","note":"בחירה אחת שמכתיבה טיפוגרפיה, UI ואודיו. כנראה שילוב.","src":"MASTER-GAME-DESIGN Part 8","id":55,"sub":"שפה עיצובית"},{"t":"5 החלטות multiplayer edge-case (Q1-Q5)","a":"mp","s":"question","p":"md","note":"נזק מהתנגשות? כלל רחמים? בונוס catch-up? respawn מטבעות מיידי/5ש'? kick AFK?","src":"MULTIPLAYER-EDGE-CASES Appendix","id":56,"sub":"Edge-cases"},{"t":"מונטיזציה: מחיר, F2P מול תשלום מראש, קצב קוסמטיקה","a":"docs","s":"question","p":"lo","note":"","src":"MASTER-GAME-DESIGN Part 12","id":57,"sub":"עסקי"},{"t":"מי קהל היעד האמיתי?","a":"docs","s":"question","p":"md","note":"ה-playtesters לא היו קהל היעד — מקור בעיית 'השחקן האבוד'.","src":"MASTER-GAME-DESIGN Part 13","id":58,"sub":"עסקי"},{"t":"מלא שאלון תחושת נהיגה","a":"feel","s":"question","p":"md","note":"arcade↔sim, תגובת הגה, זמן בניית גז, אחיזה, drift, top speed, ו-3 הדברים הכי מציקים כרגע.","src":"driving-feel-questionnaire","id":59,"sub":"כיול / ניקוי"},{"t":"'The Remote' — שליטה אנכית מאוחדת (גז/בלם/הילוך/ניטרו)","a":"ui","s":"done","p":"md","note":"החליף 3 כפתורים לא נגישים.","src":"RETROSPECTIVE §1","id":60,"sub":"פקדים"},{"t":"באג הציפה תוקן סופית","a":"feel","s":"done","p":"hi","note":"אותר ל-Feel_RC_Buggy_Exploration.asset. טלמטריה: 0/482 דגימות באוויר, 4 גלגלים על הקרקע 100%. שער G0 הושג.","src":"RETROSPECTIVE §1 / RQ-REVIEW §4","id":61,"sub":"פיזיקה / מתלים"},{"t":"קערה מוטה 45° + כיול מהירות/ניטרו (300/450)","a":"feel","s":"done","p":"md","note":"על Tropicana.","src":"RETROSPECTIVE §1","id":62,"sub":"האצה ומהירות"},{"t":"מערכת אפקט מהירות → depth-of-field blur","a":"cos","s":"done","p":"md","note":"החליף motion blur מלא-פריים.","src":"RETROSPECTIVE §1","id":63,"sub":"אפקטים"},{"t":"פלטת UI שחור+אדום בוגרת + תיקון חפיפת dashboard","a":"cos","s":"done","p":"lo","note":"","src":"RETROSPECTIVE §1","id":64,"sub":"שפה עיצובית"},{"t":"שדרוג מרדף מסוק משטרה (זרקור, ביקון פועם)","a":"cos","s":"done","p":"lo","note":"","src":"RETROSPECTIVE §1","id":65,"sub":"אימות בטלפון"},{"t":"הסרת קוד legacy מת (ChaseTagSession)","a":"code","s":"done","p":"md","note":"","src":"RETROSPECTIVE §1","id":66,"sub":"Legacy / מחיקה"},{"t":"אתחול git repo + מסמכי checklist/design/vision","a":"docs","s":"done","p":"md","note":"","src":"RETROSPECTIVE §1","id":67,"sub":"תהליך"},{"t":"קולידרים לשולי כביש + ספירת הקפות מאומתת","a":"mp","s":"done","p":"hi","note":"TrackRoadColliderBaker.cs; פער 2מ' כביש→דשא; הקפה נספרת פעם אחת (81.48ש').","src":"RQ-REVIEW §4","id":68,"sub":"מרוץ ליבה"},{"t":"תיקון bootstrap AfterSceneLoad (heli/wheels/tiremark/ghost)","a":"cos","s":"done","p":"md","note":"עכשיו hook ל-sceneLoaded ומתחברים מחדש בסצנת המרוץ.","src":"COSMETICS 07-10","id":69,"sub":"אימות בטלפון"},{"t":"תיקון אי-התאמת רדיוס/מתלים בגלגלים","a":"feel","s":"done","p":"md","note":"ApplySuspensionForRadius() מאנטרפל; PlayerSkinApplier מנתב דרכו.","src":"COSMETICS 07-10","id":70,"sub":"פיזיקה / מתלים"},{"t":"מיני-מפה הועברה מפינה תחתונה למרכז-עליון","a":"ui","s":"done","p":"lo","note":"התנגשה עם אזור מגע היגוי/drift.","src":"COSMETICS 07-10","id":71,"sub":"פקדים"},{"t":"מערכת סוללת אנרגיה (EnergyBattery) במקום boost","a":"feel","s":"done","p":"md","note":"","src":"COSMETICS 07-10","id":72,"sub":"מערכות מיומנות"},{"t":"In-Race UI: טיימר, מיקומים, מיני-מפה, תג מהירות","a":"ui","s":"done","p":"md","note":"","src":"MENU_UI_SPEC","id":73,"sub":"פקדים"},{"t":"לולאת מנוע V8 פרוצדורלית + אודיו תפריט","a":"audio","s":"done","p":"lo","note":"חלקי.","src":"SOUND_DESIGN_SPEC","id":74,"sub":"מנוע"}];
+
+let DATA=load();
+let fArea="all",fStat="all",fText="",view="group",editId=null;
+
+function load(){
+  try{const raw=localStorage.getItem(KEY);
+    if(raw){const d=JSON.parse(raw);if(Array.isArray(d)&&d.length)return normalize(d);}}catch(e){}
+  return normalize(structuredClone(DATA_SEED));
+}
+function normalize(arr){
+  let max=0;arr.forEach(d=>{if(d.id>max)max=d.id;});
+  arr.forEach(d=>{if(d.id==null)d.id=++max;if(!d.sub)d.sub="כללי";if(!S[d.s])d.s="open";});
+  return arr;
+}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(DATA));flash();}catch(e){}}
+function flash(){const s=document.getElementById('saved');s.classList.add('show');
+  clearTimeout(window._st);window._st=setTimeout(()=>s.classList.remove('show'),1200);}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+function counts(){const c={all:DATA.length};STAT_ORDER.forEach(k=>c[k]=0);
+  DATA.forEach(d=>c[d.s]=(c[d.s]||0)+1);return c;}
+function cssv(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+
+function renderStats(){
+  const c=counts();
+  const cards=[{k:"all",l:"סה\"כ",v:"--ink"}].concat(
+    STAT_ORDER.map(k=>({k,l:S[k].l,v:S[k].v})));
+  document.getElementById('stats').innerHTML=cards.map(x=>{
+    const col=cssv(x.v);
+    return `<div class="stat ${fStat===x.k?'active':''}" data-k="${x.k}" style="color:${col}">
+      <div class="n" style="color:${col}">${c[x.k]||0}</div>
+      <div class="l">${x.l}</div>
+      <i class="bar" style="width:${Math.round((c[x.k]||0)/c.all*100)}%;background:${col}"></i></div>`;
+  }).join('');
+  document.querySelectorAll('.stat').forEach(el=>el.onclick=()=>{
+    fStat=fStat===el.dataset.k?'all':el.dataset.k;renderAll();});
+  const segOrder=["done","verify","wip","question","block","open","triage"];
+  document.getElementById('track').innerHTML=segOrder.map(k=>
+    `<i style="width:${(c[k]||0)/c.all*100}%;background:${cssv(S[k].v)}" title="${S[k].l}: ${c[k]||0}"></i>`).join('');
+  const pct=Math.round(c.done/c.all*100);
+  document.getElementById('progtxt').textContent=
+    `${c.done}/${c.all} בוצעו (${pct}%) · ${c.open} דורש עבודה · ${c.wip} בעבודה · ${c.question} שאלות`;
+}
+function renderAreas(){
+  const el=document.getElementById('areaChips');
+  let h='<span class="lbl">נושא:</span>';
+  h+=`<span class="chip ${fArea==='all'?'on':''}" data-a="all">הכל</span>`;
+  h+=Object.entries(AREAS).map(([k,v])=>{
+    const n=DATA.filter(d=>d.a===k).length;
+    return `<span class="chip ${fArea===k?'on':''}" data-a="${k}">${v} <b style="opacity:.55">${n}</b></span>`;}).join('');
+  el.innerHTML=h;
+  el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+    fArea=fArea===c.dataset.a?'all':c.dataset.a;renderAll();});
+}
+function filtered(){
+  const q=fText.trim().toLowerCase();
+  return DATA.filter(d=>(fArea==='all'||d.a===fArea)&&(fStat==='all'||d.s===fStat)&&
+    (!q||((d.t+' '+(d.note||'')+' '+(d.src||'')+' '+(d.sub||'')).toLowerCase().includes(q))));
+}
+function itemHTML(d){
+  const st=S[d.s];const col=cssv(st.v);
+  const tri=[["open","דורש עבודה"],["wip","בעבודה"],["done","בוצע"]].map(([k,l])=>
+    `<button class="${d.s===k?'on-'+k:''}" data-set="${d.id}:${k}">${l}</button>`).join('');
+  const secondary=["triage","verify","question","block"].includes(d.s);
+  return `<div class="item it-${d.s} ${d.s==='done'?'done-row':''}" data-id="${d.id}"
+      style="border-inline-start-color:${col}">
+    <span class="prio p-${d.p}" title="עדיפות"></span>
+    <div>
+      <div class="title">${esc(d.t)}</div>
+      ${d.note?`<div class="note">${esc(d.note)}</div>`:''}
+      <div class="meta"><span class="tag">${AREAS[d.a]||d.a}</span>
+        ${d.sub&&d.sub!=='כללי'?`<span class="tag">${esc(d.sub)}</span>`:''}
+        ${d.src?`<span class="src">📄 ${esc(d.src)}</span>`:''}</div>
+    </div>
+    <div class="rightcol">
+      <span class="pill" style="background:${col}22;color:${col}">${st.l}</span>
+      <div class="tri">${tri}</div>
+      <div class="rowbtns">
+        <button class="icon" data-edit="${d.id}" title="ערוך">✎</button>
+      </div>
+    </div>
+  </div>`;
+}
+function renderList(){
+  const rows=filtered();
+  rows.sort((a,b)=>(S[a.s].o-S[b.s].o)||(PRIO_ORDER[a.p]-PRIO_ORDER[b.p]));
+  document.getElementById('countLine').textContent=`מציג ${rows.length} מתוך ${DATA.length} פריטים`;
+  const list=document.getElementById('list');
+  if(!rows.length){list.className='';list.innerHTML='<div class="empty">אין פריטים בסינון הזה 🎯</div>';return;}
+  if(view==='list'){list.className='list-flat';list.innerHTML=rows.map(itemHTML).join('');}
+  else{
+    list.className='';
+    const areasIn=[...new Set(rows.map(d=>d.a))]
+      .sort((a,b)=>Object.keys(AREAS).indexOf(a)-Object.keys(AREAS).indexOf(b));
+    list.innerHTML=areasIn.map(a=>{
+      const inA=rows.filter(d=>d.a===a);
+      const subs=[...new Set(inA.map(d=>d.sub))];
+      const body=subs.map(sub=>{
+        const inS=inA.filter(d=>d.sub===sub);
+        return `<div class="subhead">▸ ${esc(sub)} (${inS.length})</div>`+inS.map(itemHTML).join('');
+      }).join('');
+      const done=inA.filter(d=>d.s==='done').length;
+      return `<details class="group" open><summary>${AREAS[a]||a}
+        <span class="gcount">${done}/${inA.length} בוצעו</span></summary>
+        <div class="gbody">${body}</div></details>`;
+    }).join('');
+  }
+  wire();
+}
+function wire(){
+  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openModal(+b.dataset.edit));
+  document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{
+    const [id,st]=b.dataset.set.split(':');setStatus(+id,st);});
+}
+function setStatus(id,st){
+  const d=DATA.find(x=>x.id===id);if(!d)return;
+  d.s=st;
+  persist();renderAll();
+}
+function fillSelects(){
+  document.getElementById('fArea').innerHTML=Object.entries(AREAS)
+    .map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  const subs=[...new Set(DATA.map(d=>d.sub))].filter(Boolean).sort();
+  document.getElementById('subList').innerHTML=subs.map(s=>`<option value="${esc(s)}">`).join('');
+}
+function openModal(id){
+  fillSelects();editId=id??null;
+  const del=document.getElementById('deleteItem');
+  document.getElementById('modalTitle').innerHTML=id!=null?'עריכת <span>משימה</span>':'בקשה <span>חדשה</span>';
+  if(id!=null){const d=DATA.find(x=>x.id===id);
+    fTitle.value=d.t;fNote.value=d.note||'';fArea.value=d.a;fSub.value=d.sub||'';
+    fPrio.value=d.p;fStat.value=d.s;fSrc.value=d.src||'';del.style.display='inline-flex';
+  }else{fTitle.value='';fNote.value='';fArea.value=(fArea!=='all'&&AREAS[fArea])?fArea:'cos';
+    fSub.value='';fPrio.value='md';fStat.value='triage';fSrc.value='שיחה';del.style.display='none';}
+  document.getElementById('overlay').classList.add('show');setTimeout(()=>fTitle.focus(),50);
+}
+function closeModal(){document.getElementById('overlay').classList.remove('show');editId=null;}
+function saveFromModal(){
+  const t=fTitle.value.trim();if(!t){fTitle.focus();return;}
+  const obj={t,note:fNote.value.trim(),a:fArea.value,sub:fSub.value.trim()||'כללי',
+    p:fPrio.value,s:fStat.value,src:fSrc.value.trim()};
+  if(editId!=null)Object.assign(DATA.find(x=>x.id===editId),obj);
+  else{obj.id=Math.max(0,...DATA.map(d=>d.id))+1;DATA.unshift(obj);}
+  persist();closeModal();renderAll();
+}
+function deleteCurrent(){if(editId==null)return;
+  if(confirm('למחוק את המשימה?')){DATA=DATA.filter(x=>x.id!==editId);persist();closeModal();renderAll();}}
+function exportJSON(){
+  const blob=new Blob([JSON.stringify(DATA,null,2)],{type:'application/json'});
+  const u=URL.createObjectURL(blob);const a=document.createElement('a');
+  a.href=u;a.download='racequest-board-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+  URL.revokeObjectURL(u);}
+function importJSON(file){const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);
+    if(Array.isArray(d)){DATA=normalize(d);persist();renderAll();alert('יובאו '+d.length+' פריטים.');}
+    else alert('קובץ לא תקין.');}catch(e){alert('שגיאה בקריאת הקובץ.');}};
+  r.readAsText(file);}
+function copySummary(){
+  const byArea={};DATA.forEach(d=>{(byArea[d.a]=byArea[d.a]||[]).push(d);});
+  const c=counts();let out='# RaceQuest — סיכום מצב\n\n';
+  out+=`בוצע ${c.done}/${c.all} · דורש עבודה ${c.open} · בעבודה ${c.wip} · לאימות ${c.verify} · שאלות ${c.question} · תקוע ${c.block} · חדש ${c.triage}\n\n`;
+  Object.keys(AREAS).forEach(a=>{if(!byArea[a])return;out+=`## ${AREAS[a]}\n`;
+    byArea[a].sort((x,y)=>S[x.s].o-S[y.s].o).forEach(d=>{
+      out+=`- [${S[d.s].l}] ${d.t}${d.note?' — '+d.note:''}\n`;});out+='\n';});
+  navigator.clipboard.writeText(out).then(()=>alert('הסיכום הועתק! אפשר להדביק לי בצ\'אט.'),
+    ()=>prompt('העתק ידנית:',out));}
+function resetAll(){if(confirm('לאפס לרשימת ברירת המחדל? כל השינויים שלך יימחקו.')){
+  DATA=normalize(structuredClone(DATA_SEED));persist();renderAll();}}
+
+function renderAll(){renderStats();renderAreas();renderList();}
+
+document.getElementById('search').addEventListener('input',e=>{fText=e.target.value;renderList();});
+document.getElementById('vGroup').onclick=()=>{view='group';vGroup.classList.add('on');vList.classList.remove('on');renderList();};
+document.getElementById('vList').onclick=()=>{view='list';vList.classList.add('on');vGroup.classList.remove('on');renderList();};
+document.getElementById('addBtn').onclick=()=>openModal(null);
+document.getElementById('saveItem').onclick=saveFromModal;
+document.getElementById('cancelItem').onclick=closeModal;
+document.getElementById('deleteItem').onclick=deleteCurrent;
+document.getElementById('overlay').onclick=e=>{if(e.target.id==='overlay')closeModal();};
+document.getElementById('exportBtn').onclick=exportJSON;
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=e=>{if(e.target.files[0])importJSON(e.target.files[0]);};
+document.getElementById('copyBtn').onclick=copySummary;
+document.getElementById('resetBtn').onclick=resetAll;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+renderAll();
+</script>
+</body>
+</html>

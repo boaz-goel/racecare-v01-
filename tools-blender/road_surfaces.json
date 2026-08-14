@@ -1,0 +1,19 @@
+{
+  "_comment": "Road surface look database — colors derived from ART_DIRECTION locked palette. COSMETIC ONLY: grip/physics stay identical (skill-fair, no surface lottery). The LLM may pick 'surface'; otherwise the theme default applies.",
+  "surfaces": {
+    "asphalt": { "hex": "211E2B", "roughness": 0.90, "kerbs": true,  "desc": "near-black pro racing tarmac (palette near-black, never pure #000)" },
+    "cement":  { "hex": "ACA5A9", "roughness": 0.85, "kerbs": true,  "desc": "pale worn concrete slabs" },
+    "stone":   { "hex": "6B667B", "roughness": 0.95, "kerbs": true,  "desc": "grey stone block road, old mountain pass" },
+    "sand":    { "hex": "D9B380", "roughness": 1.00, "kerbs": false, "desc": "packed Dune Sand rally stage" },
+    "snow":    { "hex": "EAF1E4", "roughness": 1.00, "kerbs": false, "desc": "packed snow piste" }
+  },
+  "theme_defaults": {
+    "_comment": "Boaz 2026-07-24: black asphalt is the standard pro-circuit look everywhere; stone/cement/sand/snow only when the LLM or spec explicitly asks",
+    "snow_mountain": "asphalt",
+    "pirate_shore": "asphalt",
+    "dragon_nest": "asphalt",
+    "amazon_forest": "asphalt",
+    "highland_castle": "asphalt",
+    "volcano_lava": "asphalt"
+  }
+}

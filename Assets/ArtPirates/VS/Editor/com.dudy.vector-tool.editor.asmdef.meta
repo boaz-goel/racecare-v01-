@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 50be57c9e624140a1ada25b6e295b40b
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369232
+  packageName: Vector Shape Tool
+  packageVersion: 1.2.3
+  assetPath: Assets/ArtPirates/VS/Editor/com.dudy.vector-tool.editor.asmdef
+  uploadId: 964354

@@ -1,0 +1,52 @@
+
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.Build.Reporting;
+using UnityEditor.SceneManagement;
+using System.Collections.Generic;
+
+public class BuildGame
+{
+    [MenuItem("Build/Production Build")]
+    public static void BuildProduction()
+    {
+        Debug.Log("BUILD: Starting production build");
+
+        string[] scenes = new string[]
+        {
+            "Assets/_Project/Scenes/SplashScreen.unity",
+            "Assets/_Project/Scenes/MainMenu.unity"
+        };
+
+        // Build for platform specified via environment or default to Android
+        BuildTarget target = BuildTarget.Android;
+        string outputPath = "Build/RaceQuest.apk";
+
+        // Check for environment variable to switch targets
+        string targetEnv = System.Environment.GetEnvironmentVariable("BUILD_TARGET");
+        if (targetEnv == "Windows")
+        {
+            target = BuildTarget.StandaloneWindows64;
+            outputPath = "Build/RaceQuest.exe";
+        }
+
+        BuildPlayerOptions buildPlayerOptions = new BuildPlayerOptions();
+        buildPlayerOptions.scenes = scenes;
+        buildPlayerOptions.locationPathName = outputPath;
+        buildPlayerOptions.target = target;
+        buildPlayerOptions.options = BuildOptions.None;
+
+        BuildReport report = BuildPipeline.BuildPlayer(buildPlayerOptions);
+        BuildSummary summary = report.summary;
+
+        if (summary.result == BuildResult.Succeeded)
+        {
+            Debug.Log("BUILD SUCCESS");
+            Debug.Log("Build Size: " + summary.totalSize + " bytes");
+        }
+        else if (summary.result == BuildResult.Failed)
+        {
+            Debug.Log("BUILD FAILED");
+        }
+    }
+}

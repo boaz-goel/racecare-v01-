@@ -1,0 +1,25 @@
+---
+description: How agents use MCP Unity and MCP Blender safely
+alwaysApply: false
+---
+
+# MCP Usage (Unity + Blender)
+
+## MCP Unity (`CoderGamester/mcp-unity`)
+- Use for Editor automation: `create_prefab`, `create_scene`, `update_component`,
+  `create_material`, `add_asset_to_scene`, `set_transform`.
+- Prefer **`batch_execute`** for multi-step edits (atomic, rollback on failure).
+- After code/gameplay/physics/DDA changes, run **`run_tests`**; check **`unity://logs`** for errors,
+  then `recompile_scripts` if needed.
+- Inspect scene via `unity://scenes-hierarchy` and `unity://gameobject/{id}` before editing.
+- Requires Unity 6+, Node 18+, WebSocket server (default port 8090) running in Editor.
+
+## MCP Blender (blender.org Lab)
+- Use for asset hygiene: data-block renaming, polygon reduction, outlier analysis
+  (high poly-count vs small on-screen size), mobile optimization.
+- **Security:** the Blender MCP runs LLM-generated code without guards — use an isolated
+  environment / VM; never point it at sensitive data.
+
+## Always
+Respect the Guardrails Framework: explicit scope, write-field allowlist, confidence threshold,
+and a rollback path for every automated change.

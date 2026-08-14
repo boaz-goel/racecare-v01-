@@ -1,0 +1,20 @@
+---
+description: Photon Fusion 2 networking rules — server-authoritative racing
+globs: unity-client/**/Net/**/*.cs,game-server/**/*.cs
+alwaysApply: false
+---
+
+# Netcode — Photon Fusion 2
+
+- **Server-authoritative.** The server (Unity Headless host) owns the truth. Client predicts.
+- Use **tick-based simulation**; drive vehicle physics from network input on fixed ticks.
+- Implement **client-side prediction + reconciliation (rollback)**; smooth remote players
+  via prediction-error correction, never snap.
+- **Validate on server:** lap time, checkpoint order/progression, max speed, collisions.
+  Reject impossible values; never trust client-reported results.
+- Keep payloads small; sync state, not redundant data.
+- Anti-cheat: verify average speed, track progress, and timing against tick history.
+
+## Forbidden
+- Awarding wins, lap times, or leaderboard entries from client values.
+- Gameplay-critical RNG on the client without server validation.

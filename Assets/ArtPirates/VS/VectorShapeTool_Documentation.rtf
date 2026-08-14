@@ -1,0 +1,839 @@
+{\rtf1\ansi\ansicpg1252\deff0\nouicompat
+{\fonttbl{\f0\fswiss\fcharset0 Arial;}{\f1\froman\fcharset0 Times New Roman;}{\f2\fmodern\fcharset0 Courier New;}}
+{\colortbl;\red0\green0\blue0;\red30\green100\blue180;\red80\green80\blue80;\red240\green240\blue240;}
+\paperw12240\paperh15840\margl1440\margr1440\margt1440\margb1440\widowctrl\hyphauto
+\f1\fs22\cf1
+\pard\qc\sb480\sa240\f0\fs44\b\cf2 Vector Shape Tool - Documentation\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 {\b Version 1.0.0}\par
+\pard\sb80\sa80 {\b Unity 2020.3 or later}\par
+\pard\sb80\sa80 {\b Author: Dudy}\par
+\pard\sb0\sa0\par
+\pard\sb120\sa120\brdrb\brdrs\brdrw10\brsp20 \par
+\pard\sb0\sa0\par
+\pard\sb360\sa120\f0\fs32\b\cf2 Table of Contents\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 1.  Introduction\par
+\pard\li360\fi-180\sb60\sa60 2.  Installation\par
+\pard\li360\fi-180\sb60\sa60 3.  Quick Start Guide\par
+\pard\li360\fi-180\sb60\sa60 4.  The Vector Shape Component\par
+\pard\li360\fi-180\sb60\sa60 5.  Output Modes\par
+\pard\li360\fi-180\sb60\sa60 6.  Scene View Editing\par
+\pard\li360\fi-180\sb60\sa60 7.  Shape Presets\par
+\pard\li360\fi-180\sb60\sa60 8.  Animation\par
+\pard\li360\fi-180\sb60\sa60 9.  Timeline Integration\par
+\pard\li360\fi-180\sb60\sa60 10.  SpriteShape Integration\par
+\pard\li360\fi-180\sb60\sa60 11.  API Reference\par
+\pard\li360\fi-180\sb60\sa60 12.  Troubleshooting\par
+\pard\li360\fi-180\sb60\sa60 13.  Support\par
+\pard\sb0\sa0\par
+\pard\sb120\sa120\brdrb\brdrs\brdrw10\brsp20 \par
+\pard\sb0\sa0\par
+\pard\sb360\sa120\f0\fs32\b\cf2 1. Introduction\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 Vector Shape Tool lets you create, edit, and animate vector shapes with bezier curves directly inside the Unity Editor. It provides a single unified component -- {\b Vector Shape} -- that supports 9 different output modes, from 3D mesh rendering to UI graphics, particle systems, physics colliders, and more.\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 Key Features\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b One component, 9 outputs} -- Switch between Renderer, Sprite Renderer, UI Graphic, Raw Image, Line, Particle, Collider, Edge Collider, and Sprite Mask with a single dropdown.\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Scene view editing} -- Click to select points, drag to move them, and adjust bezier tangent handles visually.\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Shape presets} -- Instantly apply Rectangle, Circle, Rounded Rectangle, Triangle, Pentagon, Hexagon, or Star shapes.\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Animation support} -- Keyframe individual points and tangents in Unity's Animation window.\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Timeline integration} -- Dedicated Timeline track for blending between shape clips.\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Production ready} -- Zero-allocation mesh rebuilds, version-guarded updates, and proper resource cleanup for mobile games.\par
+\pard\sb0\sa0\par
+\pard\sb120\sa120\brdrb\brdrs\brdrw10\brsp20 \par
+\pard\sb0\sa0\par
+\pard\sb360\sa120\f0\fs32\b\cf2 2. Installation\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 From the Unity Asset Store\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 1.  Open Unity.\par
+\pard\li360\fi-180\sb60\sa60 2.  Go to {\b Window > Asset Store} or {\b Window > My Assets}.\par
+\pard\li360\fi-180\sb60\sa60 3.  Search for {\b Vector Shape Tool}.\par
+\pard\li360\fi-180\sb60\sa60 4.  Click {\b Import} and follow the prompts.\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 From Disk (Local Package)\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 1.  Open Unity.\par
+\pard\li360\fi-180\sb60\sa60 2.  Go to {\b Window > Package Manager}.\par
+\pard\li360\fi-180\sb60\sa60 3.  Click the {\b +} button in the top left.\par
+\pard\li360\fi-180\sb60\sa60 4.  Select {\b Add package from disk...}.\par
+\pard\li360\fi-180\sb60\sa60 5.  Navigate to the folder containing {\f2\fs20 package.json} and select it.\par
+\pard\li360\fi-180\sb60\sa60 6.  The package will be imported into your project.\par
+\pard\sb0\sa0\par
+\pard\sb120\sa120\brdrb\brdrs\brdrw10\brsp20 \par
+\pard\sb0\sa0\par
+\pard\sb360\sa120\f0\fs32\b\cf2 3. Quick Start Guide\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 Step 1: Add the Component\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 1.  Select any GameObject in the Hierarchy (or create a new one).\par
+\pard\li360\fi-180\sb60\sa60 2.  In the Inspector, click {\b Add Component}.\par
+\pard\li360\fi-180\sb60\sa60 3.  Search for {\b Vector Shape} (under {\b Dudy > Vector Shape}).\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 Step 2: Choose an Output Type\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 In the Vector Shape component, use the {\b Output Type} dropdown to select how the shape will be used:\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Renderer} -- For 3D/2D world-space rendering.\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Graphic} -- For UI Canvas elements (replaces Image).\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Particle} -- For particle system mesh shapes.\par
+\pard\li360\fi-180\sb60\sa60 \bullet  See Section 5 for all 9 output modes.\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 Step 3: Create a Shape\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 1.  Click the {\b Create New Shape Asset} button in the Inspector.\par
+\pard\li360\fi-180\sb60\sa60 2.  Choose a save location and filename.\par
+\pard\li360\fi-180\sb60\sa60 3.  A default 100x100 rectangle shape will be created and assigned.\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 Step 4: Edit the Shape\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 1.  Click the {\b Edit Shape} button in the Inspector.\par
+\pard\li360\fi-180\sb60\sa60 2.  The scene view will show editable point handles.\par
+\pard\li360\fi-180\sb60\sa60 3.  Click and drag points to reshape.\par
+\pard\li360\fi-180\sb60\sa60 4.  Drag the yellow tangent handles to create curves.\par
+\pard\li360\fi-180\sb60\sa60 5.  Use the {\b Shape Presets} buttons (Rectangle, Circle, Star, etc.) to switch shapes.\par
+\pard\li360\fi-180\sb60\sa60 6.  Click {\b Stop Editing Shape} when finished.\par
+\pard\sb0\sa0\par
+\pard\sb120\sa120\brdrb\brdrs\brdrw10\brsp20 \par
+\pard\sb0\sa0\par
+\pard\sb360\sa120\f0\fs32\b\cf2 4. The Vector Shape Component\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 The {\b Vector Shape} component (VectorShapeHub) is the main entry point. It manages everything through three settings:\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 Shape\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 An asset reference to a {\b VectorShape} ScriptableObject. This stores the shape's point data (positions, tangents, point modes). Multiple GameObjects can share the same shape asset.\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 Output Type\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 A dropdown that determines how the shape is rendered or used. Changing this automatically adds/removes the required Unity components (MeshFilter, MeshRenderer, PolygonCollider2D, etc.). Only one output type can be active at a time.\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 Animatable\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 A toggle that adds the {\b VectorShapeAnimatable} helper component. Enable this when you plan to animate individual shape points using Unity's Animation window. When enabled, each point's position and tangents become keyframeable float properties.\par
+\pard\sb0\sa0\par
+\pard\sb120\sa120\brdrb\brdrs\brdrw10\brsp20 \par
+\pard\sb0\sa0\par
+\pard\sb360\sa120\f0\fs32\b\cf2 5. Output Modes\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 5.1 Renderer\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Unity Components}: MeshFilter + MeshRenderer\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Use Case}: World-space rendering with custom materials.\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Settings}: Material, sorting order, shadow casting.\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Notes}: Best for 3D scenes or 2D games not using SpriteRenderer sorting.\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 5.2 Sprite Renderer\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Unity Components}: MeshFilter + MeshRenderer (emulates SpriteRenderer behavior)\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Use Case}: 2D rendering with sorting layers.\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Settings}: Material, sorting layer, order in layer.\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Notes}: Uses the same mesh-based approach but configured for 2D sorting.\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 5.3 Graphic (UI)\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Unity Components}: MaskableGraphic + CanvasRenderer\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Use Case}: UI elements on a Canvas. Drop-in replacement for Unity's Image component.\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Requirements}: The GameObject must be a child of a Canvas.\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Notes}: Supports UI masking, raycasting, and layout. The RectTransform automatically resizes to fit the shape.\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 5.4 Raw Image (UI)\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Unity Components}: RawImage + CanvasRenderer\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Use Case}: Rasterizes the shape to a texture for UI display.\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Requirements}: The GameObject must be a child of a Canvas.\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Notes}: Useful when you need the shape as a texture rather than direct mesh rendering.\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 5.5 Line\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Unity Components}: LineRenderer\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Use Case}: Shape outline rendered as a line with rich visual options.\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Notes}: Only renders the outline, not the filled shape.\par
+\pard\sb0\sa0\par
+\pard\sb200\sa80\f0\fs22\b\cf2 Color / Gradient\b0\cf1\f1\par
+\pard\sb0\sa0\par
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl\b 
+Setting \cell Description
+\b0\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\b Use Gradient} \cell Toggle between a solid colour and a full gradient.
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\b Color} \cell Solid colour for the line (visible when Use Gradient is off).
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\b Gradient} \cell A Unity Gradient applied along the full line length (visible when Use Gradient is on).
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\b Loop Gradient} \cell When on, the gradient endpoint is forced to match the start colour so closed shapes blend seamlessly with no visible seam.
+\cell\row}
+\pard\sb0\sa0\par
+\pard\sb200\sa80\f0\fs22\b\cf2 Line Settings\b0\cf1\f1\par
+\pard\sb0\sa0\par
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl\b 
+Setting \cell Description
+\b0\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\b Line Width} \cell Width of the line in world units.
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\b Bake Mesh For Particles} \cell Exposes the polyline as a hidden MeshFilter so a Particle System can use this GameObject's mesh as its Shape source.
+\cell\row}
+\pard\sb0\sa0\par
+\pard\sb200\sa80\f0\fs22\b\cf2 Dash\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 Enable {\b Dashed Line} to render the outline as a dash-gap pattern.\par
+\pard\sb0\sa0\par
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl\b 
+Setting \cell Description
+\b0\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\b Dashed Line} \cell Enables dashed rendering.
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\b Dash Length} \cell Length of each visible dash stroke (world units). Keyframeable.
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\b Gap Length} \cell Length of each gap between dashes (world units). Keyframeable.
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\b Density} \cell Number of dash+gap cycles across the full line length. Higher = more, denser dashes. Keyframeable.
+\cell\row}
+\pard\sb0\sa0\par
+\pard\sb80\sa80 All three dash parameters can be keyframed in Unity's Animation window --- see Section 8.\par
+\pard\sb0\sa0\par
+\pard\sb200\sa80\f0\fs22\b\cf2 Wave\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 Applies a transverse sine/Perlin wave displacement to the line vertices.\par
+\pard\sb0\sa0\par
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl\b 
+Setting \cell Description
+\b0\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\b Enable Wave} \cell Activates wave displacement.
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\b Amplitude (A)} \cell Peak displacement distance in world units.
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\b Wavelength (?)} \cell Crest-to-crest distance as a fraction of total path length (0--1). 0.25 = 4 cycles across the shape.
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\b Wave Speed (v)} \cell Animation speed in path-fraction units per second. 0 = static.
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\b Phase (?)} \cell Phase offset in radians. Keyframeable for direct animation control.
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\b Random} \cell Blends from pure sine wave (0) to Perlin noise (1).
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\b Axes} \cell X / Y / Z axis overrides. When none are ticked, displacement is perpendicular to the path.
+\cell\row}
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 5.6 Particle\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Unity Components}: ParticleSystem + ParticleSystemRenderer\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Use Case}: Uses the shape mesh as the particle mesh.\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Settings}: All standard ParticleSystem settings.\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Notes}: The shape mesh is assigned to the ParticleSystemRenderer automatically. Uses double-buffered mesh updates for smooth animation.\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 5.7 Collider\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Unity Components}: PolygonCollider2D\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Use Case}: 2D physics collision using the shape's outline.\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Notes}: The collider path updates automatically when the shape changes.\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 5.8 Edge Collider\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Unity Components}: EdgeCollider2D\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Use Case}: Edge-based 2D physics collision.\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Notes}: Similar to Collider but uses edge collision instead of polygon fill.\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 5.9 Sprite Mask\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Unity Components}: SpriteMask\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Use Case}: Masks other SpriteRenderers using the shape.\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Notes}: The shape is converted to a sprite and assigned to the SpriteMask.\par
+\pard\sb0\sa0\par
+\pard\sb120\sa120\brdrb\brdrs\brdrw10\brsp20 \par
+\pard\sb0\sa0\par
+\pard\sb360\sa120\f0\fs32\b\cf2 6. Scene View Editing\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 Click the {\b Edit Shape} button in the Inspector to enter editing mode. The scene view will display interactive handles for all shape points.\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 Controls\b0\cf1\f1\par
+\pard\sb0\sa0\par
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl\b 
+Action \cell Input
+\b0\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+Select a point \cell Click on a point handle
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+Multi-select points \cell Ctrl/Cmd + Click
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+Box select \cell Alt + Drag
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+Move a point \cell Drag the position handle
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+Adjust curve tangent \cell Drag the yellow tangent handle
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+Add a point \cell Hover a segment edge and click the (+) handle
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+Remove a point \cell Right-click a point, or press Delete/Backspace
+\cell\row}
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 Point Modes\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 Each point has a mode that controls how its tangents behave:\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Corner} -- In and out tangents are independent. Creates sharp corners.\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Smooth} -- Tangents are aligned (opposite directions) but can have different lengths. Creates smooth curves.\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\b Symmetric} -- Tangents are aligned and equal length. Creates perfectly symmetric curves.\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 Grid Snapping\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 Enable {\b Grid Snapping} in the Inspector to snap point positions to a grid. Adjust the {\b Snap Size} to control the grid spacing.\par
+\pard\sb0\sa0\par
+\pard\sb120\sa120\brdrb\brdrs\brdrw10\brsp20 \par
+\pard\sb0\sa0\par
+\pard\sb360\sa120\f0\fs32\b\cf2 7. Shape Presets\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 The Inspector provides preset buttons to quickly set the shape to common forms. All presets automatically scale to 100x100 units.\par
+\pard\sb0\sa0\par
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl\b 
+Preset \cell Description
+\b0\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\b Rectangle} \cell 4-point rectangle with sharp corners
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\b Circle} \cell 4-point circle approximated with bezier curves
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\b Rounded Rect} \cell 8-point rectangle with rounded bezier corners
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\b Triangle} \cell 3-point equilateral triangle
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\b Pentagon} \cell 5-point regular polygon
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\b Hexagon} \cell 6-point regular polygon
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\b Star} \cell 10-point star with alternating inner/outer radii
+\cell\row}
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 Reset Shape & Transform\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 Click the {\b Reset Shape & Transform} button to reset the shape to a default 100x100 rectangle and reset the transform (position, rotation, scale) to default values.\par
+\pard\sb0\sa0\par
+\pard\sb120\sa120\brdrb\brdrs\brdrw10\brsp20 \par
+\pard\sb0\sa0\par
+\pard\sb360\sa120\f0\fs32\b\cf2 8. Animation\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 Setup\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 1.  Select the GameObject with the Vector Shape component.\par
+\pard\li360\fi-180\sb60\sa60 2.  Enable the {\b Animatable} toggle in the Inspector.\par
+\pard\li360\fi-180\sb60\sa60 3.  Open the {\b Animation} window (Window > Animation > Animation).\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 Keyframing Points\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 With the Animation window in record mode:\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 1.  Click {\b Edit Shape} to see the handles.\par
+\pard\li360\fi-180\sb60\sa60 2.  Move a point or tangent handle.\par
+\pard\li360\fi-180\sb60\sa60 3.  The Animation window will automatically create keyframes for the modified point's properties.\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 Each point exposes the following animatable properties:\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\f2\fs20 Point_X_PosX} / {\f2\fs20 Point_X_PosY} -- Point position\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\f2\fs20 Point_X_InTangentX} / {\f2\fs20 Point_X_InTangentY} -- Incoming bezier tangent\par
+\pard\li360\fi-180\sb60\sa60 \bullet  {\f2\fs20 Point_X_OutTangentX} / {\f2\fs20 Point_X_OutTangentY} -- Outgoing bezier tangent\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 Shape Morphing\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 To morph between two shapes (e.g., circle to star):\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 1.  Enable {\b Animatable}.\par
+\pard\li360\fi-180\sb60\sa60 2.  At frame 0, apply a Circle preset. Keyframe all points.\par
+\pard\li360\fi-180\sb60\sa60 3.  At frame 30 (or desired), apply a Star preset. Keyframe all points.\par
+\pard\li360\fi-180\sb60\sa60 4.  Unity will interpolate smoothly between the two shapes.\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 The preset system automatically pads shapes to the same point count to ensure smooth morphing.\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 Animating Line Properties\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 When the output type is {\b Line}, the following properties are directly keyframeable in the Animation window without needing the Animatable toggle:\par
+\pard\sb0\sa0\par
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl\b 
+Property \cell Path in Animation Window
+\b0\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+Dash Length \cell {\f2\fs20 VectorShapeLine.dashLength}
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+Gap Length \cell {\f2\fs20 VectorShapeLine.dashGap}
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+Density \cell {\f2\fs20 VectorShapeLine.dashDensity}
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+Wave Phase \cell {\f2\fs20 VectorShapeLine.noisePhase}
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+Wave Amplitude \cell {\f2\fs20 VectorShapeLine.noiseAmplitude}
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+Line Width \cell {\f2\fs20 VectorShapeLine.lineWidth}
+\cell\row}
+\pard\sb0\sa0\par
+\pard\sb80\sa80 To add these in the Animation window:\par
+\pard\li360\fi-180\sb60\sa60 1.  Select the GameObject, open the {\b Animation} window.\par
+\pard\li360\fi-180\sb60\sa60 2.  Click the red {\b Record} button.\par
+\pard\li360\fi-180\sb60\sa60 3.  Click {\b Add Property} ? expand the {\b Vector Shape (Script)} section.\par
+\pard\li360\fi-180\sb60\sa60 4.  Click the {\b +} next to any property to add it.\par
+\pard\li360\fi-180\sb60\sa60 5.  Set keyframes at different times by changing the value while recording.\par
+\pard\sb0\sa0\par
+\pard\sb120\sa120\brdrb\brdrs\brdrw10\brsp20 \par
+\pard\sb0\sa0\par
+\pard\sb360\sa120\f0\fs32\b\cf2 9. Timeline Integration\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 Adding a Vector Shape Track\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 1.  Open the {\b Timeline} window (Window > Sequencing > Timeline).\par
+\pard\li360\fi-180\sb60\sa60 2.  Click {\b +} (Add Track) and select {\b Vector Shape Track}.\par
+\pard\li360\fi-180\sb60\sa60 3.  Assign the GameObject with the Vector Shape component as the track's binding.\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 Creating Clips\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 1.  Right-click in the Timeline track and select {\b Add Clip}.\par
+\pard\li360\fi-180\sb60\sa60 2.  In the clip's Inspector, assign a {\b VectorShape} asset.\par
+\pard\li360\fi-180\sb60\sa60 3.  Add multiple clips with different shapes.\par
+\pard\li360\fi-180\sb60\sa60 4.  Shapes blend smoothly during clip transitions.\par
+\pard\sb0\sa0\par
+\pard\sb120\sa120\brdrb\brdrs\brdrw10\brsp20 \par
+\pard\sb0\sa0\par
+\pard\sb360\sa120\f0\fs32\b\cf2 10. SpriteShape Integration\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 To use Vector Shape Tool with Unity's SpriteShape system:\par
+\pard\sb0\sa0\par
+\pard\li360\fi-180\sb60\sa60 1.  Install the {\b 2D SpriteShape} package from Package Manager ({\f2\fs20 com.unity.2d.spriteshape}).\par
+\pard\li360\fi-180\sb60\sa60 2.  Go to {\b Edit > Project Settings > Player}.\par
+\pard\li360\fi-180\sb60\sa60 3.  Under {\b Scripting Define Symbols}, add: {\f2\fs20 VECTOR_TOOL_SPRITESHAPE}\par
+\pard\li360\fi-180\sb60\sa60 4.  Click {\b Apply}.\par
+\pard\li360\fi-180\sb60\sa60 5.  The SpriteShape output mode will become available.\par
+\pard\sb0\sa0\par
+\pard\sb120\sa120\brdrb\brdrs\brdrw10\brsp20 \par
+\pard\sb0\sa0\par
+\pard\sb360\sa120\f0\fs32\b\cf2 11. API Reference\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 VectorShape (ScriptableObject)\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 The data container for shape points.\par
+\pard\sb0\sa0\par
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl\b 
+Property / Method \cell Description
+\b0\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 Points} \cell List of ShapePoint structs
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 IsClosed} \cell Whether the shape is a closed polygon
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 CurveResolution} \cell Bezier subdivision quality (2-100)
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 PointCount} \cell Number of points in the shape
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 GetPoint(int index)} \cell Returns the ShapePoint at the given index
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 SetPoint(int index, ShapePoint point)} \cell Updates a point and notifies listeners
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 AddPoint(ShapePoint point)} \cell Appends a new point
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 InsertPoint(int index, ShapePoint point)} \cell Inserts a point at the given index
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 RemovePoint(int index)} \cell Removes a point (minimum 2 points)
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 SetPoints(List<ShapePoint> points)} \cell Replaces all points
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 SetClosed(bool closed)} \cell Sets whether the shape is closed
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 SetResolution(int resolution)} \cell Sets the bezier curve resolution
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 NotifyChanged()} \cell Manually triggers change notifications
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 OnShapeChanged} \cell Event fired when the shape data changes
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 Version} \cell Integer incremented on each change
+\cell\row}
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 ShapePoint (Struct)\b0\cf1\f1\par
+\pard\sb0\sa0\par
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx12000
+\pard\intbl\b 
+Field \cell Type \cell Description
+\b0\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx12000
+\pard\intbl 
+{\f2\fs20 position} \cell Vector2 \cell World-space position of the point
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx12000
+\pard\intbl 
+{\f2\fs20 inTangent} \cell Vector2 \cell Incoming bezier tangent (local offset)
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx12000
+\pard\intbl 
+{\f2\fs20 outTangent} \cell Vector2 \cell Outgoing bezier tangent (local offset)
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx12000
+\pard\intbl 
+{\f2\fs20 mode} \cell PointMode \cell Corner, Smooth, or Symmetric
+\cell\row}
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 VectorShapeHub (MonoBehaviour)\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 The main component users interact with.\par
+\pard\sb0\sa0\par
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl\b 
+Property / Method \cell Description
+\b0\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 Shape} \cell Get/set the VectorShape asset
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 OutputMode} \cell Get/set the active output mode enum
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 Animatable} \cell Get/set the animatable toggle
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 ActiveOutput} \cell The current output component (read-only)
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 AnimatableComponent} \cell The VectorShapeAnimatable component (read-only)
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 SyncComponents()} \cell Forces synchronization of all managed components
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 SyncShapeToActive()} \cell Pushes current shape to the active output
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 RebuildActive()} \cell Forces a mesh/visual rebuild
+\cell\row}
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 ShapePresets (Static Class)\b0\cf1\f1\par
+\pard\sb0\sa0\par
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl\b 
+Method \cell Description
+\b0\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 CreateRectangle(float w, float h)} \cell Creates rectangle points
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 CreateCircle(float radius)} \cell Creates circle points (4-point bezier)
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 CreateRoundedRectangle(float w, float h, float r)} \cell Creates rounded rectangle
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 CreatePolygon(int sides, float radius)} \cell Creates regular polygon
+\cell\row}
+{\trowd\trgaph80
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx4000
+\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\cellx8000
+\pard\intbl 
+{\f2\fs20 CreateStar(int points, float outer, float inner)} \cell Creates star shape
+\cell\row}
+\pard\sb0\sa0\par
+\pard\sb120\sa120\brdrb\brdrs\brdrw10\brsp20 \par
+\pard\sb0\sa0\par
+\pard\sb360\sa120\f0\fs32\b\cf2 12. Troubleshooting\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 Shape appears very small\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 If a shape appears at 1x1 size, click a shape preset (Circle, Rectangle, etc.) to reset it to the default 100x100 size. You can also click {\b Reset Shape & Transform}.\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 JobTempAlloc warnings in the Editor\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 These warnings ({\f2\fs20 Internal: JobTempAlloc has allocations...}) are a known Unity Editor bug that appears when a Particle System is active in the scene. They do not affect runtime performance and do not appear in builds.\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 Graphic output on Canvas shows wrong size\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 Make sure the GameObject is a child of a Canvas before selecting the Graphic output type. The RectTransform will automatically resize to match the shape bounds.\par
+\pard\sb0\sa0\par
+\pard\sb280\sa100\f0\fs26\b\cf2 FreeMoveHandle error in Unity 2020.3\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 This is handled automatically via conditional compilation. If you see this error, ensure you are using the latest version of the package.\par
+\pard\sb0\sa0\par
+\pard\sb120\sa120\brdrb\brdrs\brdrw10\brsp20 \par
+\pard\sb0\sa0\par
+\pard\sb360\sa120\f0\fs32\b\cf2 13. Support\b0\cf1\f1\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 For questions, bug reports, or feature requests, please contact us through the Unity Asset Store page or leave a review.\par
+\pard\sb0\sa0\par
+\pard\sb80\sa80 Thank you for using Vector Shape Tool!\par
+\pard\sb0\sa0\par
+}

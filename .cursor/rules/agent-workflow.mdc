@@ -1,0 +1,26 @@
+---
+description: How AI agents plan, split work, and stay safe (planner/workers + guardrails)
+alwaysApply: true
+---
+
+# Agent Workflow
+
+## Hierarchy (token-efficient)
+- **Planner:** reads `docs/` + relevant rules, splits into small tasks. Does not write big code.
+- **Workers (parallel, minimal context):** one task + only the relevant rule/skill each.
+  Domains: Unity client · Nakama backend · Infra · Blender assets · LiveOps.
+- **Reviewer:** checks against rules before merge.
+
+Give each worker the **minimum** context. Do not paste the whole vision into every task.
+
+## Guardrails Framework (mandatory for any autonomous agent)
+- **Use Case** — explicit scope.
+- **Systems Touched** — which systems it may access.
+- **Fields Allowed to Write** — hard allowlist; prevents data destruction.
+- **Confidence Threshold** — e.g. 90% before acting autonomously.
+- **Rollback Method** — how to restore prior state on error.
+
+## Discipline
+- Verify APIs exist before using them; don't hallucinate signatures.
+- Use `batch_execute` (atomic + rollback) for multi-step Unity edits.
+- Run `run_tests` after gameplay/physics/DDA changes.

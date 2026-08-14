@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d576dccdc090e49b29347dbdcd95521c
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 7400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369232
+  packageName: Vector Shape Tool
+  packageVersion: 1.2.3
+  assetPath: Assets/ArtPirates/VS/Demo/Animations/Blend2.anim
+  uploadId: 964354

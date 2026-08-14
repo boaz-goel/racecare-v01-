@@ -1,0 +1,24 @@
+---
+description: Procedural track generation (splines) and dynamic difficulty (DDA/CEI)
+globs: unity-client/**/Track/**/*.cs,Assets/**/Track/**/*.cs
+alwaysApply: false
+---
+
+# Track PCG + DDA
+
+## PCG (Splines)
+- Build tracks from **Cubic Bezier splines**; sweep a 2D road profile along the spline.
+- Use the tangent vector for visual continuity (no twisting/warping).
+- Assemble pre-authored, difficulty-graded **chunks** (no purely random spawning).
+- Every chunk carries metadata: `cornering`, `speedDemand`, `grip`, `shortcuts`,
+  `elevation`, `slope`, `exposure` (cliff-edge risk), and `vehicleAdvantage`.
+
+## DDA (skill-preserving)
+- Measure player performance (lap times, driving mistakes, **CEI** = Cornering Efficiency Index).
+- Adjust structure in real time to keep the player in **flow** (e.g. extend straights or add S-curves)
+  per their vehicle archetype.
+- **No rubber banding** that punishes good players.
+
+## Verticality (skill dimension)
+Use `elevation`/`slope`/`exposure` to create climbs and cliff-edge corners as a skill layer.
+Pairs with the cinematic drone camera.

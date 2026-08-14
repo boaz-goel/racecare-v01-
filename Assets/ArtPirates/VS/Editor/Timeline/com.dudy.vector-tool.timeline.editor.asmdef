@@ -1,0 +1,21 @@
+{
+    "name": "com.dudy.vector-tool.timeline.editor",
+    "rootNamespace": "Dudy.VectorTool.Timeline.Editor",
+    "references": [
+        "com.dudy.vector-tool",
+        "com.dudy.vector-tool.timeline",
+        "Unity.Timeline",
+        "Unity.Timeline.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

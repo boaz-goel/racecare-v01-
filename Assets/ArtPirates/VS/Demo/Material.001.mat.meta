@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 0f0ae273c5ca44bb396b404c09b2356e
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369232
+  packageName: Vector Shape Tool
+  packageVersion: 1.2.3
+  assetPath: Assets/ArtPirates/VS/Demo/Material.001.mat
+  uploadId: 964354

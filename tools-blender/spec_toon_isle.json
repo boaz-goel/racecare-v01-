@@ -1,0 +1,172 @@
+{
+  "name": "ToonIsle",
+  "_comment": "TOON ISLE - Boaz diorama reference 2026-08-06. Candy palette, slope-driven ground mosaic (lime flat / terracotta steep), kerbs ON, cone pines, faceted snow-capped mountains.",
+  "theme": "toon_isle",
+  "surface": "asphalt",
+  "seed": 21,
+  "rock_density": 1.0,
+  "peak_scale": 1.0,
+  "flora_density": 1.0,
+  "obstacles": 0.0,
+  "center_peak": 0,
+  "pieces": [
+    {
+      "trackType": "straight",
+      "length": 190,
+      "elevation_change": 0
+    },
+    {
+      "trackType": "turn",
+      "angle": 45,
+      "dir": "right",
+      "radius": 48
+    },
+    {
+      "trackType": "hill_up",
+      "length": 130,
+      "elevation_change": 14
+    },
+    {
+      "trackType": "turn",
+      "angle": 90,
+      "dir": "right",
+      "radius": 40
+    },
+    {
+      "trackType": "straight",
+      "length": 95,
+      "elevation_change": 0
+    },
+    {
+      "trackType": "turn",
+      "angle": 45,
+      "dir": "left",
+      "radius": 34
+    },
+    {
+      "trackType": "hill_up",
+      "length": 120,
+      "elevation_change": -12
+    },
+    {
+      "trackType": "bridge",
+      "length": 130,
+      "elevation_change": 0
+    },
+    {
+      "trackType": "turn",
+      "angle": 90,
+      "dir": "right",
+      "radius": 46
+    },
+    {
+      "trackType": "straight",
+      "length": 150,
+      "elevation_change": 0
+    },
+    {
+      "trackType": "turn",
+      "angle": 45,
+      "dir": "right",
+      "radius": 52
+    },
+    {
+      "trackType": "hill_up",
+      "length": 140,
+      "elevation_change": 16
+    },
+    {
+      "trackType": "turn",
+      "angle": 45,
+      "dir": "left",
+      "radius": 30
+    },
+    {
+      "trackType": "turn",
+      "angle": 90,
+      "dir": "right",
+      "radius": 36
+    },
+    {
+      "trackType": "straight",
+      "length": 110,
+      "elevation_change": 0
+    },
+    {
+      "trackType": "bridge",
+      "length": 100,
+      "elevation_change": -8
+    },
+    {
+      "trackType": "turn",
+      "angle": 45,
+      "dir": "right",
+      "radius": 42
+    },
+    {
+      "trackType": "hill_up",
+      "length": 150,
+      "elevation_change": -16
+    },
+    {
+      "trackType": "turn",
+      "angle": 90,
+      "dir": "left",
+      "radius": 44
+    },
+    {
+      "trackType": "straight",
+      "length": 170,
+      "elevation_change": 0
+    },
+    {
+      "trackType": "turn",
+      "angle": 90,
+      "dir": "right",
+      "radius": 50
+    },
+    {
+      "trackType": "turn",
+      "angle": 45,
+      "dir": "right",
+      "radius": 32
+    },
+    {
+      "trackType": "hill_up",
+      "length": 120,
+      "elevation_change": 12
+    },
+    {
+      "trackType": "straight",
+      "length": 130,
+      "elevation_change": 0
+    },
+    {
+      "trackType": "turn",
+      "angle": 45,
+      "dir": "left",
+      "radius": 38
+    },
+    {
+      "trackType": "straight",
+      "length": 210,
+      "elevation_change": 0
+    },
+    {
+      "trackType": "turn",
+      "angle": 45,
+      "dir": "right",
+      "radius": 44
+    },
+    {
+      "trackType": "hill_up",
+      "length": 140,
+      "elevation_change": -6
+    },
+    {
+      "trackType": "straight",
+      "length": 160,
+      "elevation_change": 0
+    }
+  ]
+}

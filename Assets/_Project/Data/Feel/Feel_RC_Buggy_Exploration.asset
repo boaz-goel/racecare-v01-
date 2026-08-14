@@ -1,0 +1,55 @@
+﻿%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abf48265b858a10489a48c103720e3a1, type: 3}
+  m_Name: Feel_RC_Buggy_Exploration
+  m_EditorClassIdentifier: RacingProject::RacingProject.Vehicle.DrivingFeelProfile
+  profileName: RC Buggy Exploration
+  maxSpeedMs: 83.33
+  accelerationForce: 42
+  brakeForce: 34
+  throttleResponse: 6.2
+  arcadeDriveGain: 0.88
+  speedBuildTaperStart: 0.82
+  energyBurstSpeedBonusKmh: 200
+  energyBurstMaxSpeedKmh: 450
+  energyBurstAccelBonus: 0.45
+  maxSteerAngle: 36
+  steerResponse: 20
+  steerInputExponent: 1
+  highSpeedSteerReduction: 0.82
+  frontGrip: 1.55
+  rearGrip: 1.52
+  surfaceGripScale: 1.48
+  driftGripMultiplier: 0.32
+  powerSteerCoupling: 0.72
+  mass: 1680
+  centerOfMassY: -0.52
+  linearDamping: 0.06
+  angularDamping: 0.95
+  downforce: 70
+  suspensionSpring: 38000
+  suspensionDamper: 3500
+  suspensionDistance: 0.58
+  suspensionTarget: 0.48
+  bodyBounce: 0.55
+  bodyRollGain: 7
+  bodyPitchGain: 6.2
+  visualOvershoot: 3.6
+  machineStartSpeed01: 0.4
+  machineAngularDampingDrop: 0.15
+  machineFovBonus: 16
+  machineBlurBonus: 0.38
+  machineTunnelBonus: 4.6
+  machineLensDistortion: 0.3
+  cameraBaseFov: 58
+  cameraFollowLag: 11
+  cameraRotationLag: 10

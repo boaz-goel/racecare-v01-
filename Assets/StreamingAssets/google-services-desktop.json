@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "11165996258",
+    "project_id": "racequest-799c8",
+    "storage_bucket": "racequest-799c8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:11165996258:android:a992e5b009c80a6d337abb",
+        "android_client_info": {
+          "package_name": "com.racequest.game"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB051wTgwNqOIhFXbjEo0lQDr2G6POQn5Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

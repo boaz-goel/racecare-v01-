@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: ee7c243fec7d246cda840aaf6cb1165d
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369232
+  packageName: Vector Shape Tool
+  packageVersion: 1.2.3
+  assetPath: Assets/ArtPirates/VS/Demo/Prefabs/Particles_Path.prefab
+  uploadId: 964354

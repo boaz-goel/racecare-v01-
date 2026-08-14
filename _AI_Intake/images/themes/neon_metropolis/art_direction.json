@@ -1,0 +1,13 @@
+{
+  "world": "Neon Metropolis",
+  "seed": 1785590289,
+  "skybox_prompt": "A dark neon-painted skyscraper city with flickering red and blue lights cascading down the buildings.",
+  "barrier_prompt": "Tileable metal texture with sharp edges, painted in a gradient from electric violet to ignition magenta.",
+  "billboard_themes": [
+    "Glowing cityscape with holographic advertisements",
+    "Dark metallic signs with neon text",
+    "Reflected light on sleek, modern vehicles"
+  ],
+  "decal_prompt": "Racing lines marked with afterburn amber paint that glow faintly in the darkness.",
+  "mood": "Mysterious, high-tech, electrifying"
+}

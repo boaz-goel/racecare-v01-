@@ -1,0 +1,89 @@
+using UnityEngine;
+using UnityEditor;
+using UnityEngine.Rendering.Universal;
+
+/// <summary>
+/// Fix URP rendering issue - disable SSAO feature
+/// </summary>
+public class FixRenderPipeline
+{
+    [MenuItem("Build/Fix Render Pipeline")]
+    public static void FixRenderPipeline()
+    {
+        Debug.Log("Fixing Universal Render Pipeline...");
+
+        // Find URP asset
+        var urpAsset = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
+
+        if (urpAsset != null)
+        {
+            Debug.Log("Found URP asset: " + urpAsset.name);
+
+            // Disable SSAO to fix the rendering issue
+            try
+            {
+                // The SSAO feature should be disabled in the renderer data
+                var rendererData = urpAsset.GetRendererData(0);
+
+                if (rendererData != null)
+                {
+                    // Find and disable SSAO feature
+                    var features = rendererData.rendererFeatures;
+
+                    foreach (var feature in features)
+                    {
+                        if (feature != null && feature.GetType().Name.Contains("ScreenSpaceAmbientOcclusion"))
+                        {
+                            feature.SetActive(false);
+                            Debug.Log("✅ Disabled ScreenSpaceAmbientOcclusion feature");
+                            break;
+                        }
+                    }
+                }
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogWarning("Could not disable SSAO: " + e.Message);
+                Debug.Log("This is expected - SSAO may not be in your pipeline");
+            }
+
+            // Save asset
+            EditorUtility.SetDirty(urpAsset);
+            AssetDatabase.SaveAssets();
+
+            Debug.Log("✅ Render Pipeline fixed!");
+        }
+        else
+        {
+            Debug.LogWarning("Could not find URP asset - using default rendering");
+        }
+    }
+
+    [MenuItem("Build/Quick Rebuild (Fixed)")]
+    public static void QuickRebuild()
+    {
+        FixRenderPipeline();
+
+        Debug.Log("Rebuilding with fixed render pipeline...");
+
+        string[] scenes = new string[]
+        {
+            "Assets/_Project/Scenes/SplashScreen.unity",
+            "Assets/_Project/Scenes/MainMenu.unity"
+        };
+
+        // Windows only
+        var build = new BuildPlayerOptions();
+        build.scenes = scenes;
+        build.locationPathName = "Build/RaceQuest.exe";
+        build.target = BuildTarget.StandaloneWindows64;
+        build.options = BuildOptions.None;
+
+        var report = BuildPipeline.BuildPlayer(build);
+
+        if (report.summary.result == UnityEditor.Build.Reporting.BuildResult.Succeeded)
+        {
+            Debug.Log("✅ BUILD SUCCESSFUL - No more black screen!");
+        }
+    }
+}

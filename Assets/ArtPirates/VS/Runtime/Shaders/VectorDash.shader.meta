@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 50b24757624fa42b8bdc06feefa0dce2
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369232
+  packageName: Vector Shape Tool
+  packageVersion: 1.2.3
+  assetPath: Assets/ArtPirates/VS/Runtime/Shaders/VectorDash.shader
+  uploadId: 964354

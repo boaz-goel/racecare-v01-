@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: d892aafe4b7a94761963b46f613a2c4d
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369232
+  packageName: Vector Shape Tool
+  packageVersion: 1.2.3
+  assetPath: Assets/ArtPirates/VS/Runtime/Components/VectorShapeRenderer.cs
+  uploadId: 964354

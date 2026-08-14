@@ -1,0 +1,141 @@
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine.UI;
+
+/// <summary>
+/// Fix missing scene setup and rebuild
+/// </summary>
+public class FixAndRebuild
+{
+    [MenuItem("Build/Fix & Rebuild")]
+    public static void FixAndRebuildGame()
+    {
+        Debug.Log("FIXING SCENE SETUP...");
+
+        // Fix SplashScreen scene
+        EditorSceneManager.OpenScene("Assets/_Project/Scenes/SplashScreen.unity", OpenSceneMode.Single);
+        var canvas = FindObjectOfType<Canvas>();
+
+        if (canvas != null)
+        {
+            var splashImage = canvas.GetComponentInChildren<Image>();
+            if (splashImage != null)
+            {
+                // Load splash texture
+                var splashTexture = AssetDatabase.LoadAssetAtPath<Sprite>(
+                    "Assets/Textures/UI/Splash/splash_screen_neon.png");
+
+                if (splashTexture != null)
+                {
+                    splashImage.sprite = splashTexture;
+                    Debug.Log("✅ Splash image assigned");
+                }
+                else
+                {
+                    Debug.LogWarning("Splash texture not found at expected path");
+                }
+            }
+
+            // Ensure SplashScreenManager is attached
+            var manager = canvas.GetComponent<SplashScreenManager>();
+            if (manager == null)
+            {
+                manager = canvas.gameObject.AddComponent<SplashScreenManager>();
+                Debug.Log("✅ SplashScreenManager added to Canvas");
+            }
+        }
+
+        EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene());
+
+        // Fix MainMenu scene
+        EditorSceneManager.OpenScene("Assets/_Project/Scenes/MainMenu.unity", OpenSceneMode.Single);
+
+        // Create simple menu UI if missing
+        var mainCanvas = FindObjectOfType<Canvas>();
+        if (mainCanvas == null)
+        {
+            // Create canvas
+            var canvasGO = new GameObject("Canvas");
+            mainCanvas = canvasGO.AddComponent<Canvas>();
+            mainCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+
+            var scaler = canvasGO.AddComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920, 1080);
+
+            Debug.Log("✅ MainMenu Canvas created");
+        }
+
+        // Add simple play button if missing
+        if (mainCanvas.GetComponentInChildren<Button>() == null)
+        {
+            // Create button
+            var buttonGO = new GameObject("PlayButton");
+            buttonGO.transform.SetParent(mainCanvas.transform, false);
+
+            var button = buttonGO.AddComponent<Button>();
+            var image = buttonGO.AddComponent<Image>();
+            image.color = new Color(0, 0.6f, 1f, 1f);
+
+            var rectTransform = buttonGO.GetComponent<RectTransform>();
+            rectTransform.sizeDelta = new Vector2(300, 100);
+            rectTransform.anchoredPosition = Vector2.zero;
+
+            // Add text
+            var textGO = new GameObject("Text");
+            textGO.transform.SetParent(buttonGO.transform, false);
+            var text = textGO.AddComponent<Text>();
+            text.text = "PLAY";
+            text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            text.fontSize = 40;
+            text.fontStyle = FontStyle.Bold;
+            text.alignment = TextAnchor.MiddleCenter;
+            text.color = Color.white;
+
+            var textRect = textGO.GetComponent<RectTransform>();
+            textRect.anchorMin = Vector2.zero;
+            textRect.anchorMax = Vector2.one;
+            textRect.offsetMin = Vector2.zero;
+            textRect.offsetMax = Vector2.zero;
+
+            Debug.Log("✅ Play button created");
+        }
+
+        EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene());
+
+        Debug.Log("\n✅ SCENE SETUP FIXED - READY TO REBUILD");
+    }
+
+    [MenuItem("Build/Rebuild After Fix")]
+    public static void RebuildAfterFix()
+    {
+        EditorSceneManager.OpenScene("Assets/_Project/Scenes/SplashScreen.unity", OpenSceneMode.Single);
+
+        string[] scenes = new string[]
+        {
+            "Assets/_Project/Scenes/SplashScreen.unity",
+            "Assets/_Project/Scenes/MainMenu.unity"
+        };
+
+        // Windows build
+        Debug.Log("REBUILDING WINDOWS...");
+        var windowsBuild = new BuildPlayerOptions();
+        windowsBuild.scenes = scenes;
+        windowsBuild.locationPathName = "Build/RaceQuest.exe";
+        windowsBuild.target = BuildTarget.StandaloneWindows64;
+        windowsBuild.options = BuildOptions.None;
+        BuildPipeline.BuildPlayer(windowsBuild);
+
+        // Android build
+        Debug.Log("REBUILDING ANDROID...");
+        var androidBuild = new BuildPlayerOptions();
+        androidBuild.scenes = scenes;
+        androidBuild.locationPathName = "Build/RaceQuest.apk";
+        androidBuild.target = BuildTarget.Android;
+        androidBuild.options = BuildOptions.None;
+        BuildPipeline.BuildPlayer(androidBuild);
+
+        Debug.Log("✅ REBUILD COMPLETE");
+    }
+}

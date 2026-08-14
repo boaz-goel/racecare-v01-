@@ -1,0 +1,357 @@
+{
+  "meta": {
+    "project": "RaceQuest",
+    "title": "Complete Visual Asset Manifest",
+    "version": "1.0.0",
+    "date": "2026-07-09",
+    "purpose": "Single machine-readable source of truth for every image, icon and visual-language element the game needs. Doubles as (a) a generation brief for an image tool, and (b) a Photoshop build/slice spec — each asset lists master size, palette, style, PSD layer stack and export slices so a layered .psd can be built and cut per size/layer.",
+    "how_to_use": [
+      "GENERATE: send an asset's `style_prompt` + `global_style` + `palette` to your image tool at the `master_size`.",
+      "PHOTOSHOP: build one layered master per asset using `psd_layers` (top->bottom), then export each entry in `export_slices`. Layer names are the export/generator convention.",
+      "WIRE: drop the exported file at `drop_path`; `wire` says where it appears in game. `wire_status: auto` lights up on drop, `manual` = a dev wires it.",
+      "PRIORITY: do P0 first (identity + core HUD), then P1 (icons/keyart), P2 (textures/vfx), P3 (polish)."
+    ],
+    "grounding": "Palette + god sub-palettes are the CODE truth (MythTrackBuilders.cs, RacingHudTheme, VISUAL_DESIGN_SPEC.md). Supersedes/merges SPECS/VISUAL_ASSET_REQUEST.md and SPECS/UI_IMAGE_LIST.md."
+  },
+
+  "global_style": {
+    "art_direction": "Cute toy-like low-poly mobile racer. Bold rounded shapes, thick clean silhouettes, glossy plastic finish, one strong key light from upper-left, soft ambient fill. Reads instantly at small sizes. Playful, premium, ages 8-40.",
+    "principles": [
+      "Silhouette first — recognizable as a black shape.",
+      "Chunky, generous forms; no thin lines or fine detail that dies at 48px.",
+      "Squash-and-stretch friendliness; everything looks like a fun object you could hold.",
+      "Depth via a single deep shadow colour (plum), not many greys.",
+      "Consistency across the set > per-asset flourish. One family, one light."
+    ],
+    "negatives": [
+      "no photorealism", "no gritty realism", "no thin/hairline strokes",
+      "no gradients-as-crutch (flat + one gloss highlight)", "no text unless the asset says text_allowed:true",
+      "no drop-shadow soup", "no stock-clipart look", "no muddy desaturated colour"
+    ]
+  },
+
+  "palette": {
+    "master": {
+      "trophy_gold":  { "hex": "#FFC752", "role": "hero accent, energy, rewards, laurels" },
+      "kerb_coral":   { "hex": "#FF5242", "role": "primary action, danger, speed class" },
+      "midnight_plum":{ "hex": "#1A0F24", "role": "ground / darkest shadow / panels" },
+      "plum_panel":   { "hex": "#241430", "role": "raised panel face" },
+      "plum_line":    { "hex": "#3A2450", "role": "panel borders / dividers" },
+      "lagoon_teal":  { "hex": "#22B8C8", "role": "info, grip class, water, cool accent" },
+      "beach_sand":   { "hex": "#F2E3C2", "role": "light text on plum, sand ground" },
+      "slate_blue":   { "hex": "#3A4A66", "role": "secondary/neutral buttons" },
+      "ink":          { "hex": "#0D0714", "role": "true black stand-in / rims" }
+    },
+    "semantic": {
+      "speed_class": "#FF5242", "grip_class": "#22B8C8", "drift_class": "#FFC752",
+      "good": "#3FB966", "warning": "#FFC752", "critical": "#FF5242"
+    },
+    "world_palettes": {
+      "tropicana": { "primary": "#22B8C8", "secondary": "#FFC752", "ground": "#F2E3C2", "accent": "#2E8B4A", "sky": ["#30B8CC", "#F2E3C2"] },
+      "hades":     { "primary": "#FF7A26", "secondary": "#7FD8E8", "ground": "#241026", "accent": "#0E0716", "sky": ["#160820", "#5A2030"] },
+      "aphrodite": { "primary": "#FF5242", "secondary": "#FFFFFF", "ground": "#F7C9D9", "accent": "#F0A0C0", "sky": ["#B87C9E", "#FDE6EE"] },
+      "zeus":      { "primary": "#FFC752", "secondary": "#9FB4CE", "ground": "#465468", "accent": "#2C3B52", "sky": ["#3A4A60", "#C0CAD8"] }
+    }
+  },
+
+  "typography": {
+    "display": { "family": "Titan One", "file": "Resources/UI/rq_font.ttf", "use": "wordmark, headings, big numbers, captions", "rule": "never below 14px, never for paragraphs — a megaphone not a pen" },
+    "body": { "family": "clean rounded sans (system fallback ok)", "use": "descriptions, tooltips, labels" },
+    "rule": "Exactly two faces everywhere. No third font."
+  },
+
+  "output": {
+    "default_format": "PNG-32 (RGBA)",
+    "color_profile": "sRGB",
+    "transparency_policy": "Icons/UI/VFX = transparent. App icon / feature graphic / key art / textures = opaque (no alpha).",
+    "density": "Author at the master_size (already 2x-safe). Export the listed slices; no upscaling ever.",
+    "psd_pipeline": {
+      "concept": "One layered master .psd per asset (or per family). Layers named by the convention below so exports are deterministic and re-sliceable.",
+      "layer_convention": [
+        "Group names UPPERCASE (e.g. BG, SHADOW, BODY, GLOSS, RIM, ICON, TEXT).",
+        "Bottom->top = far->near. SHADOW below BODY, GLOSS/RIM above BODY.",
+        "Keep each colour region on its own layer so palette swaps are trivial (recolour a world without redrawing).",
+        "Vector shapes / smart objects preferred so any export size stays crisp.",
+        "A 'SAFE' guide layer marks the safe zone; never export it."
+      ],
+      "slice_convention": "Each asset's `export_slices` lists {name,size}. Photoshop Generator / Export As produces name@size.png. Multi-size icons export the same artwork at each size (redraw hinting only where `redraw_at` is set).",
+      "deliverable_from_boaz": "Either (a) generated PNGs at master_size that I slice, or (b) a rough style frame per family that I rebuild into a clean layered master and slice myself."
+    }
+  },
+
+  "priorities": {
+    "P0": "Identity + core in-race HUD — the game cannot ship or screenshot without these.",
+    "P1": "Icons + menu/loading key art — the first-impression / store layer.",
+    "P2": "World textures + reactive VFX sprites — the 'wow' polish layer.",
+    "P3": "Extras — driver avatars, seasonal, promo."
+  },
+
+  "categories": [
+    {
+      "id": "app_identity",
+      "label": "App identity & store",
+      "assets": [
+        {
+          "id": "app_icon", "filename": "app_icon.png", "purpose": "Launcher + Play listing icon",
+          "master_size": [1024,1024], "export_slices": [{"name":"app_icon_512","size":[512,512]},{"name":"app_icon_192","size":[192,192]},{"name":"app_icon_48","size":[48,48]}],
+          "format": "PNG-24", "transparency": false, "background": "midnight_plum radial to plum_panel",
+          "safe_zone": "keep the car+sun inside centre 80% (adaptive-icon mask crop)",
+          "palette_focus": ["kerb_coral","trophy_gold","midnight_plum"],
+          "style_prompt": "App icon: a cute coral race-car front bursting out of a glossy gold sun, on deep plum, a red-and-white kerb strip along the bottom edge. No text. Chunky, iconic, readable at 48px.",
+          "psd_layers": [{"name":"BG","notes":"plum radial"},{"name":"SUN","notes":"gold disc + faint halo ring"},{"name":"KERB","notes":"red/white strip bottom"},{"name":"CAR","notes":"coral car front, cream windscreen, gold wheels"},{"name":"GLOSS","notes":"top sheen on car+sun"}],
+          "wire": "Android build (PlayerSettings icon) + Play listing", "wire_status": "manual", "priority": "P0"
+        },
+        {
+          "id": "adaptive_fg", "filename": "adaptive_foreground.png", "purpose": "Android adaptive-icon foreground (transparent)",
+          "master_size": [432,432], "export_slices": [{"name":"adaptive_foreground","size":[432,432]}],
+          "format": "PNG-32", "transparency": true, "safe_zone": "art inside centre 66% circle",
+          "palette_focus": ["kerb_coral","trophy_gold"], "style_prompt": "Same car+sun mark as app_icon but foreground only (no background plate), transparent, art centered for the adaptive safe circle.",
+          "psd_layers":[{"name":"SUN"},{"name":"CAR"},{"name":"GLOSS"}], "wire":"Android adaptive icon foreground","wire_status":"manual","priority":"P1"
+        },
+        {
+          "id": "wordmark", "filename": "wordmark.png", "purpose": "RACEQUEST logo lockup",
+          "master_size": [1600,500], "export_slices": [{"name":"wordmark","size":[1600,500]},{"name":"wordmark_small","size":[640,200]}],
+          "format": "PNG-32", "transparency": true, "text_allowed": true, "palette_focus":["trophy_gold","kerb_coral"],
+          "style_prompt": "Word 'RACEQUEST' in Titan One, gold fill, tilted ~2 degrees, thick coral drop-shadow offset down-right, tiny speed streak. Playful, bold.",
+          "psd_layers":[{"name":"SHADOW","notes":"coral offset copy"},{"name":"TEXT","notes":"gold Titan One"},{"name":"GLOSS","notes":"top highlight"}], "wire":"menu, splash, store","wire_status":"manual","priority":"P1"
+        },
+        {
+          "id": "splash", "filename": "splash.png", "purpose": "Boot splash / loader (kerb = progress bar)",
+          "master_size": [1080,1920], "export_slices":[{"name":"splash","size":[1080,1920]}],
+          "format": "PNG-24", "transparency": false, "text_allowed": true, "palette_focus":["midnight_plum","trophy_gold","lagoon_teal"],
+          "style_prompt": "Portrait splash: plum-to-sunset gradient sky, gold sun low, green mountains, turquoise sea band, wordmark centered, a red/white kerb strip across the very bottom (doubles as loading bar).",
+          "psd_layers":[{"name":"SKY"},{"name":"MOUNTAINS"},{"name":"SEA"},{"name":"WORDMARK"},{"name":"KERB_BAR","notes":"progress bar region"}], "wire":"in-APK splash","wire_status":"manual","priority":"P1"
+        },
+        {
+          "id": "feature_graphic", "filename": "feature_graphic.png", "purpose": "Play Store feature graphic",
+          "master_size": [1024,500], "export_slices":[{"name":"feature_graphic","size":[1024,500]}],
+          "format":"PNG-24","transparency":false,"text_allowed":true,"safe_zone":"wordmark inside centre 924x400",
+          "palette_focus":["midnight_plum","trophy_gold","kerb_coral"],
+          "style_prompt":"Banner: gold RACEQUEST wordmark left, cute car drifting on a sweeping road, mountains+sun right, plum-sunset gradient. Tagline 'Skill-only arcade racing'.",
+          "psd_layers":[{"name":"SKY"},{"name":"SCENE"},{"name":"CAR"},{"name":"WORDMARK"},{"name":"TAGLINE"}], "wire":"Play listing","wire_status":"manual","priority":"P1"
+        }
+      ]
+    },
+
+    {
+      "id": "ui_chrome",
+      "label": "HUD & UI chrome (9-slice + gauges)",
+      "assets": [
+        {
+          "id": "panel_9slice", "filename": "ui_panel.png", "purpose": "Master panel skin for all HUD boxes",
+          "master_size": [256,256], "nine_slice_border": [64,64,64,64], "export_slices":[{"name":"ui_panel","size":[256,256]}],
+          "format":"PNG-32","transparency":true,"palette_focus":["plum_panel","trophy_gold"],
+          "style_prompt":"Rounded-rect UI panel, deep plum #241430 face, 2px warm-gold top-edge highlight, soft inner shadow, subtle plastic sheen. Uniform edges + empty centre (9-slice safe).",
+          "psd_layers":[{"name":"FILL"},{"name":"INNER_SHADOW"},{"name":"GOLD_EDGE"},{"name":"GLOSS"}], "wire":"RacingHudTheme.DrawRacingPanel (all HUD boxes)","wire_status":"manual","priority":"P0"
+        },
+        {
+          "id": "btn_primary", "filename": "ui_btn_primary.png", "purpose": "RACE / confirm button skin",
+          "master_size":[512,180],"nine_slice_border":[48,48,60,60],"export_slices":[{"name":"ui_btn_primary","size":[512,180]}],
+          "format":"PNG-32","transparency":true,"palette_focus":["kerb_coral"],
+          "style_prompt":"Chunky rounded button, coral face, darker coral bottom bevel (pressed-ready), top gloss. No text.",
+          "psd_layers":[{"name":"BEVEL"},{"name":"FACE"},{"name":"GLOSS"}], "wire":"RacingHudTheme.ChunkyButton (RACE, confirm)","wire_status":"manual","priority":"P1"
+        },
+        {
+          "id": "btn_secondary", "filename": "ui_btn_secondary.png", "purpose": "BACK / neutral button skin",
+          "master_size":[512,180],"nine_slice_border":[48,48,60,60],"export_slices":[{"name":"ui_btn_secondary","size":[512,180]}],
+          "format":"PNG-32","transparency":true,"palette_focus":["slate_blue"],
+          "style_prompt":"Same button shape, slate-blue #3A4A66 face, darker bevel, top gloss. No text.",
+          "psd_layers":[{"name":"BEVEL"},{"name":"FACE"},{"name":"GLOSS"}], "wire":"secondary buttons","wire_status":"manual","priority":"P1"
+        },
+        {
+          "id": "energy_gauge", "filename": "energy_battery_gauge.png", "purpose": "The ENERGY battery HUD gauge (cyan)",
+          "master_size":[256,256],"export_slices":[{"name":"energy_gauge","size":[256,256]},{"name":"energy_gauge_128","size":[128,128]}],
+          "format":"PNG-32","transparency":true,"palette_focus":["lagoon_teal","trophy_gold","ink"],
+          "layered_states": true,
+          "style_prompt":"A round battery/energy dial: dark ink ring, a cyan arc that fills clockwise, small battery glyph in the centre, gold tick marks. Provide the empty ring and a separate full cyan arc so the fill can be masked in code. Pulses gold when full.",
+          "psd_layers":[{"name":"RING_EMPTY","notes":"dark ring + gold ticks"},{"name":"FILL_ARC","notes":"cyan arc, full — code masks it by %"},{"name":"GLYPH","notes":"battery bolt icon centre"},{"name":"FULL_GLOW","notes":"gold pulse overlay for the full state"}], "wire":"DashboardHud energy gauge","wire_status":"manual","priority":"P0"
+        },
+        {
+          "id": "speed_dial", "filename": "speed_dial_90s.png", "purpose": "90s-style speedometer face",
+          "master_size":[512,512],"export_slices":[{"name":"speed_dial","size":[512,512]}],
+          "format":"PNG-32","transparency":true,"palette_focus":["ink","beach_sand","kerb_coral"],
+          "style_prompt":"Retro 90s car speedometer: charcoal face, chrome ring, white numeral ticks 0..300, a red-line zone in the last 15%, amber LCD window low on the dial. Provide the NEEDLE as a separate layer (pivots in code).",
+          "psd_layers":[{"name":"FACE"},{"name":"CHROME_RING"},{"name":"TICKS"},{"name":"REDLINE"},{"name":"LCD_WINDOW"},{"name":"NEEDLE","notes":"separate, tapered red-orange, own file too"}], "wire":"DashboardHud speedo","wire_status":"manual","priority":"P1"
+        },
+        {
+          "id": "minimap_frame", "filename": "minimap_frame.png", "purpose": "Frame for the top-pocket minimap",
+          "master_size":[256,256],"nine_slice_border":[24,24,24,24],"export_slices":[{"name":"minimap_frame","size":[256,256]}],
+          "format":"PNG-32","transparency":true,"palette_focus":["plum_panel","lagoon_teal"],
+          "style_prompt":"Small square HUD frame, plum face with a thin lagoon border, rounded corners, semi-transparent centre for the track outline.",
+          "psd_layers":[{"name":"FRAME"},{"name":"BORDER"}], "wire":"TrackMinimapHud","wire_status":"manual","priority":"P2"
+        },
+        {
+          "id": "throttle_pedal", "filename": "touch_throttle_pedal.png", "purpose": "Analog slide throttle skin (mobile)",
+          "master_size":[256,768],"nine_slice_border":[40,40,40,40],"export_slices":[{"name":"throttle_pedal","size":[256,768]}],
+          "format":"PNG-32","transparency":true,"palette_focus":["plum_panel","kerb_coral","trophy_gold"],
+          "style_prompt":"Tall vertical gas-pedal slider: plum track groove, a bright FILL band that grows from the bottom (coral->gold near the top 15% 'full' zone), a chunky thumb grip. Provide track + fill + thumb as separate layers.",
+          "psd_layers":[{"name":"GROOVE"},{"name":"FILL","notes":"coral->gold gradient, masked by throttle %"},{"name":"FULL_ZONE","notes":"top 15% marker"},{"name":"THUMB"}], "wire":"MobileTouchDriveHud pedal","wire_status":"manual","priority":"P1"
+        },
+        {
+          "id": "touch_energy_btn", "filename": "touch_energy_button.png", "purpose": "ENERGY activate touch button (doubles as battery gauge)",
+          "master_size":[256,256],"export_slices":[{"name":"touch_energy_btn","size":[256,256]}],
+          "format":"PNG-32","transparency":true,"palette_focus":["lagoon_teal","trophy_gold"],
+          "style_prompt":"Round touch button with a battery/energy bolt glyph, cyan ring fill for charge, gold full-glow ring. Big, thumb-sized, pulses when ready.",
+          "psd_layers":[{"name":"RING"},{"name":"FILL"},{"name":"BOLT"},{"name":"FULL_GLOW"}], "wire":"MobileTouchDriveHud ENERGY button","wire_status":"manual","priority":"P1"
+        }
+      ]
+    },
+
+    {
+      "id": "icons",
+      "label": "Medallions, badges, trophies",
+      "assets": [
+        {
+          "id": "god_hades", "filename": "icon_god_hades.png", "purpose": "Hades world medallion",
+          "master_size":[512,512],"export_slices":[{"name":"icon_god_hades","size":[512,512]},{"name":"icon_god_hades_128","size":[128,128]}],
+          "format":"PNG-32","transparency":true,"palette_focus":["hades.ground","hades.primary","hades.secondary","trophy_gold"],
+          "style_prompt":"Round medallion, dark plum face, bold orange flame with a gold inner tongue, small black obsidian spikes at the base, 2 tiny cyan soul-wisp dots, gold dashed laurel-ring border. Menacing but cute.",
+          "psd_layers":[{"name":"FACE"},{"name":"FLAME"},{"name":"SPIKES"},{"name":"WISPS"},{"name":"LAUREL_RING"}], "wire":"track select, loading, league badge","wire_status":"manual","priority":"P1"
+        },
+        {
+          "id": "god_aphrodite", "filename": "icon_god_aphrodite.png", "purpose": "Aphrodite world medallion",
+          "master_size":[512,512],"export_slices":[{"name":"icon_god_aphrodite","size":[512,512]},{"name":"icon_god_aphrodite_128","size":[128,128]}],
+          "format":"PNG-32","transparency":true,"palette_focus":["aphrodite.ground","kerb_coral","trophy_gold"],
+          "style_prompt":"Round medallion, soft pink face, coral heart floating over three white cloud puffs, tiny petal dots, gold dashed laurel-ring border. Dreamy, warm.",
+          "psd_layers":[{"name":"FACE"},{"name":"CLOUDS"},{"name":"HEART"},{"name":"PETALS"},{"name":"LAUREL_RING"}], "wire":"track select, loading, league badge","wire_status":"manual","priority":"P1"
+        },
+        {
+          "id": "god_zeus", "filename": "icon_god_zeus.png", "purpose": "Zeus world medallion",
+          "master_size":[512,512],"export_slices":[{"name":"icon_god_zeus","size":[512,512]},{"name":"icon_god_zeus_128","size":[128,128]}],
+          "format":"PNG-32","transparency":true,"palette_focus":["zeus.ground","trophy_gold","zeus.secondary"],
+          "style_prompt":"Round medallion, storm-blue face, bold gold lightning bolt over grey mountain crags, thin rain strokes, gold dashed laurel-ring border. Epic, electric.",
+          "psd_layers":[{"name":"FACE"},{"name":"CRAGS"},{"name":"BOLT"},{"name":"RAIN"},{"name":"LAUREL_RING"}], "wire":"track select, loading, league badge","wire_status":"manual","priority":"P1"
+        },
+        {
+          "id": "track_tropicana", "filename": "icon_track_tropicana.png", "purpose": "Tropicana world medallion",
+          "master_size":[512,512],"export_slices":[{"name":"icon_track_tropicana","size":[512,512]}],
+          "format":"PNG-32","transparency":true,"palette_focus":["tropicana.primary","tropicana.secondary","tropicana.ground"],
+          "style_prompt":"Round medallion: a tiny winding grey road descending a green mountain to turquoise sea, one palm, gold dashed laurel ring. Postcard-cute.",
+          "psd_layers":[{"name":"FACE"},{"name":"SEA"},{"name":"MOUNTAIN"},{"name":"ROAD"},{"name":"PALM"},{"name":"LAUREL_RING"}], "wire":"track select","wire_status":"manual","priority":"P1"
+        },
+        {
+          "id": "energy_laurel", "filename": "icon_energy_laurel.png", "purpose": "Energy/FLOW meter icon (open laurel that closes as it fills)",
+          "master_size":[256,256],"export_slices":[{"name":"icon_energy_laurel","size":[256,256]}],
+          "format":"PNG-32","transparency":true,"palette_focus":["trophy_gold"],
+          "style_prompt":"Gold laurel wreath ring, OPEN at the top, two leaf sprigs, clean thick silhouette. Must read at 40px. The opening closes as energy fills.",
+          "psd_layers":[{"name":"LAUREL_LEFT"},{"name":"LAUREL_RIGHT","notes":"gap at top; code rotates to 'close'"}], "wire":"dashboard energy meter","wire_status":"manual","priority":"P1"
+        },
+        {
+          "id": "class_badges", "filename": "icon_class_{speed,grip,drift}.png", "purpose": "Car-class badges (3)",
+          "master_size":[256,256],"export_slices":[{"name":"icon_class_speed","size":[256,256]},{"name":"icon_class_grip","size":[256,256]},{"name":"icon_class_drift","size":[256,256]}],
+          "format":"PNG-32","transparency":true,"variants":[{"id":"speed","glyph":"forward chevrons","color":"kerb_coral"},{"id":"grip","glyph":"tire/anchor","color":"lagoon_teal"},{"id":"drift","glyph":"slide arc","color":"trophy_gold"}],
+          "style_prompt":"Rounded shield badge with a bold single glyph, flat + one gloss, class colour fill, thin dark rim. One per class (speed=chevrons/coral, grip=tire/teal, drift=slide-arc/gold).",
+          "psd_layers":[{"name":"SHIELD"},{"name":"GLYPH"},{"name":"GLOSS"}], "wire":"garage spec card class badge","wire_status":"manual","priority":"P1"
+        },
+        {
+          "id": "mode_icons", "filename": "icon_mode_{race,freeride}.png", "purpose": "Garage mode-toggle icons",
+          "master_size":[128,128],"export_slices":[{"name":"icon_mode_race","size":[128,128]},{"name":"icon_mode_freeride","size":[128,128]}],
+          "format":"PNG-32","transparency":true,"variants":[{"id":"race","glyph":"checkered flag / grid of cars","color":"slate_blue"},{"id":"freeride","glyph":"single car + open road / palm","color":"good"}],
+          "style_prompt":"Two small mode glyphs: RACE = checkered flag or three-car grid; FREE RIDE = single car on an open winding road. Simple, 2-colour, reads tiny.",
+          "psd_layers":[{"name":"BG"},{"name":"GLYPH"}], "wire":"GarageCarSelector MODE button","wire_status":"manual","priority":"P2"
+        },
+        {
+          "id": "trophies", "filename": "trophy_{gold,silver,bronze}.png", "purpose": "Results P1-P3 trophies",
+          "master_size":[512,512],"export_slices":[{"name":"trophy_gold","size":[512,512]},{"name":"trophy_silver","size":[512,512]},{"name":"trophy_bronze","size":[512,512]}],
+          "format":"PNG-32","transparency":true,"variants":[{"id":"gold","metal":"#FFC752"},{"id":"silver","metal":"#D6DCE4"},{"id":"bronze","metal":"#C77B3A"}],
+          "style_prompt":"Cute chunky racing trophy cup, big handles, star emblem on the bowl, toy-glossy. One per metal.",
+          "psd_layers":[{"name":"CUP"},{"name":"HANDLES"},{"name":"STAR"},{"name":"GLOSS"},{"name":"BASE"}], "wire":"RaceResultsScreen podium","wire_status":"manual","priority":"P2"
+        }
+      ]
+    },
+
+    {
+      "id": "key_art",
+      "label": "Menus & loading backgrounds",
+      "assets": [
+        {
+          "id": "menu_bg", "filename": "keyart_menu.png", "purpose": "Main-menu background",
+          "master_size":[2560,1440],"export_slices":[{"name":"keyart_menu","size":[2560,1440]},{"name":"keyart_menu_1080","size":[1920,1080]}],
+          "format":"PNG-24","transparency":false,"safe_zone":"leave LEFT third calm for buttons",
+          "palette_focus":["tropicana.sky","kerb_coral","trophy_gold"],
+          "style_prompt":"Hero shot: a cute glossy race car (rounded hatch, gold wheels) drifting on a mountain road at sunset, palms, turquoise sea below, big soft clouds. Left third kept calm/empty for the menu column.",
+          "psd_layers":[{"name":"SKY"},{"name":"MOUNTAINS"},{"name":"SEA"},{"name":"ROAD"},{"name":"CAR"},{"name":"FG_PALMS"}], "wire":"MainMenuScreen background","wire_status":"manual","priority":"P1"
+        },
+        {
+          "id": "garage_bg", "filename": "keyart_garage.png", "purpose": "3D-garage menu backdrop",
+          "master_size":[2560,1440],"export_slices":[{"name":"keyart_garage","size":[2560,1440]}],
+          "format":"PNG-24","transparency":false,"palette_focus":["midnight_plum","lagoon_teal","trophy_gold"],
+          "style_prompt":"Cute stylized garage interior at night: plum walls, warm spot on a turntable centre (car sits here), tool wall, tire stacks, a gold trophy shelf, neon sign. Centre kept clear for the rotating car.",
+          "psd_layers":[{"name":"WALLS"},{"name":"SHELF"},{"name":"TOOLS"},{"name":"TURNTABLE"},{"name":"SPOTLIGHT"},{"name":"NEON"}], "wire":"garage scene backdrop","wire_status":"manual","priority":"P2"
+        },
+        {
+          "id": "loading_world", "filename": "loading_{tropicana,hades,aphrodite,zeus}.png", "purpose": "Per-world loading screens",
+          "master_size":[1920,1080],"export_slices":[{"name":"loading_tropicana","size":[1920,1080]},{"name":"loading_hades","size":[1920,1080]},{"name":"loading_aphrodite","size":[1920,1080]},{"name":"loading_zeus","size":[1920,1080]}],
+          "format":"PNG-24","transparency":false,
+          "variants":[
+            {"id":"tropicana","prompt":"winding road summit->beach, stilt huts, sea, carnival flags, sunset"},
+            {"id":"hades","prompt":"basalt road into a glowing lava pit, black palms in a cracked molten lake, embers, dark purple sky"},
+            {"id":"aphrodite","prompt":"road on pink clouds, marble columns, heart gates, rose petals, soft dawn"},
+            {"id":"zeus","prompt":"road climbing Olympus between GIANT boulders + marble temples, storm sky, a huge bolt, lava glow on the horizon"}
+          ],
+          "style_prompt":"Wide painterly world vista (per variant), gold laurel medallion of that world in a corner, room at the bottom for a loading bar.",
+          "psd_layers":[{"name":"SKY"},{"name":"BG_LANDMARK"},{"name":"MIDGROUND"},{"name":"ROAD"},{"name":"FX_ATMOSPHERE"},{"name":"MEDALLION"},{"name":"LOAD_BAR_AREA"}], "wire":"LoadingScreenController per NextScene","wire_status":"manual","priority":"P1"
+        }
+      ]
+    },
+
+    {
+      "id": "textures",
+      "label": "Tileable world materials (replace procedural)",
+      "notes": "All SEAMLESS, opaque, low-contrast (they multiply under the material colour). Optional matching *_n normal map at same size.",
+      "assets": [
+        {"id":"tex_asphalt","filename":"tex_asphalt_worn.png","master_size":[1024,1024],"export_slices":[{"name":"tex_asphalt_worn","size":[1024,1024]}],"format":"PNG-24","tiling":"seamless","transparency":false,"normal_map":"optional tex_asphalt_worn_n","style_prompt":"Seamless worn asphalt top-down: fine grain, faint cracks, oil stains, polished tire lanes. Grey-neutral, low contrast.","wire":"road material (replaces AsphaltGrunge)","wire_status":"manual","priority":"P2"},
+        {"id":"tex_sand","filename":"tex_sand_soft.png","master_size":[1024,1024],"export_slices":[{"name":"tex_sand_soft","size":[1024,1024]}],"format":"PNG-24","tiling":"seamless","transparency":false,"style_prompt":"Seamless wind-rippled beach sand top-down, gentle dune ripples, warm neutral.","wire":"Tropicana ground","wire_status":"manual","priority":"P2"},
+        {"id":"tex_lava","filename":"tex_lava_crust.png","master_size":[1024,1024],"export_slices":[{"name":"tex_lava_crust","size":[1024,1024]}],"format":"PNG-24","tiling":"seamless","transparency":false,"emissive_hint":"crack lines double as emissive mask","style_prompt":"Seamless cooled lava crust: black plates with THIN glowing orange cracks between them.","wire":"Hades lake/rivers","wire_status":"manual","priority":"P2"},
+        {"id":"tex_marble","filename":"tex_marble.png","master_size":[1024,1024],"export_slices":[{"name":"tex_marble","size":[1024,1024]}],"format":"PNG-24","tiling":"seamless","transparency":false,"style_prompt":"Seamless white marble, soft grey veins, low contrast.","wire":"Zeus temples/walls","wire_status":"manual","priority":"P2"},
+        {"id":"tex_cloud","filename":"tex_cloud_puff.png","master_size":[1024,1024],"export_slices":[{"name":"tex_cloud_puff","size":[1024,1024]}],"format":"PNG-24","tiling":"seamless","transparency":false,"style_prompt":"Seamless cotton-cloud surface, soft pink-white lumps.","wire":"Aphrodite ground","wire_status":"manual","priority":"P2"},
+        {"id":"tex_kerb","filename":"tex_kerb_stripe.png","master_size":[512,128],"export_slices":[{"name":"tex_kerb_stripe","size":[512,128]}],"format":"PNG-24","tiling":"seamless-horizontal","transparency":false,"style_prompt":"Seamless red/white racing kerb stripe strip, chunky, slightly worn edges.","wire":"kerb material","wire_status":"manual","priority":"P2"}
+      ]
+    },
+
+    {
+      "id": "sponsor_boards",
+      "label": "In-world sponsor billboards (WITH text)",
+      "notes": "512x192 each, opaque, bold arcade lettering, thick border. Replace the current icon-only wall ads.",
+      "assets": [
+        {"id":"ad_lagoon","filename":"ad_lagoon.png","text":"LAGOON TYRES","master_size":[512,192],"export_slices":[{"name":"ad_lagoon","size":[512,192]}],"format":"PNG-24","text_allowed":true,"palette_focus":["lagoon_teal","beach_sand"],"style_prompt":"Sponsor board 'LAGOON TYRES', teal bg, white tire-ring mark, bold arcade type, thick border.","wire":"TrackAdBoards","wire_status":"auto","priority":"P3"},
+        {"id":"ad_solcola","filename":"ad_solcola.png","text":"SOL COLA","master_size":[512,192],"export_slices":[{"name":"ad_solcola","size":[512,192]}],"format":"PNG-24","text_allowed":true,"palette_focus":["trophy_gold","kerb_coral"],"style_prompt":"Sponsor board 'SOL COLA', gold bg, coral disc + wave, bold type.","wire":"TrackAdBoards","wire_status":"auto","priority":"P3"},
+        {"id":"ad_banana","filename":"ad_banana.png","text":"BANANA GARAGE","master_size":[512,192],"export_slices":[{"name":"ad_banana","size":[512,192]}],"format":"PNG-24","text_allowed":true,"palette_focus":["good","trophy_gold"],"style_prompt":"Sponsor board 'BANANA GARAGE', green bg, yellow crescent, bold type.","wire":"TrackAdBoards","wire_status":"auto","priority":"P3"},
+        {"id":"ad_kerbking","filename":"ad_kerbking.png","text":"KERB KING","master_size":[512,192],"export_slices":[{"name":"ad_kerbking","size":[512,192]}],"format":"PNG-24","text_allowed":true,"palette_focus":["kerb_coral","beach_sand"],"style_prompt":"Sponsor board 'KERB KING', red bg, white checker crown, bold type.","wire":"TrackAdBoards","wire_status":"auto","priority":"P3"},
+        {"id":"ad_volt","filename":"ad_volt.png","text":"VOLT","master_size":[512,192],"export_slices":[{"name":"ad_volt","size":[512,192]}],"format":"PNG-24","text_allowed":true,"palette_focus":["midnight_plum","trophy_gold"],"style_prompt":"Sponsor board 'VOLT', plum bg, gold bolt, bold type.","wire":"TrackAdBoards","wire_status":"auto","priority":"P3"},
+        {"id":"ad_league","filename":"ad_league.png","text":"RQ LEAGUE","master_size":[512,192],"export_slices":[{"name":"ad_league","size":[512,192]}],"format":"PNG-24","text_allowed":true,"palette_focus":["beach_sand","kerb_coral","midnight_plum"],"style_prompt":"Sponsor board 'RQ LEAGUE', white bg, coral slash + laurel, bold type.","wire":"TrackAdBoards","wire_status":"auto","priority":"P3"}
+      ]
+    },
+
+    {
+      "id": "vfx_sprites",
+      "label": "Particle & VFX sprites (Sprites/Default, vertex-colour)",
+      "notes": "Transparent, soft-edged; use white/greyscale where code tints by vertex colour (petal/ember/rain/smoke). Bolt/energy keep their colour.",
+      "assets": [
+        {"id":"fx_petal","filename":"fx_petal.png","master_size":[128,128],"export_slices":[{"name":"fx_petal","size":[128,128]}],"format":"PNG-32","transparency":true,"tintable":true,"style_prompt":"Single rose petal, soft, slight curl, white/greyscale for code tint.","wire":"Aphrodite ThemeAmbientFx petals","wire_status":"manual","priority":"P2"},
+        {"id":"fx_ember","filename":"fx_ember.png","master_size":[128,128],"export_slices":[{"name":"fx_ember","size":[128,128]}],"format":"PNG-32","transparency":true,"style_prompt":"Tiny glowing ember spark, white-hot core to orange edge.","wire":"Hades/Zeus embers","wire_status":"manual","priority":"P2"},
+        {"id":"fx_rain","filename":"fx_rainstreak.png","master_size":[64,256],"export_slices":[{"name":"fx_rainstreak","size":[64,256]}],"format":"PNG-32","transparency":true,"style_prompt":"Thin vertical rain streak, blue-white, fades both ends.","wire":"Zeus storm","wire_status":"manual","priority":"P2"},
+        {"id":"fx_bolt","filename":"fx_bolt.png","master_size":[256,1024],"export_slices":[{"name":"fx_bolt","size":[256,1024]}],"format":"PNG-32","transparency":true,"style_prompt":"Stylized jagged lightning bolt, white core, gold rim.","wire":"Zeus sky bolts","wire_status":"manual","priority":"P2"},
+        {"id":"fx_smoke","filename":"fx_smoke_puff.png","master_size":[128,128],"export_slices":[{"name":"fx_smoke_puff","size":[128,128]}],"format":"PNG-32","transparency":true,"tintable":true,"style_prompt":"Soft round smoke puff with a wispy irregular rim, white/greyscale for code tint (used for the small exhaust/drift smoke and its heat-tint).","wire":"WheelSmokeVfx","wire_status":"manual","priority":"P2"},
+        {"id":"fx_speedline","filename":"fx_speedline.png","master_size":[512,64],"export_slices":[{"name":"fx_speedline","size":[512,64]}],"format":"PNG-32","transparency":true,"tintable":true,"style_prompt":"Horizontal speed streak, sharp at one end, fading tail, white for tint.","wire":"SpeedLinesOverlay / burst","wire_status":"manual","priority":"P2"},
+        {"id":"fx_energy_arc","filename":"fx_energy_arc.png","master_size":[256,256],"export_slices":[{"name":"fx_energy_arc","size":[256,256]}],"format":"PNG-32","transparency":true,"style_prompt":"Crackling cyan electric arc / energy tendril, low-poly stylized, for the Energy burst aura around the car. Fits the toy style, cheap on mobile.","wire":"Energy burst aura","wire_status":"manual","priority":"P2"},
+        {"id":"fx_tiremark","filename":"fx_tiremark_decal.png","master_size":[256,64],"export_slices":[{"name":"fx_tiremark_decal","size":[256,64]}],"format":"PNG-32","transparency":true,"style_prompt":"Dark tire skid decal strip, soft edges, fades at ends, for drift marks laid on the road.","wire":"TireMarkVfx","wire_status":"manual","priority":"P2"},
+        {"id":"fx_confetti","filename":"fx_confetti_sheet.png","master_size":[512,512],"atlas":"4x4","export_slices":[{"name":"fx_confetti_sheet","size":[512,512]}],"format":"PNG-32","transparency":true,"style_prompt":"16 flat confetti pieces (palette colours) on a 4x4 grid.","wire":"FinishFireworks","wire_status":"manual","priority":"P3"}
+      ]
+    },
+
+    {
+      "id": "characters",
+      "label": "Driver avatars",
+      "assets": [
+        {"id":"driver_faces","filename":"driver_face_sheet.png","master_size":[1024,1024],"atlas":"3x3","export_slices":[{"name":"driver_face_sheet","size":[1024,1024]}],"format":"PNG-32","transparency":true,"palette_focus":["kerb_coral","lagoon_teal","trophy_gold"],"style_prompt":"9 cute round helmet-and-goggles driver portraits on a 3x3 grid, varied colours/expressions, one per car personality. Chunky, iconic.","wire":"leaderboard/crew avatars","wire_status":"manual","priority":"P3"}
+      ]
+    }
+  ],
+
+  "totals": {
+    "assets_defined": 37,
+    "by_priority": { "P0": 3, "P1": 12, "P2": 15, "P3": 7 },
+    "note": "Multi-variant entries (class_badges x3, trophies x3, loading x4, ads x6, god icons x3) expand to ~55 exported files."
+  }
+}

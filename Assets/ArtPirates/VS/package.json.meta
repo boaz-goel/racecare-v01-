@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 8ebe15bcc92e047f8a02c22d920560ef
+PackageManifestImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369232
+  packageName: Vector Shape Tool
+  packageVersion: 1.2.3
+  assetPath: Assets/ArtPirates/VS/package.json
+  uploadId: 964354

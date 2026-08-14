@@ -1,0 +1,173 @@
+<title>RaceQuest — לוח שלבים</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --plum:#14101F; --panel:#231A38; --violet:#8A5CFF; --magenta:#FF1F6B;
+    --amber:#FF8A00; --lime:#C6FF3D; --xenon:#F5F0FF; --slate:#6E6288;
+    --ink:#F5F0FF; --muted:#a99fc4; --line:rgba(138,92,255,.18);
+    --card:#1a1430; --ground:#0B0812;
+    --good:#3ddc84; --warn:#FF8A00; --wait:#6E6288;
+    --sans:'Rubik',system-ui,'Segoe UI',sans-serif;
+    --mono:'Rubik',ui-monospace,monospace;
+  }
+  :root[data-theme="light"]{
+    --plum:#F5F2FB; --panel:#ece7f8; --ink:#1c1530; --muted:#5c5478;
+    --line:rgba(138,92,255,.22); --card:#ffffff; --ground:#f3effb; --xenon:#231A38;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(138,92,255,.14), transparent 60%),
+      radial-gradient(900px 500px at 0% 110%, rgba(255,31,107,.10), transparent 55%),
+      var(--ground);
+    color:var(--ink); font-family:var(--sans); line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:clamp(20px,5vw,56px) clamp(16px,4vw,40px)}
+  header{display:flex; flex-wrap:wrap; align-items:baseline; gap:12px 20px; margin-bottom:8px}
+  .logo{font-weight:800; font-size:clamp(30px,6vw,52px); letter-spacing:-.02em; text-wrap:balance;
+    background:linear-gradient(92deg,var(--violet),var(--magenta) 60%,var(--amber));
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+  .sub{color:var(--muted); font-size:14px; letter-spacing:.14em; text-transform:uppercase; direction:ltr}
+  .phasebar{margin:26px 0 34px; display:grid; grid-template-columns:repeat(5,1fr); gap:8px}
+  .phasebar .p{background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:12px 10px; text-align:center; position:relative; overflow:hidden}
+  .phasebar .p b{display:block; font-size:15px; font-weight:700}
+  .phasebar .p span{font-size:11px; color:var(--muted); letter-spacing:.08em; text-transform:uppercase}
+  .phasebar .p::after{content:""; position:absolute; left:0; bottom:0; height:3px; width:100%}
+  .p.done::after{background:var(--good)} .p.now::after{background:var(--amber)}
+  .p.next::after{background:var(--slate)}
+  .p.now{border-color:rgba(255,138,0,.5)}
+  h2{font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:var(--violet);
+    margin:36px 0 14px; font-weight:700; direction:ltr}
+  .grid{display:grid; gap:12px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:16px 18px; display:flex; gap:14px; align-items:flex-start}
+  .card .stripe{width:4px; align-self:stretch; border-radius:3px; flex:none}
+  .s-good .stripe{background:var(--good)} .s-now .stripe{background:var(--amber)}
+  .s-wait .stripe{background:var(--wait)}
+  .card .body{flex:1; min-width:0}
+  .card .top{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .card h3{margin:0; font-size:16px; font-weight:700}
+  .card p{margin:5px 0 0; color:var(--muted); font-size:14px}
+  .pill{font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    padding:3px 9px; border-radius:999px; white-space:nowrap; direction:ltr}
+  .pill.good{background:rgba(61,220,132,.14); color:var(--good)}
+  .pill.now{background:rgba(255,138,0,.16); color:var(--amber)}
+  .pill.wait{background:rgba(110,98,136,.18); color:var(--muted)}
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  @media(max-width:720px){.split{grid-template-columns:1fr} .phasebar{grid-template-columns:repeat(2,1fr)}}
+  footer{margin-top:40px; padding-top:18px; border-top:1px solid var(--line);
+    color:var(--muted); font-size:12.5px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px}
+  .legend{display:flex; gap:16px; flex-wrap:wrap; font-size:12px; color:var(--muted); margin-top:-6px; margin-bottom:6px}
+  .legend i{display:inline-block; width:10px; height:10px; border-radius:3px; margin-inline-end:6px; vertical-align:middle}
+</style>
+
+<div class="wrap" dir="rtl">
+  <header>
+    <div class="logo">RaceQuest</div>
+    <div class="sub">Ignition · Status Board · 2026-08-03</div>
+  </header>
+  <p style="color:var(--muted); max-width:60ch; margin:2px 0 0">
+    לוח השלבים של הפרויקט — מה נסגר, מה בעבודה עכשיו, ומה בהמתנה. מתעדכן ידנית בסוף כל סבב.
+  </p>
+
+  <div class="phasebar">
+    <div class="p done"><b>V0</b><span>Vertical Slice</span></div>
+    <div class="p now"><b>V1</b><span>The Hook</span></div>
+    <div class="p next"><b>V2</b><span>Tournament</span></div>
+    <div class="p next"><b>V3</b><span>Launch</span></div>
+    <div class="p next"><b>V4+</b><span>Expansions</span></div>
+  </div>
+
+  <div class="legend">
+    <span><i style="background:var(--good)"></i>הושלם</span>
+    <span><i style="background:var(--amber)"></i>בעבודה</span>
+    <span><i style="background:var(--wait)"></i>בהמתנה</span>
+  </div>
+
+  <h2>V1 — The Hook · המצב הנוכחי</h2>
+  <div class="grid">
+    <div class="card s-good"><div class="stripe"></div><div class="body">
+      <div class="top"><h3>Backend — Firebase</h3><span class="pill good">הושלם</span></div>
+      <p>חשבון אנונימי בהתקנה · אחסון ghost ב-Firestore · Cloud Function ל-Elo + anti-cheat · אירועי analytics. פרוס 2026-08-02.</p>
+    </div></div>
+    <div class="card s-good"><div class="stripe"></div><div class="body">
+      <div class="top"><h3>4 מסלולים</h3><span class="pill good">הושלם</span></div>
+      <p>Static Alley · Vulture Pass · Driftwood Bay · Tropicana Downhill. עבר את יעד ה-3.</p>
+    </div></div>
+    <div class="card s-good"><div class="stripe"></div><div class="body">
+      <div class="top"><h3>10 סקינים + בורר בגראז'</h3><span class="pill good">הושלם</span></div>
+      <p>Hexgrid · Holo · Magenta · Carbon · Lime · Amber · Xenon · Slate · Violet · Noir. תצוגה חיה על הרכב המסתובב.</p>
+    </div></div>
+    <div class="card s-good"><div class="stripe"></div><div class="body">
+      <div class="top"><h3>Checkpoint + Finish juice</h3><span class="pill good">הושלם</span></div>
+      <p>פלאש סגול + דופק מהירות בצ'קפוינט · סלואו-מו + קונפטי + באנר "FINISHED!" בסיום.</p>
+    </div></div>
+    <div class="card s-now"><div class="stripe"></div><div class="body">
+      <div class="top"><h3>מערכת סאונד — עיצוב מחדש</h3><span class="pill now">בעבודה</span></div>
+      <p>מנוע בנזין 3 מדרגות (crossfade לפי RPM) · גלגלים על אספלט · טורבו קוסמי · Ducking · AudioDirector. מוזיקת סינת'וויב מחליפה טכנו. בכיול על המכשיר.</p>
+    </div></div>
+    <div class="card s-now"><div class="stripe"></div><div class="body">
+      <div class="top"><h3>UI — תפריטים ושליטה</h3><span class="pill now">בעבודה</span></div>
+      <p>תפריט Settings תוקן (לא נחתך) · LAPS עבר מהגראז' ל-Settings · כפתור PAUSE חדש (Resume/Restart/Exit/Mute).</p>
+    </div></div>
+    <div class="card s-now"><div class="stripe"></div><div class="body">
+      <div class="top"><h3>מערכת האלמנטים (התנ"ך העיצובי)</h3><span class="pill now">בעבודה</span></div>
+      <p>אש · מים · אדמה · רוח · חשמל · טבע — כל אחד עם צבע והתנהגות פיזיקלית. פרוצדורלי בסגנון הפרויקט. הוכחה: שובל אש מהרכב שמתעצם בדריפט.</p>
+    </div></div>
+    <div class="card s-wait"><div class="stripe"></div><div class="body">
+      <div class="top"><h3>FTUE — 3 מירוצי כיול</h3><span class="pill wait">בהמתנה</span></div>
+      <p>פרוס, אך לא אומת סופית מול Elo החדש.</p>
+    </div></div>
+    <div class="card s-wait"><div class="stripe"></div><div class="body">
+      <div class="top"><h3>גוף רכב שני</h3><span class="pill wait">בהמתנה</span></div>
+      <p>פריט התוכן האחרון שסוגר את V1 רשמית. עבודת Blender.</p>
+    </div></div>
+  </div>
+
+  <h2>רץ ברקע · משימות נפרדות</h2>
+  <div class="split">
+    <div class="card s-now"><div class="stripe"></div><div class="body">
+      <div class="top"><h3>רמות קושי → מהירות</h3><span class="pill now">בעבודה</span></div>
+      <p>חיבור רמת הקושי לתקרת המהירות — 300 קמ"ש בסיס / 400 טורבו.</p>
+    </div></div>
+    <div class="card s-now"><div class="stripe"></div><div class="body">
+      <div class="top"><h3>מתלים אחרי אוויר</h3><span class="pill now">בעבודה</span></div>
+      <p>הרכב לא מקפץ נכון בנחיתה — מערכת ייצוב שדורסת את קפיצי המתלים.</p>
+    </div></div>
+    <div class="card s-now"><div class="stripe"></div><div class="body">
+      <div class="top"><h3>מסלול דריפט + דריפט שימושי</h3><span class="pill now">בעבודה</span></div>
+      <p>מסלול מכשולים שמתגמל דריפט · הפיכת הדריפט ליתרון (drift→boost) במקום מפגע.</p>
+    </div></div>
+    <div class="card s-wait"><div class="stripe"></div><div class="body">
+      <div class="top"><h3>מכניקת טורבו-צ'יין</h3><span class="pill wait">מתוכנן</span></div>
+      <p>פרץ שמתעצם ל-3 שניות → שיא → שחרור · מהירות נשמרת · שרשור טורבואים לנהיגה נקייה · אובד בהתנגשות/יציאה.</p>
+    </div></div>
+  </div>
+
+  <h2>חוב ויזואלי · ART_UPGRADE_PLAN</h2>
+  <div class="split">
+    <div class="card s-now"><div class="stripe"></div><div class="body">
+      <div class="top"><h3>A1 · פונט אמיתי</h3><span class="pill now">חלקי</span></div>
+      <p>פונט תצוגה (Titan One) על מספרים גדולים ✓ · עדיין דרוש פונט גוף condensed.</p>
+    </div></div>
+    <div class="card s-good"><div class="stripe"></div><div class="body">
+      <div class="top"><h3>A2 · Bloom</h3><span class="pill good">הושלם</span></div>
+      <p>הסקינים והניאון סוף-סוף זוהרים. SSAO מחכה לתיקון ביצועים.</p>
+    </div></div>
+    <div class="card s-wait"><div class="stripe"></div><div class="body">
+      <div class="top"><h3>אודיו — אמינות ורישוי</h3><span class="pill wait">לפני השקה</span></div>
+      <p>לאשר זכויות מסחריות ל-ElevenLabs · CREDITS.md נפתח, נותרו סימני שאלה.</p>
+    </div></div>
+    <div class="card s-wait"><div class="stripe"></div><div class="body">
+      <div class="top"><h3>בנק רעיונות</h3><span class="pill wait">שמור</span></div>
+      <p>מוסך שהשחקן בונה · פייפליין אסטים אחד · לוויתן ומדוזות בשמיים · כלי Unity.</p>
+    </div></div>
+  </div>
+
+  <footer>
+    <span>מקורות: GAME_SPEC · ART_UPGRADE_PLAN · docs/VISUAL_INVENTORY · docs/AUDIO_INVENTORY · CREDITS</span>
+    <span dir="ltr">V1 · The Hook</span>
+  </footer>
+</div>

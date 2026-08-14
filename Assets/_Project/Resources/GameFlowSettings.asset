@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28356018d13c5ad4e94294ee9ce98c34, type: 3}
+  m_Name: GameFlowSettings
+  m_EditorClassIdentifier: RacingProject::RacingProject.GameFlow.GameFlowSettings
+  bootScene: Boot
+  loadingScene: Loading
+  mainMenuScene: MainMenu
+  garageScene: Garage
+  raceScene: Prototype
+  loadingSplash: {fileID: 2800000, guid: 294d8e2ef14798d4dbf31eb7af1ac370, type: 3}
+  loadingMinSeconds: 1.6
+  apexSpeedster: {fileID: 11400000, guid: faf8443e4c2c82646aa4d084bad9a767, type: 2}
+  corneringSpecialist: {fileID: 11400000, guid: 720a62189f28de04a9864a318aebc340, type: 2}
+  gtHybrid: {fileID: 11400000, guid: 53eec4376c489fc4bb6fb61ddd8a0394, type: 2}
+  realisticTuning: {fileID: 11400000, guid: a8c4e2f19b3d4a6e9f0c1d2e3f4a5b6c, type: 2}

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27748c9e6c6ab4942b1d1b863567f2d8, type: 3}
+  m_Name: _Tuning_Wild
+  m_EditorClassIdentifier: Assembly-CSharp::RacingProject.Data.VehicleData
+  vehicleName: _Tuning_Wild
+  archetype: 2
+  maxSpeed: 44
+  accelerationForce: 24
+  brakeForce: 31
+  gripAmount: 7.8
+  turnSpeed: 145
+  highSpeedSteerReduction: 0.35
+  driftGripMultiplier: 0.34
+  driftBoostChargeRate: 1
+  boostForce: 23
+  maxBoostCharge: 2
+  weightTransfer: 1
+  bodyRoll: 1
+  gripAsphalt: 1
+  gripGravel: 0.7
+  gripMud: 0.5
+  gripWet: 0.6

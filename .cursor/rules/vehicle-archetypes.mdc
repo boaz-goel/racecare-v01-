@@ -1,0 +1,21 @@
+---
+description: Vehicle archetype balance rules (asymmetric, skill-based)
+globs: unity-client/**/VehiclePhysics/**/*.cs,Assets/**/Vehicle/**/*.cs
+alwaysApply: false
+---
+
+# Vehicle Archetypes
+
+Three asymmetric archetypes, each best at one thing. Balance via physical ability, not stats-for-pay.
+
+| Archetype | Strength | Weakness |
+|---|---|---|
+| Apex Speedster | top speed + acceleration | low grip; demands skill; shines on straights |
+| Cornering Specialist | grip + turning | lower top speed; shines on twisty tracks |
+| GT Hybrid | balanced, burst acceleration | no extreme edge; quick direction changes |
+
+## Rules
+- Each archetype is a `preset` in the Driving Feel Designer.
+- Any value change must include a **balance rationale** (which scenario it helps/hurts).
+- Keep the trio in a rock-paper-scissors balance across track types (see `track-pcg-dda`).
+- No archetype may be strictly better; advantages must be track/condition-dependent.

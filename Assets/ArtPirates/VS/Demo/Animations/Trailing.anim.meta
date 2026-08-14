@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 1c38ff4f425e545e9a00b23c2796f4a4
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 7400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369232
+  packageName: Vector Shape Tool
+  packageVersion: 1.2.3
+  assetPath: Assets/ArtPirates/VS/Demo/Animations/Trailing.anim
+  uploadId: 964354

@@ -1,0 +1,61 @@
+using UnityEngine;
+using UnityEditor;
+
+/// <summary>
+/// Disable shader stripping to fix rendering issues
+/// </summary>
+public class DisableShaderStripping
+{
+    [MenuItem("Build/Disable Shader Stripping & Rebuild")]
+    public static void FixAndRebuild()
+    {
+        Debug.Log("Disabling shader stripping...");
+
+        // Disable shader stripping
+        PlayerSettings.stripEngineCode = false;
+
+        // Also disable unused variants
+        try
+        {
+            var strippingLevel = PlayerSettings.GetShaderVariantStrippingLevel(BuildTargetGroup.Standalone);
+            Debug.Log("Current stripping level: " + strippingLevel);
+
+            // Set to LOW (less stripping)
+            PlayerSettings.SetShaderVariantStrippingLevel(BuildTargetGroup.Standalone, ShaderVariantStrippingLevel.Low);
+            Debug.Log("Set shader variant stripping to LOW");
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogWarning("Could not adjust stripping: " + e.Message);
+        }
+
+        EditorUtility.SetDirty(PlayerSettings.defaultMaterialName);
+        AssetDatabase.SaveAssets();
+
+        Debug.Log("✅ Shader stripping disabled - rebuilding...");
+
+        // Quick rebuild
+        string[] scenes = new string[]
+        {
+            "Assets/_Project/Scenes/SplashScreen.unity",
+            "Assets/_Project/Scenes/MainMenu.unity"
+        };
+
+        var buildOptions = new BuildPlayerOptions();
+        buildOptions.scenes = scenes;
+        buildOptions.locationPathName = "Build/RaceQuest.exe";
+        buildOptions.target = BuildTarget.StandaloneWindows64;
+        buildOptions.options = BuildOptions.None;
+
+        var report = BuildPipeline.BuildPlayer(buildOptions);
+
+        if (report.summary.result == UnityEditor.Build.Reporting.BuildResult.Succeeded)
+        {
+            Debug.Log("✅ BUILD SUCCESSFUL - Game should display now!");
+        }
+        else
+        {
+            Debug.LogError("Build failed");
+        }
+    }
+}

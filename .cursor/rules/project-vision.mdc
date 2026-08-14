@@ -1,0 +1,21 @@
+---
+description: Core vision and non-negotiables for the next-gen racing game
+alwaysApply: true
+---
+
+# Project Vision — Cars Project
+
+Competitive online racing where **skill alone wins**. Cross-platform: PC (gamepad)
+and high-end phones (tilt/touch). Source of truth: `docs/research.md` + `docs/design-feel.md`.
+
+## Non-negotiables
+- **Skill-first.** No pay-to-win. Monetization is **cosmetic only** (skins, decals,
+  graffiti, garage, trails, battle pass).
+- **Server-authoritative.** Client never decides lap time, checkpoint, speed, or collision.
+- **Arcade presentation, skill-demanding driving.** Wild visuals; manual drift; minimal assist.
+- **Asymmetric balance.** Three archetypes (Apex Speedster / Cornering Specialist / GT Hybrid).
+- **Autonomous agents follow the Guardrails Framework** (`docs/research.md §6.3`).
+
+## When unsure
+Read `docs/` first. Prefer the documented decision over inventing a new one.
+If a change contradicts a doc, update the doc in the same change and call it out.

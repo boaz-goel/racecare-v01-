@@ -1,0 +1,28 @@
+---
+description: Game feel rules — arcade presentation, skill-demanding driving, camera, VFX
+globs: unity-client/**/VehiclePhysics/**/*.cs,unity-client/**/Camera/**/*.cs,unity-client/**/VFX/**/*.cs,Assets/**/Vehicle/**/*.cs,Assets/**/Camera*/**/*.cs
+alwaysApply: false
+---
+
+# Game Feel
+
+Pillar: **arcade presentation, skill-demanding driving.** See `docs/design-feel.md`.
+
+## Driving
+- 80% arcade / 20% physical authenticity. Grounded, no loops/gimmicks.
+- **Manual drift** (skill-based), **minimal assist** (assist scales down with difficulty).
+- Weight transfer + body roll, slightly exaggerated for visual readability.
+- Surface affects grip (asphalt/gravel/mud/wet).
+
+## Camera
+- Dynamic, cinematic, near-free "drone" behavior: FOV opens with speed, subtle shake/lag.
+- 4+ angles incl. top-down + special; separate replay/highlight camera for marketing clips.
+- Tune car-to-screen ratio (car relatively small on screen); validate at high speed.
+
+## VFX / Haptics
+- Aggressive dust/smoke/sparks/skid marks on drift/boost; moderate speed FX (motion blur, speed lines).
+- Haptics on collision/drift/boost (phone + gamepad).
+
+## Driving Feel Designer (core component, not optional)
+Live sliders (speed/accel/grip/drift/weight transfer/body roll/boost), per-archetype presets,
+runtime telemetry overlay (speed, slip, weight transfer). Start from a realistic baseline, edit intentionally.

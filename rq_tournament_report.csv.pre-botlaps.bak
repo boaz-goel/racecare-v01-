@@ -1,0 +1,53 @@
+cup_round,track,scene,position,racer,is_player,points,player_best_lap_s,player_race_time_s,player_lap_times_s,date
+1,Static Alley,Race_StaticAlley,1,YOU (X-10 PILOT),1,25,72.140,218.350,72.140|73.093|73.100,2026-07-26 07:13:06
+1,Static Alley,Race_StaticAlley,2,"""Granny"" Okafor",0,18,,,,2026-07-26 07:13:06
+1,Static Alley,Race_StaticAlley,3,"Dana ""Apex"" Ruiz",0,15,,,,2026-07-26 07:13:06
+1,Static Alley,Race_StaticAlley,4,X-10,0,12,,,,2026-07-26 07:13:06
+1,Static Alley,Race_StaticAlley,5,T-BONE,0,10,,,,2026-07-26 07:13:06
+1,Static Alley,Race_StaticAlley,6,Bo Willems,0,8,,,,2026-07-26 07:13:06
+1,Static Alley,Race_StaticAlley,7,Rex Marlow,0,6,,,,2026-07-26 07:13:06
+1,Static Alley,Race_StaticAlley,8,Sable Cruz,0,4,,,,2026-07-26 07:13:06
+1,Static Alley,Race_StaticAlley,9,Juno Vale,0,2,,,,2026-07-26 07:13:06
+1,Static Alley,Race_StaticAlley,10,Petra Stahl,0,1,,,,2026-07-26 07:13:06
+1,Static Alley,Race_StaticAlley,11,Twitch Ramos,0,0,,,,2026-07-26 07:13:06
+1,Static Alley,Race_StaticAlley,12,Milo Beck,0,0,,,,2026-07-26 07:13:06
+1,Static Alley,Race_StaticAlley,13,Lap-One Lonnie,0,0,,,,2026-07-26 07:13:06
+2,Vulture Pass,Race_VulturePass,1,YOU (X-10 PILOT),1,25,87.617,263.888,87.617|88.034|88.222,2026-07-26 07:17:42
+2,Vulture Pass,Race_VulturePass,2,"Dana ""Apex"" Ruiz",0,18,,,,2026-07-26 07:17:42
+2,Vulture Pass,Race_VulturePass,3,X-10,0,15,,,,2026-07-26 07:17:42
+2,Vulture Pass,Race_VulturePass,4,"""Granny"" Okafor",0,12,,,,2026-07-26 07:17:42
+2,Vulture Pass,Race_VulturePass,5,Bo Willems,0,10,,,,2026-07-26 07:17:42
+2,Vulture Pass,Race_VulturePass,6,T-BONE,0,8,,,,2026-07-26 07:17:42
+2,Vulture Pass,Race_VulturePass,7,Sable Cruz,0,6,,,,2026-07-26 07:17:42
+2,Vulture Pass,Race_VulturePass,8,Rex Marlow,0,4,,,,2026-07-26 07:17:42
+2,Vulture Pass,Race_VulturePass,9,Juno Vale,0,2,,,,2026-07-26 07:17:42
+2,Vulture Pass,Race_VulturePass,10,Petra Stahl,0,1,,,,2026-07-26 07:17:42
+2,Vulture Pass,Race_VulturePass,11,Twitch Ramos,0,0,,,,2026-07-26 07:17:42
+2,Vulture Pass,Race_VulturePass,12,Milo Beck,0,0,,,,2026-07-26 07:17:42
+2,Vulture Pass,Race_VulturePass,13,Lap-One Lonnie,0,0,,,,2026-07-26 07:17:42
+3,Driftwood Bay,Race_DriftwoodBay,1,X-10,0,25,,,,2026-07-26 07:21:49
+3,Driftwood Bay,Race_DriftwoodBay,2,YOU (X-10 PILOT),1,18,77.967,234.867,77.967|78.484|78.400,2026-07-26 07:21:49
+3,Driftwood Bay,Race_DriftwoodBay,3,"Dana ""Apex"" Ruiz",0,15,,,,2026-07-26 07:21:49
+3,Driftwood Bay,Race_DriftwoodBay,4,Bo Willems,0,12,,,,2026-07-26 07:21:49
+3,Driftwood Bay,Race_DriftwoodBay,5,Rex Marlow,0,10,,,,2026-07-26 07:21:49
+3,Driftwood Bay,Race_DriftwoodBay,6,Sable Cruz,0,8,,,,2026-07-26 07:21:49
+3,Driftwood Bay,Race_DriftwoodBay,7,T-BONE,0,6,,,,2026-07-26 07:21:49
+3,Driftwood Bay,Race_DriftwoodBay,8,Juno Vale,0,4,,,,2026-07-26 07:21:49
+3,Driftwood Bay,Race_DriftwoodBay,9,"""Granny"" Okafor",0,2,,,,2026-07-26 07:21:49
+3,Driftwood Bay,Race_DriftwoodBay,10,Petra Stahl,0,1,,,,2026-07-26 07:21:49
+3,Driftwood Bay,Race_DriftwoodBay,11,Twitch Ramos,0,0,,,,2026-07-26 07:21:49
+3,Driftwood Bay,Race_DriftwoodBay,12,Milo Beck,0,0,,,,2026-07-26 07:21:49
+3,Driftwood Bay,Race_DriftwoodBay,13,Lap-One Lonnie,0,0,,,,2026-07-26 07:21:49
+4,Tropicana Downhill,Race_TropicanaDownhill,1,"""Granny"" Okafor",0,25,,,,2026-07-26 07:27:11
+4,Tropicana Downhill,Race_TropicanaDownhill,2,YOU (X-10 PILOT),1,18,102.983,309.967,102.983|103.550|103.417,2026-07-26 07:27:11
+4,Tropicana Downhill,Race_TropicanaDownhill,3,X-10,0,15,,,,2026-07-26 07:27:11
+4,Tropicana Downhill,Race_TropicanaDownhill,4,"Dana ""Apex"" Ruiz",0,12,,,,2026-07-26 07:27:11
+4,Tropicana Downhill,Race_TropicanaDownhill,5,Bo Willems,0,10,,,,2026-07-26 07:27:11
+4,Tropicana Downhill,Race_TropicanaDownhill,6,Rex Marlow,0,8,,,,2026-07-26 07:27:11
+4,Tropicana Downhill,Race_TropicanaDownhill,7,T-BONE,0,6,,,,2026-07-26 07:27:11
+4,Tropicana Downhill,Race_TropicanaDownhill,8,Sable Cruz,0,4,,,,2026-07-26 07:27:11
+4,Tropicana Downhill,Race_TropicanaDownhill,9,Juno Vale,0,2,,,,2026-07-26 07:27:11
+4,Tropicana Downhill,Race_TropicanaDownhill,10,Petra Stahl,0,1,,,,2026-07-26 07:27:11
+4,Tropicana Downhill,Race_TropicanaDownhill,11,Milo Beck,0,0,,,,2026-07-26 07:27:11
+4,Tropicana Downhill,Race_TropicanaDownhill,12,Lap-One Lonnie,0,0,,,,2026-07-26 07:27:11
+4,Tropicana Downhill,Race_TropicanaDownhill,13,Twitch Ramos,0,0,,,,2026-07-26 07:27:11

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: eba796063b5c24125819ed00d881cf49
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369232
+  packageName: Vector Shape Tool
+  packageVersion: 1.2.3
+  assetPath: Assets/ArtPirates/VS/Demo/Prefabs/Particles_Circle.prefab
+  uploadId: 964354

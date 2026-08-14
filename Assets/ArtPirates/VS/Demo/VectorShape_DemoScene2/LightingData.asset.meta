@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: ccd90bb2590a7447a97e7f30e7304b9e
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 112000000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369232
+  packageName: Vector Shape Tool
+  packageVersion: 1.2.3
+  assetPath: Assets/ArtPirates/VS/Demo/VectorShape_DemoScene2/LightingData.asset
+  uploadId: 964354

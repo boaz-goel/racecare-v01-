@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: c3ec5c9d4a0ac4cb59779ac7974a7dc4
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369232
+  packageName: Vector Shape Tool
+  packageVersion: 1.2.3
+  assetPath: Assets/ArtPirates/VS/Demo/Prefabs/Particles_Hub.prefab
+  uploadId: 964354

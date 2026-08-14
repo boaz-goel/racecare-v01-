@@ -1,0 +1,108 @@
+<svg viewBox="0 0 1200 1210" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI', Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">APEX racing UI kit</title>
+<desc id="d">A vibrant F1-telemetry-inspired UI kit with slanted magenta-amber buttons, segmented stat bars, a sharp speedometer, DRS boost meter, currency and icons on a deep plum carbon background.</desc>
+<defs>
+<linearGradient id="apex" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF1F6B"/><stop offset="1" stop-color="#FF8A00"/></linearGradient>
+<linearGradient id="apexV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF3D7F"/><stop offset="1" stop-color="#FF7A00"/></linearGradient>
+<linearGradient id="lime" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C6FF3D"/><stop offset="1" stop-color="#7BE000"/></linearGradient>
+<linearGradient id="viol" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A5CFF"/><stop offset="1" stop-color="#5A2FE0"/></linearGradient>
+<linearGradient id="carbon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#231A38"/><stop offset="1" stop-color="#171125"/></linearGradient>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0 H0 V26" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/></pattern>
+<filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="gs" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+
+<rect width="1200" height="1210" fill="#14101F"/>
+<rect width="1200" height="1210" fill="url(#grid)"/>
+<g opacity="0.14"><path d="M-100 250 L1300 60 L1300 130 L-100 320 Z" fill="url(#apex)"/><path d="M-100 980 L1300 1130 L1300 1170 L-100 1020 Z" fill="url(#viol)"/></g>
+
+<g>
+<path d="M40 42 L1160 42 L1120 96 L1160 150 L40 150 L80 96 Z" fill="url(#carbon)" stroke="url(#apex)" stroke-width="2.5" filter="url(#g)"/>
+<g fill="#F5F0FF" opacity="0.9"><rect x="96" y="60" width="12" height="12"/><rect x="120" y="60" width="12" height="12"/><rect x="108" y="72" width="12" height="12"/><rect x="96" y="84" width="12" height="12"/><rect x="120" y="84" width="12" height="12"/></g>
+<g fill="#F5F0FF" opacity="0.9" transform="translate(972,0)"><rect x="96" y="60" width="12" height="12"/><rect x="120" y="60" width="12" height="12"/><rect x="108" y="72" width="12" height="12"/><rect x="96" y="84" width="12" height="12"/><rect x="120" y="84" width="12" height="12"/></g>
+<text x="600" y="104" text-anchor="middle" font-size="40" font-weight="800" letter-spacing="4" fill="#F5F0FF" filter="url(#gs)">P1 &#8212; FASTEST LAP</text>
+<text x="600" y="130" text-anchor="middle" font-family="'Consolas',monospace" font-size="15" letter-spacing="6" fill="#C6FF3D">1:29.084</text>
+</g>
+
+<g fill="#6E6288" font-size="15" font-weight="700" letter-spacing="4">
+<text x="40" y="196">CONTROLS</text><text x="40" y="470">TELEMETRY</text><text x="640" y="470">INSTRUMENTS</text><text x="40" y="890">ECONOMY</text><text x="470" y="890">ICONOGRAPHY</text>
+</g>
+
+<g transform="translate(40,212)"><path d="M16,0 L300,0 L284,66 L0,66 Z" fill="url(#apex)" filter="url(#g)"/><path d="M16,0 L300,0 L296,16 L20,16 Z" fill="#ffffff" opacity="0.18"/><path d="M0,66 L10,44 L26,44 L16,66 Z" fill="#C6FF3D"/><text x="150" y="44" text-anchor="middle" font-size="26" font-weight="800" letter-spacing="3" fill="#1b0a12">RACE</text></g>
+<g transform="translate(360,212)"><path d="M16,0 L300,0 L284,66 L0,66 Z" fill="url(#apexV)" filter="url(#g)"/><text x="140" y="44" text-anchor="middle" font-size="23" font-weight="800" letter-spacing="2" fill="#1b0a12">NEXT RACE</text><path d="M252,22 L270,33 L252,44 Z" fill="#1b0a12"/></g>
+<g transform="translate(680,212)"><path d="M16,0 L300,0 L284,66 L0,66 Z" fill="#1F1830" stroke="url(#viol)" stroke-width="2"/><path d="M16,0 L44,0 M0,66 L28,66" stroke="#FF1F6B" stroke-width="3"/><text x="150" y="44" text-anchor="middle" font-size="22" font-weight="700" letter-spacing="2" fill="#EDE7FF">GARAGE</text></g>
+<g transform="translate(40,296)"><path d="M14,0 L262,0 L248,58 L0,58 Z" fill="#1F1830" stroke="url(#viol)" stroke-width="2"/><path d="M14,0 L38,0 M0,58 L24,58" stroke="#FF1F6B" stroke-width="3"/><text x="131" y="38" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="1" fill="#EDE7FF">UPGRADE</text></g>
+<g transform="translate(320,296)"><path d="M14,0 L262,0 L248,58 L0,58 Z" fill="#1F1830" stroke="url(#viol)" stroke-width="2"/><path d="M14,0 L38,0 M0,58 L24,58" stroke="#FF1F6B" stroke-width="3"/><text x="131" y="38" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="1" fill="#EDE7FF">CUSTOMIZE</text></g>
+<g transform="translate(600,296)"><path d="M14,0 L300,0 L286,58 L0,58 Z" fill="#1F1830" stroke="url(#viol)" stroke-width="2"/><path d="M14,0 L38,0 M0,58 L24,58" stroke="#FF1F6B" stroke-width="3"/><text x="150" y="38" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="1" fill="#EDE7FF">MULTIPLAYER</text></g>
+<g transform="translate(924,296)"><path d="M12,0 L70,0 L58,58 L0,58 Z" fill="#1F1830" stroke="url(#viol)" stroke-width="2"/><g transform="translate(33,29)" stroke="#C6FF3D" stroke-width="3" fill="none"><circle r="10"/><g stroke-linecap="round"><line x1="0" y1="-15" x2="0" y2="-20"/><line x1="0" y1="15" x2="0" y2="20"/><line x1="-15" y1="0" x2="-20" y2="0"/><line x1="15" y1="0" x2="20" y2="0"/></g></g></g>
+<g transform="translate(1000,296)"><path d="M12,0 L70,0 L58,58 L0,58 Z" fill="#1F1830" stroke="url(#viol)" stroke-width="2"/><path d="M44,18 L28,29 L44,40" fill="none" stroke="#EDE7FF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+<g transform="translate(40,488)">
+<path d="M0,0 L560,0 L560,340 L0,340 Z" fill="url(#carbon)" stroke="#33284d" stroke-width="1.5"/>
+<path d="M0,0 L560,0 L560,6 L0,6 Z" fill="url(#apex)"/>
+<text x="24" y="44" font-size="18" font-weight="800" letter-spacing="2" fill="#F5F0FF">VEHICLE SETUP</text>
+<text x="536" y="44" text-anchor="end" font-family="'Consolas',monospace" font-size="14" fill="#8A5CFF">RS-9 &#183; GT</text>
+<g transform="translate(24,84)">
+<text x="0" y="0" font-family="'Consolas',monospace" font-size="13" fill="#9d92b8">SPEED</text><text x="512" y="0" text-anchor="end" font-family="'Consolas',monospace" font-size="13" font-weight="700" fill="#C6FF3D">82</text>
+<g transform="translate(0,10)"><rect x="0" y="0" width="512" height="14" fill="#0f0b1a"/>
+<g fill="url(#apex)"><rect x="2" y="2" width="22" height="10"/><rect x="28" y="2" width="22" height="10"/><rect x="54" y="2" width="22" height="10"/><rect x="80" y="2" width="22" height="10"/><rect x="106" y="2" width="22" height="10"/><rect x="132" y="2" width="22" height="10"/><rect x="158" y="2" width="22" height="10"/><rect x="184" y="2" width="22" height="10"/><rect x="210" y="2" width="22" height="10"/><rect x="236" y="2" width="22" height="10"/><rect x="262" y="2" width="22" height="10"/><rect x="288" y="2" width="22" height="10"/><rect x="314" y="2" width="22" height="10"/><rect x="340" y="2" width="22" height="10"/><rect x="366" y="2" width="22" height="10"/><rect x="392" y="2" width="22" height="10"/></g>
+<g fill="#2a2140"><rect x="418" y="2" width="22" height="10"/><rect x="444" y="2" width="22" height="10"/><rect x="470" y="2" width="22" height="10"/></g></g></g>
+<g transform="translate(24,140)">
+<text x="0" y="0" font-family="'Consolas',monospace" font-size="13" fill="#9d92b8">ACCELERATION</text><text x="512" y="0" text-anchor="end" font-family="'Consolas',monospace" font-size="13" font-weight="700" fill="#C6FF3D">66</text>
+<g transform="translate(0,10)"><rect x="0" y="0" width="512" height="14" fill="#0f0b1a"/>
+<g fill="url(#apex)"><rect x="2" y="2" width="22" height="10"/><rect x="28" y="2" width="22" height="10"/><rect x="54" y="2" width="22" height="10"/><rect x="80" y="2" width="22" height="10"/><rect x="106" y="2" width="22" height="10"/><rect x="132" y="2" width="22" height="10"/><rect x="158" y="2" width="22" height="10"/><rect x="184" y="2" width="22" height="10"/><rect x="210" y="2" width="22" height="10"/><rect x="236" y="2" width="22" height="10"/><rect x="262" y="2" width="22" height="10"/><rect x="288" y="2" width="22" height="10"/></g>
+<g fill="#2a2140"><rect x="314" y="2" width="22" height="10"/><rect x="340" y="2" width="22" height="10"/><rect x="366" y="2" width="22" height="10"/><rect x="392" y="2" width="22" height="10"/><rect x="418" y="2" width="22" height="10"/><rect x="444" y="2" width="22" height="10"/><rect x="470" y="2" width="22" height="10"/></g></g></g>
+<g transform="translate(24,196)">
+<text x="0" y="0" font-family="'Consolas',monospace" font-size="13" fill="#9d92b8">HANDLING</text><text x="512" y="0" text-anchor="end" font-family="'Consolas',monospace" font-size="13" font-weight="700" fill="#C6FF3D">94</text>
+<g transform="translate(0,10)"><rect x="0" y="0" width="512" height="14" fill="#0f0b1a"/>
+<g fill="url(#apex)"><rect x="2" y="2" width="22" height="10"/><rect x="28" y="2" width="22" height="10"/><rect x="54" y="2" width="22" height="10"/><rect x="80" y="2" width="22" height="10"/><rect x="106" y="2" width="22" height="10"/><rect x="132" y="2" width="22" height="10"/><rect x="158" y="2" width="22" height="10"/><rect x="184" y="2" width="22" height="10"/><rect x="210" y="2" width="22" height="10"/><rect x="236" y="2" width="22" height="10"/><rect x="262" y="2" width="22" height="10"/><rect x="288" y="2" width="22" height="10"/><rect x="314" y="2" width="22" height="10"/><rect x="340" y="2" width="22" height="10"/><rect x="366" y="2" width="22" height="10"/><rect x="392" y="2" width="22" height="10"/><rect x="418" y="2" width="22" height="10"/><rect x="444" y="2" width="22" height="10"/></g>
+<g fill="#2a2140"><rect x="470" y="2" width="22" height="10"/></g></g></g>
+<g transform="translate(24,258)"><path d="M0,0 L512,0 L512,58 L0,58 Z" fill="#160f26" stroke="#33284d" stroke-width="1.5"/><path d="M0,0 L20,0 M492,58 L512,58" stroke="#C6FF3D" stroke-width="3"/><text x="18" y="26" font-family="'Consolas',monospace" font-size="13" fill="#a99fc4">HUD PANEL FRAME</text><text x="18" y="45" font-size="12" fill="#6E6288">chamfered &#183; corner ticks &#183; telemetry type</text></g>
+</g>
+
+<g transform="translate(640,488)">
+<path d="M0,0 L520,0 L520,340 L0,340 Z" fill="url(#carbon)" stroke="#33284d" stroke-width="1.5"/>
+<path d="M0,0 L520,0 L520,6 L0,6 Z" fill="url(#apex)"/>
+<g transform="translate(150,182)">
+<path d="M -96 70 A 118 118 0 1 1 96 70" fill="none" stroke="#241a3a" stroke-width="16"/>
+<path d="M -96 70 A 118 118 0 0 1 66 -98" fill="none" stroke="url(#apex)" stroke-width="16" filter="url(#g)"/>
+<g stroke="#4a3d68" stroke-width="2"><line x1="-96" y1="70" x2="-84" y2="61"/><line x1="-118" y1="0" x2="-104" y2="0"/><line x1="-84" y1="-84" x2="-74" y2="-74"/><line x1="0" y1="-118" x2="0" y2="-104"/><line x1="84" y1="-84" x2="74" y2="-74"/><line x1="118" y1="0" x2="104" y2="0"/><line x1="96" y1="70" x2="84" y2="61"/></g>
+<g transform="rotate(48)"><line x1="0" y1="8" x2="0" y2="-104" stroke="#C6FF3D" stroke-width="4" stroke-linecap="round" filter="url(#gs)"/></g>
+<circle r="9" fill="#F5F0FF"/>
+<text x="0" y="42" text-anchor="middle" font-family="'Consolas',monospace" font-size="44" font-weight="800" fill="#F5F0FF">184</text>
+<text x="0" y="66" text-anchor="middle" font-family="'Consolas',monospace" font-size="12" letter-spacing="4" fill="#FF3D7F">KM/H</text>
+</g>
+<text x="150" y="322" text-anchor="middle" font-family="'Consolas',monospace" font-size="12" fill="#6E6288">SPEEDOMETER</text>
+<g transform="translate(320,64)">
+<text x="0" y="0" font-family="'Consolas',monospace" font-size="14" font-weight="700" letter-spacing="3" fill="#a99fc4">DRS BOOST</text>
+<g transform="translate(0,14)"><g fill="url(#lime)" filter="url(#g)"><path d="M0,0 L28,0 L22,40 L-6,40 Z"/><path d="M34,0 L62,0 L56,40 L28,40 Z"/><path d="M68,0 L96,0 L90,40 L62,40 Z"/><path d="M102,0 L130,0 L124,40 L96,40 Z"/></g><g fill="#2a2140"><path d="M136,0 L164,0 L158,40 L130,40 Z"/></g></g>
+<g transform="translate(0,70)"><text x="0" y="0" font-family="'Consolas',monospace" font-size="14" font-weight="700" letter-spacing="3" fill="#a99fc4">TIRE WEAR</text><g transform="translate(0,14)"><rect x="-6" y="0" width="170" height="14" fill="#0f0b1a"/><rect x="-4" y="2" width="96" height="10" fill="url(#apexV)"/></g></g>
+<g transform="translate(0,132)"><path d="M-6,0 L164,0 L164,52 L-6,52 Z" fill="#160f26" stroke="#33284d" stroke-width="1.5"/><text x="10" y="22" font-family="'Consolas',monospace" font-size="12" fill="#9d92b8">LAP 3 / 5</text><text x="10" y="42" font-family="'Consolas',monospace" font-size="16" font-weight="700" fill="#C6FF3D">+1.204</text><text x="154" y="42" text-anchor="end" font-family="'Consolas',monospace" font-size="12" fill="#FF3D7F">P2</text></g>
+</g>
+</g>
+
+<g transform="translate(40,908)">
+<g><circle cx="55" cy="55" r="42" fill="url(#apexV)"/><circle cx="55" cy="55" r="42" fill="none" stroke="#C6FF3D" stroke-width="3"/><path d="M42,38 L64,55 L42,72 M54,38 L76,55 L54,72" fill="none" stroke="#1b0a12" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="55" y="126" text-anchor="middle" font-family="'Consolas',monospace" font-size="13" fill="#9d92b8">CREDITS</text></g>
+<g transform="translate(150,0)"><g filter="url(#g)"><path d="M55,14 L88,40 L55,100 L22,40 Z" fill="url(#viol)"/><path d="M22,40 L88,40 L55,58 Z" fill="#C6B6FF" opacity="0.7"/></g><text x="55" y="126" text-anchor="middle" font-family="'Consolas',monospace" font-size="13" fill="#9d92b8">TOKENS</text></g>
+<g transform="translate(300,0)"><g><path d="M22,64 L112,64 L108,96 L18,96 Z" fill="#7a1f5a" stroke="#C6FF3D" stroke-width="1.5"/><path d="M26,48 L116,48 L112,80 L22,80 Z" fill="#b52f7a" stroke="#C6FF3D" stroke-width="1.5"/><path d="M30,32 L120,32 L116,64 L26,64 Z" fill="url(#apex)"/><path d="M60,40 L78,54 L60,68 M72,40 L90,54 L72,68" fill="none" stroke="#1b0a12" stroke-width="4" stroke-linecap="round"/></g><text x="72" y="126" text-anchor="middle" font-family="'Consolas',monospace" font-size="13" fill="#9d92b8">CASH</text></g>
+<g transform="translate(0,150)"><path d="M12,0 L150,0 L138,40 L0,40 Z" fill="#1F1830" stroke="url(#viol)" stroke-width="1.5"/><circle cx="26" cy="20" r="13" fill="url(#apexV)"/><path d="M20,14 L30,20 L20,26" fill="none" stroke="#1b0a12" stroke-width="3"/><text x="94" y="26" text-anchor="middle" font-family="'Consolas',monospace" font-size="16" font-weight="700" fill="#FFC24D">12,540</text></g>
+<g transform="translate(170,150)"><path d="M12,0 L124,0 L112,40 L0,40 Z" fill="#1F1830" stroke="url(#viol)" stroke-width="1.5"/><path d="M26,10 L38,20 L26,34 L14,20 Z" fill="url(#viol)"/><text x="78" y="26" text-anchor="middle" font-family="'Consolas',monospace" font-size="16" font-weight="700" fill="#B69CFF">85</text></g>
+<g transform="translate(300,150)"><path d="M10,0 L58,0 L46,40 L0,40 Z" fill="url(#lime)"/><text x="26" y="28" text-anchor="middle" font-size="22" font-weight="800" fill="#14301a">+</text></g>
+</g>
+
+<g transform="translate(470,908)">
+<g transform="translate(0,10)"><path d="M14,0 L96,0 L82,96 L0,96 Z" fill="#1F1830" stroke="url(#viol)" stroke-width="1.5"/><path d="M28,52 L48,34 L68,52 v26 h-40 z" fill="none" stroke="#FF3D7F" stroke-width="4" stroke-linejoin="round"/><line x1="38" y1="60" x2="58" y2="60" stroke="#FF3D7F" stroke-width="3"/></g>
+<g transform="translate(112,10)"><path d="M14,0 L96,0 L82,96 L0,96 Z" fill="#1F1830" stroke="url(#viol)" stroke-width="1.5"/><path d="M26,54 a22 22 0 0 1 44 0 v5 a5 5 0 0 1 -5 5 h-34 a5 5 0 0 1 -5 -5 z" fill="#C6FF3D"/><path d="M35,50 a14 14 0 0 1 28 0 z" fill="#1F1830"/></g>
+<g transform="translate(224,10)"><path d="M14,0 L96,0 L82,96 L0,96 Z" fill="#1F1830" stroke="url(#viol)" stroke-width="1.5"/><g stroke="#F5F0FF" stroke-width="7" stroke-linecap="round" fill="none"><path d="M30,30 L62,62"/><path d="M66,30 L34,62"/></g><circle cx="30" cy="30" r="7" fill="none" stroke="#F5F0FF" stroke-width="5"/><circle cx="66" cy="30" r="7" fill="none" stroke="#F5F0FF" stroke-width="5"/></g>
+<g transform="translate(336,10)"><path d="M14,0 L96,0 L82,96 L0,96 Z" fill="#1F1830" stroke="url(#viol)" stroke-width="1.5"/><path d="M28,38 h40 v9 a20 20 0 0 1 -40 0 z" fill="#FF3D7F"/><ellipse cx="48" cy="38" rx="20" ry="7" fill="#FF8A00"/><path d="M68,44 q12 2 12 14 v12" fill="none" stroke="#C6FF3D" stroke-width="4"/></g>
+<g transform="translate(448,10)"><path d="M14,0 L96,0 L82,96 L0,96 Z" fill="#1F1830" stroke="url(#viol)" stroke-width="1.5"/><path d="M32,26 h34 v13 a17 17 0 0 1 -34 0 z" fill="url(#apexV)"/><path d="M32,30 h-9 a7 7 0 0 0 7 11 M66,30 h9 a7 7 0 0 1 -7 11" fill="none" stroke="#FF8A00" stroke-width="4"/><rect x="43" y="52" width="12" height="10" fill="#FF8A00"/><rect x="34" y="62" width="30" height="7" fill="#FF8A00"/></g>
+<g transform="translate(560,10)"><path d="M14,0 L96,0 L82,96 L0,96 Z" fill="#1F1830" stroke="url(#viol)" stroke-width="1.5"/><circle cx="48" cy="40" r="15" fill="#B69CFF"/><path d="M22,78 a26 22 0 0 1 52 0 z" fill="#B69CFF"/></g>
+<g fill="#9d92b8" font-family="'Consolas',monospace" font-size="11" text-anchor="middle"><text x="48" y="124">GARAGE</text><text x="160" y="124">HELMET</text><text x="272" y="124">TUNE</text><text x="384" y="124">LIVERY</text><text x="496" y="124">TROPHY</text><text x="608" y="124">DRIVER</text></g>
+</g>
+
+<g transform="translate(40,1150)">
+<text x="0" y="14" font-family="'Consolas',monospace" font-size="12" fill="#6E6288">APEX PALETTE</text>
+<g transform="translate(140,0)"><rect width="60" height="20" fill="#FF1F6B"/><rect x="60" width="60" height="20" fill="#FF8A00"/><rect x="120" width="60" height="20" fill="#8A5CFF"/><rect x="180" width="60" height="20" fill="#C6FF3D"/><rect x="240" width="60" height="20" fill="#14101F"/><rect x="300" width="60" height="20" fill="#F5F0FF"/></g>
+<g transform="translate(510,0)" font-family="'Consolas',monospace" font-size="11" fill="#6E6288"><text x="0" y="14">#FF1F6B &#183; #FF8A00 &#183; #8A5CFF &#183; #C6FF3D &#183; #14101F</text></g>
+</g>
+</svg>

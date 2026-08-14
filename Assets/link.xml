@@ -1,0 +1,7 @@
+<linker>
+  <!-- IL2CPP stripping removed SphereCollider on device (no scene object used one),
+       which broke every runtime CreatePrimitive(Sphere) — cloud puffs, balloons —
+       and spammed the console. Preserve the physics module wholesale: primitives
+       are created at runtime all over the art pipeline. -->
+  <assembly fullname="UnityEngine.PhysicsModule" preserve="all"/>
+</linker>

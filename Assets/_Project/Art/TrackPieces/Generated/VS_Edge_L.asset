@@ -1,0 +1,1631 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52f2aa95d39be49c0af482e51df0a721, type: 3}
+  m_Name: VS_Edge_L
+  m_EditorClassIdentifier: com.dudy.vector-tool::Dudy.VectorTool.VectorShape
+  points:
+  - position: {x: 0.22244737, y: -11.197791, z: 100.35}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 20.077732, y: -10.803359, z: 100.31422}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 39.93308, y: -10.408927, z: 100.22672}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 59.788364, y: -10.014495, z: 100.08609}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 79.643654, y: -9.620063, z: 99.912155}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 99.499, y: -9.225631, z: 99.70811}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 119.35429, y: -8.831199, z: 99.48918}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 139.20956, y: -8.436774, z: 99.26316}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 159.06491, y: -8.042342, z: 99.040695}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 178.44412, y: -7.3729286, z: 98.84377}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 196.26474, y: -5.093602, z: 98.68395}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 214.36795, y: -0.007170677, z: 98.5501}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 231.06802, y: 6.9395313, z: 98.44296}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 247.30716, y: 16.66771, z: 98.3769}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 261.65433, y: 27.77489, z: 98.35}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 274.61664, y: 38.612713, z: 98.26412}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 287.94788, y: 48.484116, z: 98.04678}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 301.61053, y: 57.11619, z: 97.67734}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 316.0584, y: 65.106834, z: 97.19585}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 330.6712, y: 71.825584, z: 96.58616}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 345.98062, y: 77.806435, z: 95.88329}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 361.28574, y: 82.50539, z: 95.075455}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 377.1869, y: 86.381836, z: 94.19272}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 392.915, y: 88.98901, z: 93.22755}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 409.12854, y: 90.702484, z: 92.20524}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 425.00372, y: 91.18155, z: 91.122375}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 441.24496, y: 90.710335, z: 89.99966}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 456.98886, y: 89.061165, z: 88.837715}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 472.97314, y: 86.42072, z: 87.65276}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 488.97562, y: 82.75539, z: 86.43806}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 506.32492, y: 79.23121, z: 85.192986}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 524.2279, y: 76.80143, z: 83.94791}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 541.9086, y: 75.35108, z: 82.711815}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 560.01263, y: 75.05251, z: 81.49828}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 577.78394, y: 75.70003, z: 80.311966}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 595.84216, y: 77.541084, z: 79.171196}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 613.46185, y: 80.282616, z: 78.07621}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 631.2281, y: 84.24318, z: 77.05024}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 648.45654, y: 89.04704, z: 76.08905}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 665.68896, y: 95.078804, z: 75.22088}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 682.2915, y: 101.885864, z: 74.43691}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 698.7555, y: 109.913055, z: 73.77059}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 714.5059, y: 118.63761, z: 73.208405}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 729.97736, y: 128.5578, z: 72.789085}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 744.6612, y: 139.08891, z: 72.49434}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 758.9294, y: 150.7749, z: 72.36834}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 771.99054, y: 161.96542, z: 72.333336}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 784.8848, y: 171.46707, z: 72.24388}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 798.76074, y: 180.27165, z: 72.09295}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 812.9092, y: 187.57195, z: 71.86955}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 827.9209, y: 194.03139, z: 71.59164}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 842.9638, y: 198.96332, z: 71.24977}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 858.7301, y: 202.92984, z: 70.86006}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 874.28613, y: 205.3845, z: 70.41457}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 890.40845, y: 206.77196, z: 69.927635}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 906.0851, y: 206.70131, z: 69.39274}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 922.15625, y: 205.48662, z: 68.82252}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 937.55835, y: 202.90414, z: 68.21184}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 953.1731, y: 199.12799, z: 67.5717}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 968.6977, y: 194.11154, z: 66.88929}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 985.81586, y: 189.00212, z: 66.16359}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1003.5904, y: 184.95619, z: 65.40825}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1021.2281, y: 181.92569, z: 64.63226}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1039.3934, y: 180.0289, z: 63.834328}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1057.3053, y: 179.12341, z: 63.021927}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1075.6085, y: 179.40611, z: 62.195374}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1093.5459, y: 180.64284, z: 61.360615}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1111.7325, y: 183.10571, z: 60.519604}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1129.446, y: 186.47264, z: 59.676785}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1147.2635, y: 191.08685, z: 58.835754}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1164.5072, y: 196.5432, z: 57.999435}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1181.7078, y: 203.25043, z: 57.173157}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1198.2423, y: 210.72707, z: 56.35826}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1214.5873, y: 219.44078, z: 55.56185}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1230.1829, y: 228.84132, z: 54.78367}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1245.4457, y: 239.44814, z: 54.032646}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1259.885, y: 250.64984, z: 53.306877}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1273.5636, y: 262.3922, z: 52.621468}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1286.7428, y: 272.81696, z: 51.97774}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1300.3721, y: 281.724, z: 51.380074}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1314.9716, y: 289.8479, z: 50.822174}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1329.7709, y: 296.4024, z: 50.317535}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1345.4056, y: 302.03, z: 49.858322}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1360.9852, y: 306.07748, z: 49.459354}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1377.2448, y: 309.07687, z: 49.111332}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1393.1959, y: 310.5271, z: 48.83041}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1409.654, y: 310.8335, z: 48.60588}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1425.5598, y: 309.662, z: 48.455246}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1441.786, y: 307.2788, z: 48.366447}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1457.2301, y: 303.4659, z: 48.34334}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1472.808, y: 298.04907, z: 48.297646}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1486.9692, y: 291.0077, z: 48.190987}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1500.911, y: 282.26584, z: 48.03949}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1513.1222, y: 272.2483, z: 47.836746}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1524.7499, y: 260.61276, z: 47.59677}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1534.4171, y: 248.10774, z: 47.314877}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1543.1611, y: 234.14577, z: 47.00311}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1549.8081, y: 219.7585, z: 46.658546}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1555.234, y: 204.14563, z: 46.291363}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1558.5248, y: 188.56888, z: 45.900467}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1560.3528, y: 172.05966, z: 45.49427}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1560.3055, y: 154.77719, z: 45.054043}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1559.8533, y: 134.74327, z: 44.56694}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1559.4009, y: 114.70933, z: 44.076607}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1558.9485, y: 94.67509, z: 43.589535}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1558.4961, y: 74.641045, z: 43.11383}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1558.0437, y: 54.6068, z: 42.653065}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1557.5913, y: 34.572758, z: 42.21826}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1557.1389, y: 14.538526, z: 41.810074}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1556.6865, y: -5.4955244, z: 41.44245}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1556.2341, y: -25.529749, z: 41.11312}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1555.7819, y: -45.56421, z: 40.83895}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1555.3293, y: -65.59803, z: 40.61475}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1554.8771, y: -85.63249, z: 40.46031}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1554.4246, y: -105.666306, z: 40.36752}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1554.4325, y: -125.581505, z: 40.363083}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1557.3656, y: -144.41321, z: 40.51422}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1565.4973, y: -163.06422, z: 40.816746}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1576.616, y: -178.4127, z: 41.252987}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1592.33, y: -191.27377, z: 41.805687}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1609.2332, y: -199.85345, z: 42.454662}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1629.1433, y: -204.14455, z: 43.174286}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1648.2123, y: -204.09457, z: 43.930645}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1668.0527, y: -198.865, z: 44.68309}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1685.2306, y: -190.14003, z: 45.381107}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1700.7906, y: -176.44823, z: 45.9696}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1713.8022, y: -160.71341, z: 46.419956}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1726.6074, y: -144.51924, z: 46.57289}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1739.3711, y: -128.37717, z: 46.34991}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1750.1604, y: -117.382385, z: 45.912575}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1763.0219, y: -108.29535, z: 45.31171}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1776.4083, y: -102.88211, z: 44.607475}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1791.5824, y: -99.66768, z: 43.8538}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1805.7976, y: -100.02318, z: 43.100113}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1820.8218, y: -103.10263, z: 42.38651}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1833.5784, y: -109.07618, z: 41.746353}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1846.0305, y: -117.89015, z: 41.204777}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1855.2854, y: -128.47697, z: 40.781544}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1863.1489, y: -141.58173, z: 40.493385}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1867.3965, y: -155.08234, z: 40.35771}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1869.7029, y: -170.80333, z: 40.35}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1869.614, y: -186.37608, z: 40.35}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1867.712, y: -202.63126, z: 40.35}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1863.6871, y: -217.81665, z: 40.35}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1857.7325, y: -233.2117, z: 40.35}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1849.9806, y: -247.05339, z: 40.35}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1840.3057, y: -260.61633, z: 40.35}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1829.2656, y: -272.23502, z: 40.35}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1816.4316, y: -283.10397, z: 40.35}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1802.7472, y: -291.75314, z: 40.35}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1787.5137, y: -299.22946, z: 40.35}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1771.9961, y: -304.34247, z: 40.35}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1755.2721, y: -307.93573, z: 40.35}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1737.3494, y: -309.52078, z: 40.352543}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1716.1088, y: -310.9451, z: 40.369946}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1694.868, y: -312.36935, z: 40.410248}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1673.6276, y: -313.79367, z: 40.467037}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1652.387, y: -315.218, z: 40.542145}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1631.1462, y: -316.6423, z: 40.630074}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1609.9056, y: -318.06656, z: 40.731743}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1588.665, y: -319.49088, z: 40.84257}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1567.4244, y: -320.9152, z: 40.96256}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1546.1837, y: -322.3395, z: 41.08804}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1524.9432, y: -323.7638, z: 41.2181}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1503.7025, y: -325.18808, z: 41.35}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1482.4619, y: -326.6124, z: 41.481895}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1461.2213, y: -328.0367, z: 41.611958}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1439.9807, y: -329.461, z: 41.737442}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1418.7401, y: -330.88528, z: 41.85743}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1397.4994, y: -332.3096, z: 41.968258}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1376.2588, y: -333.73392, z: 42.069923}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1355.0182, y: -335.1582, z: 42.157856}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1333.7776, y: -336.5825, z: 42.232964}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1312.5369, y: -338.0068, z: 42.28975}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1291.2964, y: -339.43112, z: 42.33005}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1270.0557, y: -340.8554, z: 42.347454}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1251.7975, y: -341.5451, z: 42.93812}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1235.922, y: -340.02118, z: 45.374958}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1219.5522, y: -336.5887, z: 48.26597}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1204.4921, y: -331.09613, z: 50.05185}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1187.4751, y: -324.2357, z: 50.35739}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1167.0406, y: -320.3935, z: 50.39749}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1147.569, y: -320.64005, z: 50.465748}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1127.5809, y: -325.78198, z: 50.567783}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1110.3069, y: -334.17606, z: 50.69564}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1092.7856, y: -345.67404, z: 50.883236}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1075.921, y: -356.7717, z: 51.104214}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1059.0563, y: -367.8693, z: 51.36577}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1042.1917, y: -378.9669, z: 51.65884}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1025.3269, y: -390.06436, z: 51.990166}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1008.4622, y: -401.16202, z: 52.35116}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 991.5975, y: -412.2596, z: 52.748066}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 974.7329, y: -423.35718, z: 53.172783}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 957.8683, y: -434.45474, z: 53.63109}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 942.6056, y: -443.40445, z: 54.0809}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 928.27655, y: -447.66074, z: 54.54283}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 911.9722, y: -449.1843, z: 55.027115}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 897.0016, y: -446.6817, z: 55.53824}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 881.51575, y: -440.85977, z: 56.0697}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 869.0453, y: -432.01978, z: 56.62494}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 855.17206, y: -418.81113, z: 57.245525}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 840.4597, y: -404.15668, z: 57.915173}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 825.7474, y: -389.50232, z: 58.60489}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 811.0348, y: -374.84775, z: 59.318436}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 796.3225, y: -360.19345, z: 60.05001}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 781.6103, y: -345.53912, z: 60.802883}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 766.73865, y: -332.06052, z: 61.508255}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 748.257, y: -321.51782, z: 62.196728}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 729.28326, y: -315.30103, z: 62.89471}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 708.1595, y: -313.73447, z: 63.602436}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 688.50287, y: -316.28918, z: 64.31629}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 668.65393, y: -323.60336, z: 65.07288}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 649.7966, y: -331.7913, z: 65.910286}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 630.93915, y: -339.97928, z: 66.75948}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 612.0818, y: -348.16727, z: 67.61714}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 593.2244, y: -356.3552, z: 68.48417}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 574.367, y: -364.54318, z: 69.35767}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 555.5096, y: -372.73117, z: 70.23809}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 536.65216, y: -380.91916, z: 71.12303}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 517.7948, y: -389.10706, z: 72.01243}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 501.0477, y: -395.38043, z: 72.835884}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 486.10568, y: -397.14862, z: 73.63118}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 469.70245, y: -395.88214, z: 74.430756}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 455.31464, y: -390.8732, z: 75.23354}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 441.002, y: -382.5129, z: 76.03708}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 430.1918, y: -371.7004, z: 76.839195}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 418.58136, y: -356.11026, z: 77.71694}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 406.29898, y: -338.82077, z: 78.62899}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 394.01663, y: -321.53137, z: 79.536026}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 381.73422, y: -304.2419, z: 80.435425}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 369.45178, y: -286.95245, z: 81.327644}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 356.8746, y: -270.08804, z: 82.168396}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 342.66452, y: -255.99968, z: 82.91905}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 324.40738, y: -245.06804, z: 83.65989}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 305.56525, y: -238.44995, z: 84.391174}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 284.473, y: -236.43474, z: 85.10848}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 264.83334, y: -238.55745, z: 85.813194}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 244.27765, y: -243.5032, z: 86.59484}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 224.47226, y: -248.29436, z: 87.36271}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 204.6669, y: -253.08556, z: 88.11213}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 184.86145, y: -257.87677, z: 88.84586}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 165.05606, y: -262.66794, z: 89.55877}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 145.25061, y: -267.45917, z: 90.25406}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 125.4453, y: -272.25034, z: 90.92614}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 105.639854, y: -277.04153, z: 91.5787}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 85.834366, y: -281.8327, z: 92.20565}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 68.4256, y: -285.1327, z: 92.765076}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 53.540348, y: -284.41312, z: 93.280815}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 37.74069, y: -280.55533, z: 93.78012}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 24.486038, y: -273.4395, z: 94.256935}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 11.811736, y: -263.1258, z: 94.71432}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: 1.57271, y: -249.8755, z: 95.164955}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: -10.446814, y: -232.96152, z: 95.62934}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: -22.46627, y: -216.04753, z: 96.05795}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: -34.48583, y: -199.13351, z: 96.45693}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: -46.505356, y: -182.21951, z: 96.81762}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: -58.52482, y: -165.30551, z: 97.146645}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: -69.46385, y: -149.32635, z: 97.42571}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: -77.34671, y: -134.20236, z: 97.656044}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: -81.76738, y: -118.85133, z: 97.85137}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: -83.91005, y: -102.05411, z: 98.018074}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: -82.730644, y: -86.289276, z: 98.1484}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: -78.92127, y: -69.97858, z: 98.24926}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: -72.37878, y: -55.82825, z: 98.312935}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: -63.191875, y: -42.090954, z: 98.34668}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: -52.232014, y: -31.352444, z: 98.475}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: -38.944984, y: -21.925934, z: 98.972885}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: -25.082914, y: -15.929593, z: 99.661255}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  - position: {x: -9.500622, y: -11.977481, z: 100.21861}
+    inTangent: {x: 0, y: 0}
+    outTangent: {x: 0, y: 0}
+    mode: 0
+    overrideCornerRounding: 0
+    cornerRounding: 1
+  isClosed: 1
+  curveResolution: 2

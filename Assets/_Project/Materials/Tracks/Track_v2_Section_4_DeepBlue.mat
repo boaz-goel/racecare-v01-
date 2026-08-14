@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG ! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_Name: Track_v2_Section_4_DeepBlue
+  m_Shader: {fileID: 4800000, guid: 750fdefecc427d54e874938d7f231b1a, type: 3}
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  m_SavedProperties:
+    m_Floats:
+    - _Smoothness: 0.5
+    - _Metallic: 0.15
+    m_Colors:
+    - _BaseColor: {r: 0, g: 0.2, b: 1, a: 1}
+    - _EmissionColor: {r: 0.1, g: 0.1, b: 0.3, a: 1}

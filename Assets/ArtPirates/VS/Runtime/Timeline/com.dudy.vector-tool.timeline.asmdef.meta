@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 53b623f360b474a348bf15e08b8064ea
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369232
+  packageName: Vector Shape Tool
+  packageVersion: 1.2.3
+  assetPath: Assets/ArtPirates/VS/Runtime/Timeline/com.dudy.vector-tool.timeline.asmdef
+  uploadId: 964354

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Driving Feel Survey — Cars Project</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #1a1d24;
+      --border: #2d3340;
+      --text: #e8eaed;
+      --muted: #9aa0a6;
+      --accent: #4f8cff;
+      --accent-dim: #2a4a8a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 24px 16px 80px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    h1 { font-size: 1.5rem; margin: 0 0 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    section h2 {
+      font-size: 1.1rem;
+      margin: 0 0 4px;
+      color: var(--accent);
+    }
+    section .hint { color: var(--muted); font-size: 0.85rem; margin-bottom: 16px; }
+    .q {
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .q:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .q label.q-text {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opts label.opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opts label.opt:hover { border-color: var(--accent-dim); background: #22262f; }
+    .opts input { margin-top: 3px; accent-color: var(--accent); }
+    .likert {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: space-between;
+    }
+    .likert label {
+      flex: 1;
+      min-width: 52px;
+      text-align: center;
+      padding: 8px 4px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    .likert label:has(input:checked) {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+    }
+    .likert input { display: none; }
+    .likert .num { font-weight: 700; display: block; font-size: 1rem; }
+    .likert-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 56px;
+      background: #12151a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 10px;
+      font-family: inherit;
+      resize: vertical;
+    }
+    .actions {
+      position: sticky;
+      bottom: 0;
+      background: linear-gradient(transparent, var(--bg) 20%);
+      padding: 16px 0;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+  button:hover { filter: brightness(1.1); }
+    #output {
+      display: none;
+      margin-top: 16px;
+      background: #12151a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      white-space: pre-wrap;
+      font-size: 0.85rem;
+      max-height: 400px;
+      overflow: auto;
+    }
+    #output.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Driving Feel Survey</h1>
+    <p class="sub">Pick one answer per question (American-style — single click). When done, click <strong>Copy answers</strong> and paste into your Cursor chat.</p>
+
+    <form id="survey">
+
+      <!-- SECTION A -->
+      <section>
+        <h2>A. Identity and anchor</h2>
+        <p class="hint">What's closest to what you want?</p>
+
+        <div class="q" data-id="A1_vehicle_type">
+          <label class="q-text">A1. Vehicle type / central reference</label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="A1" value="RC buggy" required /> Strong off-road RC car (RC buggy)</label>
+            <label class="opt"><input type="radio" name="A1" value="Rally asphalt" /> Asphalt rally (WRC)</label>
+            <label class="opt"><input type="radio" name="A1" value="Arcade racer" /> Arcade (Burnout / arcade NFS)</label>
+            <label class="opt"><input type="radio" name="A1" value="Sim-lite" /> Light sim (Forza Horizon)</label>
+            <label class="opt"><input type="radio" name="A1" value="Other" /> Other (specify in free text below)</label>
+          </div>
+        </div>
+
+        <div class="q" data-id="A2_arcade_realism">
+          <label class="q-text">A2. Arcade ←→ realism (1=simulator, 10=pure arcade)</label>
+          <div class="likert" data-name="A2">
+            <label><input type="radio" name="A2" value="1" required /><span class="num">1</span></label>
+            <label><input type="radio" name="A2" value="2" /><span class="num">2</span></label>
+            <label><input type="radio" name="A2" value="3" /><span class="num">3</span></label>
+            <label><input type="radio" name="A2" value="4" /><span class="num">4</span></label>
+            <label><input type="radio" name="A2" value="5" /><span class="num">5</span></label>
+            <label><input type="radio" name="A2" value="6" /><span class="num">6</span></label>
+            <label><input type="radio" name="A2" value="7" /><span class="num">7</span></label>
+            <label><input type="radio" name="A2" value="8" /><span class="num">8</span></label>
+            <label><input type="radio" name="A2" value="9" /><span class="num">9</span></label>
+            <label><input type="radio" name="A2" value="10" /><span class="num">10</span></label>
+          </div>
+          <div class="likert-labels"><span>Realism</span><span>Arcade</span></div>
+        </div>
+
+        <div class="q" data-id="A3_body_visual">
+          <label class="q-text">A3. Body motion (roll/pitch) — important to see?</label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="A3" value="Yes strong" required /> Yes — clearly, it's part of the fun</label>
+            <label class="opt"><input type="radio" name="A3" value="Subtle" /> A little — subtle, for readability</label>
+            <label class="opt"><input type="radio" name="A3" value="No" /> No — only that driving feels right</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION B -->
+      <section>
+        <h2>B. Steering and response (remote control)</h2>
+
+        <div class="q" data-id="B1_steer_speed">
+          <label class="q-text">B1. Steering response speed (1=slow heavy, 10=instant RC)</label>
+          <div class="likert">
+            <label><input type="radio" name="B1" value="1" required /><span class="num">1</span></label>
+            <label><input type="radio" name="B1" value="2" /><span class="num">2</span></label>
+            <label><input type="radio" name="B1" value="3" /><span class="num">3</span></label>
+            <label><input type="radio" name="B1" value="4" /><span class="num">4</span></label>
+            <label><input type="radio" name="B1" value="5" /><span class="num">5</span></label>
+            <label><input type="radio" name="B1" value="6" /><span class="num">6</span></label>
+            <label><input type="radio" name="B1" value="7" /><span class="num">7</span></label>
+            <label><input type="radio" name="B1" value="8" /><span class="num">8</span></label>
+            <label><input type="radio" name="B1" value="9" /><span class="num">9</span></label>
+            <label><input type="radio" name="B1" value="10" /><span class="num">10</span></label>
+          </div>
+          <div class="likert-labels"><span>Slow</span><span>Instant</span></div>
+        </div>
+
+        <div class="q" data-id="B2_steer_precision">
+          <label class="q-text">B2. Steering precision — the nose should:</label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="B2" value="1:1 exact" required /> Follow the wheel exactly (perfect 1:1)</label>
+            <label class="opt"><input type="radio" name="B2" value="Slight lag" /> Slight inertia after release</label>
+            <label class="opt"><input type="radio" name="B2" value="Loose correct" /> Loose — needs steering correction</label>
+          </div>
+        </div>
+
+        <div class="q" data-id="B3_high_speed_steer">
+          <label class="q-text">B3. Steering at high speed (1=same strength, 10=much weaker)</label>
+          <div class="likert">
+            <label><input type="radio" name="B3" value="1" required /><span class="num">1</span></label>
+            <label><input type="radio" name="B3" value="2" /><span class="num">2</span></label>
+            <label><input type="radio" name="B3" value="3" /><span class="num">3</span></label>
+            <label><input type="radio" name="B3" value="4" /><span class="num">4</span></label>
+            <label><input type="radio" name="B3" value="5" /><span class="num">5</span></label>
+            <label><input type="radio" name="B3" value="6" /><span class="num">6</span></label>
+            <label><input type="radio" name="B3" value="7" /><span class="num">7</span></label>
+            <label><input type="radio" name="B3" value="8" /><span class="num">8</span></label>
+            <label><input type="radio" name="B3" value="9" /><span class="num">9</span></label>
+            <label><input type="radio" name="B3" value="10" /><span class="num">10</span></label>
+          </div>
+        </div>
+
+        <div class="q" data-id="B4_throttle_snap">
+          <label class="q-text">B4. Throttle response (1=builds slowly, 10=instant RC snap)</label>
+          <div class="likert">
+            <label><input type="radio" name="B4" value="1" required /><span class="num">1</span></label>
+            <label><input type="radio" name="B4" value="2" /><span class="num">2</span></label>
+            <label><input type="radio" name="B4" value="3" /><span class="num">3</span></label>
+            <label><input type="radio" name="B4" value="4" /><span class="num">4</span></label>
+            <label><input type="radio" name="B4" value="5" /><span class="num">5</span></label>
+            <label><input type="radio" name="B4" value="6" /><span class="num">6</span></label>
+            <label><input type="radio" name="B4" value="7" /><span class="num">7</span></label>
+            <label><input type="radio" name="B4" value="8" /><span class="num">8</span></label>
+            <label><input type="radio" name="B4" value="9" /><span class="num">9</span></label>
+            <label><input type="radio" name="B4" value="10" /><span class="num">10</span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION C GRIP -->
+      <section>
+        <h2>C. Grip and slide (asphalt — phase one)</h2>
+
+        <div class="q" data-id="C1_asphalt_grip">
+          <label class="q-text">C1. Grip on asphalt in normal corner (1=always slides, 10=completely planted)</label>
+          <div class="likert">
+            <label><input type="radio" name="C1" value="1" required /><span class="num">1</span></label>
+            <label><input type="radio" name="C1" value="2" /><span class="num">2</span></label>
+            <label><input type="radio" name="C1" value="3" /><span class="num">3</span></label>
+            <label><input type="radio" name="C1" value="4" /><span class="num">4</span></label>
+            <label><input type="radio" name="C1" value="5" /><span class="num">5</span></label>
+            <label><input type="radio" name="C1" value="6" /><span class="num">6</span></label>
+            <label><input type="radio" name="C1" value="7" /><span class="num">7</span></label>
+            <label><input type="radio" name="C1" value="8" /><span class="num">8</span></label>
+            <label><input type="radio" name="C1" value="9" /><span class="num">9</span></label>
+            <label><input type="radio" name="C1" value="10" /><span class="num">10</span></label>
+          </div>
+        </div>
+
+        <div class="q" data-id="C2_slide_distance">
+          <label class="q-text">C2. Slide distance when losing grip (1=catches immediately, 10=long slide)</label>
+          <div class="likert">
+            <label><input type="radio" name="C2" value="1" required /><span class="num">1</span></label>
+            <label><input type="radio" name="C2" value="2" /><span class="num">2</span></label>
+            <label><input type="radio" name="C2" value="3" /><span class="num">3</span></label>
+            <label><input type="radio" name="C2" value="4" /><span class="num">4</span></label>
+            <label><input type="radio" name="C2" value="5" /><span class="num">5</span></label>
+            <label><input type="radio" name="C2" value="6" /><span class="num">6</span></label>
+            <label><input type="radio" name="C2" value="7" /><span class="num">7</span></label>
+            <label><input type="radio" name="C2" value="8" /><span class="num">8</span></label>
+            <label><input type="radio" name="C2" value="9" /><span class="num">9</span></label>
+            <label><input type="radio" name="C2" value="10" /><span class="num">10</span></label>
+          </div>
+        </div>
+
+        <div class="q" data-id="C3_unintended_slide">
+          <label class="q-text">C3. Unintended slide in normal corner (no Space):</label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="C3" value="Never want" required /> Never want it — only intentional drift</label>
+            <label class="opt"><input type="radio" name="C3" value="Tiny OK" /> A little OK — short and controlled</label>
+            <label class="opt"><input type="radio" name="C3" value="Part of fun" /> Part of the fun — needs correction</label>
+            <label class="opt"><input type="radio" name="C3" value="Too much now" /> Too much now — feels broken</label>
+          </div>
+        </div>
+
+        <div class="q" data-id="C4_over_under">
+          <label class="q-text">C4. When losing grip, what's preferred?</label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="C4" value="Understeer" required /> Understeer — nose doesn't turn enough</label>
+            <label class="opt"><input type="radio" name="C4" value="Oversteer" /> Oversteer — tail breaks loose</label>
+            <label class="opt"><input type="radio" name="C4" value="Balanced" /> Balanced — depends on situation</label>
+            <label class="opt"><input type="radio" name="C4" value="Predictable only" /> Only predictable — don't care which</label>
+          </div>
+        </div>
+
+        <div class="q" data-id="C5_drift">
+          <label class="q-text">C5. Drift (Space) should be:</label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="C5" value="Only Space" required /> Only when pressing Space</label>
+            <label class="opt"><input type="radio" name="C5" value="Gas+steer too" /> Also with hard gas+steer without Space</label>
+            <label class="opt"><input type="radio" name="C5" value="Hard skill" /> Hard — skilled players only</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION D WEIGHT -->
+      <section>
+        <h2>D. Weight and body</h2>
+
+        <div class="q" data-id="D1_weight_feel">
+          <label class="q-text">D1. Weight feel (1=light/floaty, 10=heavy/planted)</label>
+          <div class="likert">
+            <label><input type="radio" name="D1" value="1" required /><span class="num">1</span></label>
+            <label><input type="radio" name="D1" value="2" /><span class="num">2</span></label>
+            <label><input type="radio" name="D1" value="3" /><span class="num">3</span></label>
+            <label><input type="radio" name="D1" value="4" /><span class="num">4</span></label>
+            <label><input type="radio" name="D1" value="5" /><span class="num">5</span></label>
+            <label><input type="radio" name="D1" value="6" /><span class="num">6</span></label>
+            <label><input type="radio" name="D1" value="7" /><span class="num">7</span></label>
+            <label><input type="radio" name="D1" value="8" /><span class="num">8</span></label>
+            <label><input type="radio" name="D1" value="9" /><span class="num">9</span></label>
+            <label><input type="radio" name="D1" value="10" /><span class="num">10</span></label>
+          </div>
+        </div>
+
+        <div class="q" data-id="D2_body_roll">
+          <label class="q-text">D2. Body lean in corners (roll) — 1=almost none, 10=dramatic</label>
+          <div class="likert">
+            <label><input type="radio" name="D2" value="1" required /><span class="num">1</span></label>
+            <label><input type="radio" name="D2" value="2" /><span class="num">2</span></label>
+            <label><input type="radio" name="D2" value="3" /><span class="num">3</span></label>
+            <label><input type="radio" name="D2" value="4" /><span class="num">4</span></label>
+            <label><input type="radio" name="D2" value="5" /><span class="num">5</span></label>
+            <label><input type="radio" name="D2" value="6" /><span class="num">6</span></label>
+            <label><input type="radio" name="D2" value="7" /><span class="num">7</span></label>
+            <label><input type="radio" name="D2" value="8" /><span class="num">8</span></label>
+            <label><input type="radio" name="D2" value="9" /><span class="num">9</span></label>
+            <label><input type="radio" name="D2" value="10" /><span class="num">10</span></label>
+          </div>
+        </div>
+
+        <div class="q" data-id="D3_body_wave">
+          <label class="q-text">D3. Light body "wave" after input — 1=don't want, 10=want a lot</label>
+          <div class="likert">
+            <label><input type="radio" name="D3" value="1" required /><span class="num">1</span></label>
+            <label><input type="radio" name="D3" value="2" /><span class="num">2</span></label>
+            <label><input type="radio" name="D3" value="3" /><span class="num">3</span></label>
+            <label><input type="radio" name="D3" value="4" /><span class="num">4</span></label>
+            <label><input type="radio" name="D3" value="5" /><span class="num">5</span></label>
+            <label><input type="radio" name="D3" value="6" /><span class="num">6</span></label>
+            <label><input type="radio" name="D3" value="7" /><span class="num">7</span></label>
+            <label><input type="radio" name="D3" value="8" /><span class="num">8</span></label>
+            <label><input type="radio" name="D3" value="9" /><span class="num">9</span></label>
+            <label><input type="radio" name="D3" value="10" /><span class="num">10</span></label>
+          </div>
+        </div>
+
+        <div class="q" data-id="D4_airborne">
+          <label class="q-text">D4. When the car is slightly airborne:</label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="D4" value="Fall fast" required /> Falls fast with weight — doesn't float</label>
+            <label class="opt"><input type="radio" name="D4" value="Floats bad" /> Floats — feels broken</label>
+            <label class="opt"><input type="radio" name="D4" value="Dont care" /> Don't care</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION E SPEED -->
+      <section>
+        <h2>E. Speed</h2>
+
+        <div class="q" data-id="E1_speed_feel">
+          <label class="q-text">E1. 130 km/h in-game should feel:</label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="E1" value="Too slow" required /> Slow — want scary/faster</label>
+            <label class="opt"><input type="radio" name="E1" value="Good" /> Fast but in control — good</label>
+            <label class="opt"><input type="radio" name="E1" value="Too fast" /> Too fast — hard to control</label>
+          </div>
+        </div>
+
+        <div class="q" data-id="E2_target_speed">
+          <label class="q-text">E2. Desired top speed (feel):</label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="E2" value="~100" required /> ~100 km/h</label>
+            <label class="opt"><input type="radio" name="E2" value="~150" /> ~150 km/h</label>
+            <label class="opt"><input type="radio" name="E2" value="~200+" /> ~200+ km/h</label>
+            <label class="opt"><input type="radio" name="E2" value="Max controllable" /> Maximum possible without losing control</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION F CURRENT PROBLEMS -->
+      <section>
+        <h2>F. Current state (today in the project)</h2>
+        <p class="hint">Rate 1=doesn't happen, 10=very bothersome</p>
+
+        <div class="q" data-id="F1_slides_too_much">
+          <label class="q-text">F1. Slides too much in normal corner</label>
+          <div class="likert">
+            <label><input type="radio" name="F1" value="1" required /><span class="num">1</span></label>
+            <label><input type="radio" name="F1" value="2" /><span class="num">2</span></label>
+            <label><input type="radio" name="F1" value="3" /><span class="num">3</span></label>
+            <label><input type="radio" name="F1" value="4" /><span class="num">4</span></label>
+            <label><input type="radio" name="F1" value="5" /><span class="num">5</span></label>
+            <label><input type="radio" name="F1" value="6" /><span class="num">6</span></label>
+            <label><input type="radio" name="F1" value="7" /><span class="num">7</span></label>
+            <label><input type="radio" name="F1" value="8" /><span class="num">8</span></label>
+            <label><input type="radio" name="F1" value="9" /><span class="num">9</span></label>
+            <label><input type="radio" name="F1" value="10" /><span class="num">10</span></label>
+          </div>
+        </div>
+
+        <div class="q" data-id="F2_no_weight">
+          <label class="q-text">F2. Doesn't feel heavy / floats</label>
+          <div class="likert">
+            <label><input type="radio" name="F2" value="1" required /><span class="num">1</span></label>
+            <label><input type="radio" name="F2" value="2" /><span class="num">2</span></label>
+            <label><input type="radio" name="F2" value="3" /><span class="num">3</span></label>
+            <label><input type="radio" name="F2" value="4" /><span class="num">4</span></label>
+            <label><input type="radio" name="F2" value="5" /><span class="num">5</span></label>
+            <label><input type="radio" name="F2" value="6" /><span class="num">6</span></label>
+            <label><input type="radio" name="F2" value="7" /><span class="num">7</span></label>
+            <label><input type="radio" name="F2" value="8" /><span class="num">8</span></label>
+            <label><input type="radio" name="F2" value="9" /><span class="num">9</span></label>
+            <label><input type="radio" name="F2" value="10" /><span class="num">10</span></label>
+          </div>
+        </div>
+
+        <div class="q" data-id="F3_steering_bad">
+          <label class="q-text">F3. Steering not good (slow / sharp / imprecise)</label>
+          <div class="likert">
+            <label><input type="radio" name="F3" value="1" required /><span class="num">1</span></label>
+            <label><input type="radio" name="F3" value="2" /><span class="num">2</span></label>
+            <label><input type="radio" name="F3" value="3" /><span class="num">3</span></label>
+            <label><input type="radio" name="F3" value="4" /><span class="num">4</span></label>
+            <label><input type="radio" name="F3" value="5" /><span class="num">5</span></label>
+            <label><input type="radio" name="F3" value="6" /><span class="num">6</span></label>
+            <label><input type="radio" name="F3" value="7" /><span class="num">7</span></label>
+            <label><input type="radio" name="F3" value="8" /><span class="num">8</span></label>
+            <label><input type="radio" name="F3" value="9" /><span class="num">9</span></label>
+            <label><input type="radio" name="F3" value="10" /><span class="num">10</span></label>
+          </div>
+        </div>
+
+        <div class="q" data-id="F4_fun">
+          <label class="q-text">F4. Fun to play more than 2 minutes straight (1=not at all, 10=very much)</label>
+          <div class="likert">
+            <label><input type="radio" name="F4" value="1" required /><span class="num">1</span></label>
+            <label><input type="radio" name="F4" value="2" /><span class="num">2</span></label>
+            <label><input type="radio" name="F4" value="3" /><span class="num">3</span></label>
+            <label><input type="radio" name="F4" value="4" /><span class="num">4</span></label>
+            <label><input type="radio" name="F4" value="5" /><span class="num">5</span></label>
+            <label><input type="radio" name="F4" value="6" /><span class="num">6</span></label>
+            <label><input type="radio" name="F4" value="7" /><span class="num">7</span></label>
+            <label><input type="radio" name="F4" value="8" /><span class="num">8</span></label>
+            <label><input type="radio" name="F4" value="9" /><span class="num">9</span></label>
+            <label><input type="radio" name="F4" value="10" /><span class="num">10</span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION G REFERENCES -->
+      <section>
+        <h2>G. Comparisons (optional but very helpful)</h2>
+
+        <div class="q" data-id="G1_like_game">
+          <label class="q-text">G1. Game whose driving is closest to what you want:</label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="G1" value="Forza Horizon" required /> Forza Horizon</label>
+            <label class="opt"><input type="radio" name="G1" value="Burnout" /> Burnout</label>
+            <label class="opt"><input type="radio" name="G1" value="Mario Kart" /> Mario Kart / extreme arcade</label>
+            <label class="opt"><input type="radio" name="G1" value="Dirt Rally" /> Dirt / Rally</label>
+            <label class="opt"><input type="radio" name="G1" value="RC game" /> RC / off-road game</label>
+            <label class="opt"><input type="radio" name="G1" value="Other" /> Other — write below</label>
+          </div>
+        </div>
+
+        <div class="q" data-id="G2_free">
+          <label class="q-text">G2. Free text (another game, YouTube video, one sentence on the perfect experience):</label>
+          <textarea name="G2" placeholder="Example: like a strong RC on smooth asphalt, instant steering, no slide unless pressing Space"></textarea>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button type="button" id="copyBtn">Copy answers to chat</button>
+        <button type="button" class="secondary" id="showBtn">Show answers</button>
+      </div>
+      <pre id="output"></pre>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('survey');
+    const output = document.getElementById('output');
+
+    function collectAnswers() {
+      const lines = ['=== Driving Feel Survey Results ===', ''];
+      const data = {};
+      const groups = {};
+      form.querySelectorAll('input[type=radio]:checked').forEach(inp => {
+        groups[inp.name] = inp.value;
+      });
+      Object.keys(groups).sort().forEach(k => {
+        const q = form.querySelector('[data-id^="' + k + '"]') || form.querySelector('.q [name="' + k + '"]')?.closest('.q');
+        const label = q?.querySelector('.q-text')?.textContent?.trim() || k;
+        lines.push(k + ': ' + groups[k]);
+        data[k] = groups[k];
+      });
+      const g2 = form.querySelector('textarea[name=G2]')?.value?.trim();
+      if (g2) {
+        lines.push('G2_free: ' + g2);
+        data.G2_free = g2;
+      }
+      return { text: lines.join('\n'), data };
+    }
+
+    document.getElementById('showBtn').onclick = () => {
+      const { text } = collectAnswers();
+      output.textContent = text;
+      output.classList.add('show');
+    };
+
+    document.getElementById('copyBtn').onclick = async () => {
+      const { text } = collectAnswers();
+      output.textContent = text;
+      output.classList.add('show');
+      try {
+        await navigator.clipboard.writeText(text);
+        alert('Copied! Paste into your Cursor chat.');
+      } catch {
+        alert('Copy manually from the box below.');
+      }
+    };
+  </script>
+</body>
+</html>

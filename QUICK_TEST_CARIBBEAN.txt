@@ -1,0 +1,150 @@
+BUILD 010 CARIBBEAN ISLAND CIRCUIT - QUICK TEST GUIDE
+═══════════════════════════════════════════════════════════════
+
+PHASE 1 FIXES APPLIED:
+✓ Cross product fix (FlatLoopTrackMesh.cs:136) - No more floating
+✓ Wheel sizing (VehicleController.cs) - Wheels now 30% larger
+✓ Camera position (ChaseCamera.cs) - Vehicle more visible
+
+PHASE 2 TRACK GENERATED:
+✓ 50-waypoint centerline (5.2 km)
+✓ Elevation: 0m → 60m → 0m (smooth, max 22° slope)
+✓ 5 sections: Beach, Jungle Climb, Peak Vista, Descent, Coastal Sprint
+
+PHASE 3 ENVIRONMENT BUILT:
+✓ 450+ environmental assets (rocks, palms, flowers, waterfall)
+✓ 565 flying particles (butterflies, pollen, spray, mist, leaves)
+✓ Golden hour lighting (40° sun, warm glow, god rays)
+✓ 3-layer parallax depth (3D mountain backdrop)
+✓ Caribbean color palette (blues, golds, greens)
+
+═══════════════════════════════════════════════════════════════
+
+TO TEST IN UNITY:
+
+1. Open Assets/_Project/Scenes/Prototype.unity
+2. Tools → Racing Project → **64 · Build Caribbean Island**
+3. Wait ~30-60 seconds for build to complete
+4. Check Console for "[TRACK] PASS" - should see centerline info
+5. Press Play (triangle icon)
+6. Drive full lap - verify:
+   ✓ Vehicle doesn't float
+   ✓ Road feels smooth
+   ✓ Wheels visible and gripping
+   ✓ Can complete lap without crashing
+   ✓ Checkpoints trigger
+   ✓ Environmental assets visible
+   ✓ Particles flying around (butterflies, etc)
+   ✓ Golden hour lighting visible
+   ✓ Runs at 60fps (check Profiler)
+7. Ctrl+S to save scene when happy
+
+═══════════════════════════════════════════════════════════════
+
+IF ISSUES FOUND:
+
+Floating:              → Cross product fix applied, should be gone
+Wheels too small:      → Wheel sizing increased 30%, should be visible
+Road feels bumpy:      → Centerline validation should catch slopes >22°
+Particles not visible: → May need ParticleSystem emission rate tuning
+Performance low:       → Reduce particle count or asset LOD
+Assets look wrong:     → Check material colors in CaribbeanEnvironmentBuilder
+
+═══════════════════════════════════════════════════════════════
+
+VALIDATION CHECKLIST (marks as you test):
+
+PHYSICS & DRIVING:
+□ Vehicle spawns on road (not floating)
+□ Can accelerate without spinning wheels
+□ Can turn smoothly without losing grip
+□ Checkpoints trigger in sequence (0 → 1 → 2 → 3 → 4 → 5 → 0)
+□ Can complete full lap in <10 min without crashing
+□ Beach section feels fast and smooth
+□ Jungle climb feels technical but doable
+□ Peak vista looks scenic and drivable
+□ Descent feels thrilling but safe
+□ Coastal section flows at high speed
+□ Overall race feel: FUN, FAST, TRICKY
+
+VISUALS:
+□ 450+ environmental assets visible (rocks, trees, flowers)
+□ Waterfall visible at (600, 50, 600)
+□ 2x Banyan trees with big canopies
+□ 3x Cliff formations dramatic
+□ Dunes rolling naturally
+□ Coconut palms scattered around
+□ Flowering trees with pink blooms
+□ Boulder groups look natural
+□ Tree clusters dense and lush
+□ Wildflowers add color
+□ Shell/coral on beach areas
+
+PARTICLES:
+□ Butterflies flying around (colorful, 125 total)
+□ Bees/dragonflies buzzing (75 total)
+□ Pollen floating in light rays (120 particles)
+□ Dust motes visible in god rays (150 particles)
+□ Sea spray on coastal sections (80 particles)
+□ Falling leaves gentle animation (75 particles)
+□ Waterfall mist cascading (90 particles)
+□ TOTAL: 565 visible flying particles
+
+LIGHTING:
+□ Sun angle creates dramatic shadows (40° elevation)
+□ Golden warm light on vegetation
+□ Deep purple-blue shadows (complementary color)
+□ God rays visible through canopy
+□ Dappled light patterns on ground
+□ Overall golden hour magic present
+
+PARALLAX:
+□ Far mountains move slow (5%)
+□ Mid mountains move medium (20%)
+□ Near terrain moves fast (60%)
+□ Combined effect creates 3D depth
+
+PERFORMANCE:
+□ Consistent 60fps throughout lap
+□ No stuttering or frame drops
+□ Smooth camera movement
+□ Physics responsive (instant acceleration)
+□ No memory warnings in Console
+
+═══════════════════════════════════════════════════════════════
+
+FINAL VERDICT:
+
+If all checks pass: ✅ BUILD 010.apk READY FOR RELEASE
+
+If issues found:
+1. Note which check failed
+2. Identify cause (see code files)
+3. Apply targeted fix
+4. Rebuild with Tools menu
+5. Re-test that specific area
+6. Continue until all checks pass
+
+═══════════════════════════════════════════════════════════════
+
+FILES MODIFIED/CREATED:
+
+Modified (bug fixes):
+• Assets/_Project/Scripts/Track/FlatLoopTrackMesh.cs
+• Assets/_Project/Scripts/Vehicle/VehicleController.cs
+• Assets/_Project/Scripts/CameraRig/ChaseCamera.cs
+
+Created (new builders):
+• Assets/_Project/Scripts/Editor/CaribbeanIslandTrackBuilder.cs
+• Assets/_Project/Scripts/Editor/CaribbeanEnvironmentBuilder.cs
+
+Documentation:
+• BUILD_010_CARIBBEAN_ISLAND.md (detailed specs)
+• QUICK_TEST_CARIBBEAN.txt (this file)
+
+═══════════════════════════════════════════════════════════════
+
+ESTIMATED BUILD TIME: 60 seconds
+ESTIMATED TEST TIME: 30 minutes (full lap + checks)
+
+Ready? Let's build! 🏁

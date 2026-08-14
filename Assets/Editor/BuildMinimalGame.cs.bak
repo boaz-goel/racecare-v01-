@@ -1,0 +1,80 @@
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine.UI;
+
+/// <summary>
+/// Create minimal scene and build to avoid SSAO issues
+/// </summary>
+public class BuildMinimalGame
+{
+    [MenuItem("Build/Build Minimal (No SSAO Issues)")]
+    public static void BuildMinimal()
+    {
+        Debug.Log("Creating minimal game scene...");
+
+        // Create new scene
+        var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+        // Create camera
+        var cameraGO = new GameObject("Main Camera");
+        var camera = cameraGO.AddComponent<Camera>();
+        camera.clearFlags = CameraClearFlags.SolidColor;
+        camera.backgroundColor = new Color(0, 0, 0, 1);
+        cameraGO.AddComponent<AudioListener>();
+
+        // Create canvas for UI
+        var canvasGO = new GameObject("Canvas");
+        var canvas = canvasGO.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+
+        var canvasScaler = canvasGO.AddComponent<CanvasScaler>();
+        canvasScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        canvasScaler.referenceResolution = new Vector2(1920, 1080);
+
+        // Create text showing status
+        var textGO = new GameObject("Status Text");
+        textGO.transform.SetParent(canvasGO.transform, false);
+
+        var text = textGO.AddComponent<Text>();
+        text.text = "City Car Racing\n\nVersion 0.1\n\nGAME LOADED";
+        text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        text.fontSize = 50;
+        text.fontStyle = FontStyle.Bold;
+        text.alignment = TextAnchor.MiddleCenter;
+        text.color = new Color(0, 0.8f, 1f, 1f);
+
+        var textRect = textGO.GetComponent<RectTransform>();
+        textRect.anchorMin = Vector2.zero;
+        textRect.anchorMax = Vector2.one;
+        textRect.offsetMin = Vector2.zero;
+        textRect.offsetMax = Vector2.zero;
+
+        // Save minimal scene
+        EditorSceneManager.SaveScene(scene, "Assets/_Project/Scenes/MinimalGame.unity");
+
+        Debug.Log("✅ Minimal scene created");
+
+        // Build
+        Debug.Log("Building minimal game...");
+
+        string[] scenes = new string[]
+        {
+            "Assets/_Project/Scenes/MinimalGame.unity"
+        };
+
+        var buildOptions = new BuildPlayerOptions();
+        buildOptions.scenes = scenes;
+        buildOptions.locationPathName = "Build/RaceQuest.exe";
+        buildOptions.target = BuildTarget.StandaloneWindows64;
+        buildOptions.options = BuildOptions.None;
+
+        var report = BuildPipeline.BuildPlayer(buildOptions);
+
+        if (report.summary.result == UnityEditor.Build.Reporting.BuildResult.Succeeded)
+        {
+            Debug.Log("✅✅✅ MINIMAL BUILD SUCCESSFUL ✅✅✅");
+            Debug.Log("Game should now display WITHOUT black screen!");
+        }
+    }
+}

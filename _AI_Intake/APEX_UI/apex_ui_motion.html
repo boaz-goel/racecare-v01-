@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APEX UI — Motion Prototype</title>
+<style>
+body{margin:0;background:#0b0812;padding:24px;}
+.apex{--pink:#FF1F6B;--amber:#FF8A00;--viol:#8A5CFF;--lime:#C6FF3D;--ink:#14101F;--panel:#1F1830;--carbon:#231A38;--txt:#F5F0FF;--mut:#6E6288;
+  position:relative;max-width:900px;margin:0 auto;background:var(--ink);border:1px solid #2a2140;border-radius:14px;overflow:hidden;
+  font-family:'Segoe UI',Arial,sans-serif;color:var(--txt);height:600px;}
+.apex *{box-sizing:border-box;}
+.apex .grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:26px 26px;pointer-events:none;}
+.apex .streak{position:absolute;height:60px;width:160%;left:-30%;transform:skewY(-6deg);opacity:.10;pointer-events:none;filter:blur(2px);}
+.apex .s1{top:70px;background:linear-gradient(90deg,transparent,var(--pink),var(--amber),transparent);animation:slide 3.2s linear infinite;}
+.apex .s2{bottom:90px;background:linear-gradient(90deg,transparent,var(--viol),transparent);animation:slide 4.6s linear infinite reverse;}
+@keyframes slide{0%{transform:translateX(-20%) skewY(-6deg)}100%{transform:translateX(20%) skewY(-6deg)}}
+.apex .top{position:relative;display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid #2a2140;}
+.apex .wm{font-weight:800;letter-spacing:6px;font-size:22px;}
+.apex .wm b{color:var(--pink);}
+.apex .live{font:700 12px/1 'Consolas',monospace;letter-spacing:3px;color:var(--lime);display:flex;align-items:center;gap:7px;}
+.apex .dot{width:9px;height:9px;background:var(--lime);border-radius:50%;box-shadow:0 0 10px var(--lime);animation:pulse 1s infinite;}
+@keyframes pulse{50%{opacity:.35}}
+.apex .stage{position:relative;height:calc(600px - 59px);overflow:hidden;}
+.apex .screen{position:absolute;inset:0;padding:26px 30px;transform:translateX(110%);transition:transform .24s cubic-bezier(.7,0,.15,1);will-change:transform;}
+.apex .screen.active{transform:translateX(0);}
+.apex .screen.exitL{transform:translateX(-110%);}
+.apex .stitle{font:800 14px/1 'Consolas',monospace;letter-spacing:4px;color:var(--mut);margin:0 0 18px;}
+.apex .btn{position:relative;display:block;width:100%;max-width:460px;height:60px;margin:0 0 14px;border:0;cursor:pointer;background:var(--panel);
+  clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%);outline:1px solid var(--viol);outline-offset:-2px;overflow:hidden;}
+.apex .btn .lbl{position:relative;z-index:2;display:flex;align-items:center;height:100%;padding-left:34px;font:700 19px/1 'Segoe UI';letter-spacing:2px;color:var(--txt);transition:color .15s;}
+.apex .btn::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--pink),var(--amber));transform:scaleX(0);transform-origin:left;transition:transform .16s cubic-bezier(.6,0,.2,1);}
+.apex .btn:hover::before{transform:scaleX(1);}
+.apex .btn:hover .lbl{color:#1b0a12;}
+.apex .btn .tick{position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--lime);z-index:3;}
+.apex .btn.primary::before{transform:scaleX(1);}
+.apex .btn.primary .lbl{color:#1b0a12;}
+.apex .btn.firing{animation:kick .18s;}
+@keyframes kick{40%{transform:translateX(6px)}100%{transform:translateX(0)}}
+.apex .btn .wipe{position:absolute;inset:0;background:var(--lime);transform:scaleX(0);transform-origin:left;z-index:4;}
+.apex .btn.firing .wipe{animation:wipe .26s cubic-bezier(.6,0,.2,1) forwards;}
+@keyframes wipe{0%{transform:scaleX(0)}60%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+.apex .screen.active .stag{animation:enter .26s both;}
+.apex .screen.active .stag:nth-child(1){animation-delay:.02s}
+.apex .screen.active .stag:nth-child(2){animation-delay:.06s}
+.apex .screen.active .stag:nth-child(3){animation-delay:.10s}
+.apex .screen.active .stag:nth-child(4){animation-delay:.14s}
+.apex .screen.active .stag:nth-child(5){animation-delay:.18s}
+.apex .screen.active .stag:nth-child(6){animation-delay:.22s}
+@keyframes enter{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:translateX(0)}}
+.apex .back{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:var(--mut);font:700 13px 'Consolas',monospace;letter-spacing:2px;cursor:pointer;margin-bottom:20px;}
+.apex .back:hover{color:var(--lime);}
+.apex .row{max-width:520px;margin:0 0 16px;font:700 12px/1 'Consolas',monospace;letter-spacing:2px;color:#9d92b8;}
+.apex .track{position:relative;height:14px;margin-top:8px;background:#0f0b1a;display:flex;gap:4px;padding:2px;}
+.apex .seg{flex:1;background:#2a2140;}
+.apex .seg.on{background:linear-gradient(90deg,var(--pink),var(--amber));}
+.apex .val{float:right;color:var(--lime);}
+.apex .gauge{width:220px;height:220px;margin:6px auto;position:relative;}
+.apex .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.apex .num b{font:800 48px 'Consolas',monospace;}
+.apex .num span{font:700 12px 'Consolas',monospace;letter-spacing:4px;color:var(--pink);}
+.apex .hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:700 11px 'Consolas',monospace;letter-spacing:2px;color:var(--mut);}
+</style></head><body>
+<div class="apex" id="apexApp">
+  <div class="grid"></div><div class="streak s1"></div><div class="streak s2"></div>
+  <div class="top"><div class="wm">A<b>P</b>EX</div><div class="live"><span class="dot"></span>LIVE &#183; 1:29.084</div></div>
+  <div class="stage" id="stage">
+    <section class="screen active" data-id="main">
+      <p class="stitle">MAIN &#183; SELECT</p>
+      <button class="btn primary stag" data-go="race"><span class="tick"></span><span class="lbl">RACE</span><span class="wipe"></span></button>
+      <button class="btn stag" data-go="garage"><span class="lbl">GARAGE</span><span class="wipe"></span></button>
+      <button class="btn stag" data-go="race"><span class="lbl">UPGRADE</span><span class="wipe"></span></button>
+      <button class="btn stag" data-go="garage"><span class="lbl">CUSTOMIZE</span><span class="wipe"></span></button>
+      <button class="btn stag" data-go="race"><span class="lbl">MULTIPLAYER</span><span class="wipe"></span></button>
+      <button class="btn stag" data-go="garage"><span class="lbl">SETTINGS</span><span class="wipe"></span></button>
+    </section>
+    <section class="screen" data-id="garage">
+      <button class="back" data-back>&#9664; BACK</button>
+      <p class="stitle">GARAGE &#183; RS-9 GT</p>
+      <div class="row stag">SPEED <span class="val">82</span><div class="track"><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg"></span><span class="seg"></span></div></div>
+      <div class="row stag">ACCELERATION <span class="val">66</span><div class="track"><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span></div></div>
+      <div class="row stag">HANDLING <span class="val">94</span><div class="track"><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg"></span></div></div>
+      <button class="btn primary stag" style="margin-top:22px" data-go="race"><span class="tick"></span><span class="lbl">TO GRID</span><span class="wipe"></span></button>
+    </section>
+    <section class="screen" data-id="race">
+      <button class="back" data-back>&#9664; BACK</button>
+      <p class="stitle">LIVE &#183; LAP 3/5</p>
+      <div class="gauge">
+        <svg viewBox="0 0 220 220"><defs><linearGradient id="a" x1="0" x2="1"><stop offset="0" stop-color="#FF1F6B"/><stop offset="1" stop-color="#FF8A00"/></linearGradient></defs>
+          <path d="M34 168 A96 96 0 1 1 186 168" fill="none" stroke="#241a3a" stroke-width="14"/>
+          <path d="M34 168 A96 96 0 0 1 176 58" fill="none" stroke="url(#a)" stroke-width="14"/>
+          <line x1="110" y1="110" x2="150" y2="70" stroke="#C6FF3D" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="110" cy="110" r="8" fill="#F5F0FF"/></svg>
+        <div class="num"><b>184</b><span>KM/H</span></div>
+      </div>
+      <p class="hint">menus snap &#183; buttons fill &#183; lime = go</p>
+    </section>
+  </div>
+</div>
+<script>
+(function(){
+  var app=document.getElementById('apexApp');
+  var screens=app.querySelectorAll('.screen');
+  var stack=['main'];
+  function show(id){
+    screens.forEach(function(s){
+      if(s.dataset.id===id){s.classList.add('active');s.classList.remove('exitL');}
+      else if(s.classList.contains('active')){s.classList.remove('active');s.classList.add('exitL');}
+      else{s.classList.remove('active','exitL');}
+    });
+  }
+  app.addEventListener('click',function(e){
+    var b=e.target.closest('[data-go]');
+    if(b){var t=b.dataset.go;b.classList.add('firing');setTimeout(function(){b.classList.remove('firing');stack.push(t);show(t);},150);return;}
+    var back=e.target.closest('[data-back]');
+    if(back){stack.pop();var prev=stack[stack.length-1]||'main';
+      var cur=app.querySelector('.screen.active');var tgt=app.querySelector('.screen[data-id="'+prev+'"]');
+      if(cur){cur.classList.remove('active');cur.style.transform='translateX(110%)';setTimeout(function(){cur.style.transform='';},240);}
+      if(tgt){tgt.classList.remove('exitL');tgt.classList.add('active');}
+    }
+  });
+})();
+</script></body></html>

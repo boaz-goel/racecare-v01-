@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: b4fb572790cfd4411b74ed7319517d54
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369232
+  packageName: Vector Shape Tool
+  packageVersion: 1.2.3
+  assetPath: Assets/ArtPirates/VS/Runtime/Shaders/VectorGroundGlowDepth.shader
+  uploadId: 964354

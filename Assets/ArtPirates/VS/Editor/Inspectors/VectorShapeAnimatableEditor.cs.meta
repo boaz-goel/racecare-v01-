@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 3e0b1b41bf4c846b2b45e6d6097445cf
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369232
+  packageName: Vector Shape Tool
+  packageVersion: 1.2.3
+  assetPath: Assets/ArtPirates/VS/Editor/Inspectors/VectorShapeAnimatableEditor.cs
+  uploadId: 964354

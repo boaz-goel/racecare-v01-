@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: eb24e036acb764148a2ce9b5da3fd27d
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 7400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369232
+  packageName: Vector Shape Tool
+  packageVersion: 1.2.3
+  assetPath: Assets/ArtPirates/VS/Demo/Animations/NeonFlicker.anim
+  uploadId: 964354

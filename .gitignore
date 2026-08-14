@@ -1,0 +1,65 @@
+# Unity (project root = repo root)
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/ProfilerCaptures/
+/.claude/settings.local.json
+sysinfo.txt
+*.crash
+*.csproj
+*.sln
+*.unityproj
+*.apk
+*.aab
+
+# Node (MCP server / backend tooling)
+node_modules/
+npm-debug.log*
+dist/
+build/
+
+# Go (Nakama modules)
+*.exe
+*.test
+*.out
+vendor/
+
+# Env / secrets
+.env
+.env.*
+*.local
+credentials.json
+secrets.*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vs/
+phase0-fixes-*.zip
+
+# Android IL2CPP / CMake / Ninja build scratch
+/.utmp/
+
+# Tool scratch logs
+/debug.log
+/firebase_import_log.txt
+
+# Machine-local adb address cache (Tools/adb-connect.ps1)
+/Tools/.adb-last.json
+
+# Python bytecode - regenerated automatically
+__pycache__/
+*.pyc
+
+# Unity crash-recovery scene dumps - large, machine-local
+Assets/_Recovery/
+# Large binary files - use external storage
+Assets/Firebase/Plugins/x86_64/FirebaseCppApp-13_14_0.bundle
+Assets/Firebase/Plugins/x86_64/FirebaseCppApp-13_14_0.so
+Assets/_Project/Scenes/Race_VulturePass.unity
